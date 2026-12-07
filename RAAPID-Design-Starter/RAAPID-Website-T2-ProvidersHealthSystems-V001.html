@@ -956,8 +956,8 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 
 /* ---------- Inner-page hero (rulebook 9: left-aligned, 8/12) ---------- */
 .page-hero h1 { margin: 0; text-wrap: balance; max-width: calc((100% - 11 * var(--grid-gap)) / 12 * 10 + 9 * var(--grid-gap)); }   /* 10 of 12 columns so the bold phrase holds one line */
-.page-hero-lede { margin-top: var(--space-item) !important; max-width: 760px; color: var(--grey-950); }
-.page-hero .rb { margin-top: var(--space-group); }
+.page-hero-lede { margin-top: var(--space-item) !important; max-width: 760px; color: var(--grey-550); }   /* body copy colour as the home hero lede (Grey 550) */
+.page-hero .rb { margin-top: var(--space-item); }   /* paragraph → CTA: 24px, as on the home hero */
 /* Hero media (rulebook 9: optional media on the right in a 7/5 split). Midnight Indigo panel, sharp corners:
    charts stream along curves into a violet lens and out to two outcome cards. One ambient animation:
    the curve streaks, with Signal Green pentagons travelling outwards on dark (the hero-only exception). */
@@ -992,8 +992,8 @@ main > section.container.page-hero-section {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; margin: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);   /* image mask (effect): melts into the page */
 }
-.hero-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 40%; transform: scale(1.16); transform-origin: 100% 30%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* zoomed 1.16× into the rings so they balance the copy (1.45× was too close) */
-@keyframes hero-settle { from { transform: scale(1.24); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1.16); opacity: 1; } }
+.hero-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; transform-origin: 100% 30%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v2 (7 Dec 2026): already composed with the rings on the right, so no extra zoom */
+@keyframes hero-settle { from { transform: scale(1.08); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hero-banner img { animation: none; } }
 @media (max-width: 960px) {
   main > section.container.page-hero-section { justify-content: flex-start; padding-top: var(--section-y); }
@@ -1454,7 +1454,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
         <span class="t-link-s-medium">Request a Demo</span>
       </a>
     </div>
-    <figure class="hero-banner"><img src="assets/img-hero-banner.jpg?v=1" alt="" width="1800" height="944" fetchpriority="high" decoding="async"></figure>
+    <figure class="hero-banner"><img src="assets/img-hero-banner-v2.jpg" alt="" width="1732" height="908" fetchpriority="high" decoding="async"></figure>
     <a href="#clients" class="scroll-cue" aria-label="Scroll to the next section">
       <span class="scroll-cue-label t-eyebrow">Scroll</span>
       <span class="scroll-cue-line" aria-hidden="true"></span>
