@@ -1118,16 +1118,16 @@ main > section.container.demo-dark {
   padding-inline: max(var(--page-x), calc((100% - var(--max)) / 2 + var(--page-x)));
   padding-block: calc(var(--section-y) * 2) calc(var(--section-y) * 1.75);   /* taller: 128px above, 112px below on desktop */
 }
-.df-tubes {   /* glass-tubes art (7 Dec 2026), cropped to the reference: zoomed in, the tubes cross near the art's top-right, about 220px
-   above the footer line; one tube runs off the left edge and one down into the line; only a light fade at the top and on the right */
+.df-tubes {   /* new glass-tubes art (7 Dec 2026), bottom-left; long soft fades at the top and right so it melts into the Midnight Indigo */
   position: absolute; left: 0; bottom: 0; z-index: -1; pointer-events: none;
-  width: 580px; height: 480px; mix-blend-mode: lighten;   /* the photo's dark backdrop drops out, only the glowing tubes show */
-  background: url("assets/img-form-tubes.jpg") left -398px bottom -287px / 1659px auto no-repeat;   /* full size: the crossing sits ~420px in from the left, ~220px above the line */
-  -webkit-mask-image: linear-gradient(to top, #000 45%, rgba(0,0,0,.5) 68%, transparent 92%), linear-gradient(to right, #000 68%, transparent 100%);
+  width: min(60%, 1040px); aspect-ratio: 1659 / 948; mix-blend-mode: lighten;   /* the photo's dark backdrop drops out, only the glowing tubes show */
+  background: url("assets/img-form-tubes.jpg") left bottom / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(to top, #000 20%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.2) 70%, transparent 92%), linear-gradient(to right, #000 40%, transparent 92%);
   -webkit-mask-composite: source-in;
-          mask-image: linear-gradient(to top, #000 45%, rgba(0,0,0,.5) 68%, transparent 92%), linear-gradient(to right, #000 68%, transparent 100%);
+          mask-image: linear-gradient(to top, #000 20%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.2) 70%, transparent 92%), linear-gradient(to right, #000 40%, transparent 92%);
           mask-composite: intersect;
 }
+
 
 
 
@@ -1144,7 +1144,7 @@ main > section.container.demo-dark {
 .demo-dark .ff-consent { color: var(--violet-150); }
 .demo-dark .ff-consent a { color: var(--white); }
 .demo-dark .ff-consent a:hover, .demo-dark .ff-consent a:focus-visible { color: var(--violet-300); }
-@media (max-width: 960px) { .df-tubes { width: 380px; height: 250px; opacity: .55; background-size: 1106px auto; background-position: left -265px bottom -235px; } }
+@media (max-width: 960px) { .df-tubes { width: 90%; opacity: .55; } }
 /* footer on this page: joins the dark form section (no white gap, no corner artwork); its separator line now opens it */
 .site-footer { margin-top: 0; }
 .site-footer::before { display: none; }
