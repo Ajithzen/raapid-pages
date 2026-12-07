@@ -1059,7 +1059,7 @@ main .ph { background: var(--grey-50); }
 .sol-body h3 { margin: 0; max-width: 560px; text-wrap: balance; }
 .sol-text { margin-top: var(--space-close); color: var(--grey-950); max-width: 640px; }   /* intro copy in Grey 950 (7 Dec 2026) */
 .sol-with { margin-top: var(--space-group) !important; color: var(--raapid-violet); }   /* "With RAAPID:" in Body M Bold, RAAPID Violet (7 Dec 2026) */
-.check-list { list-style: none; margin: var(--space-close) 0 0; padding: 0; border-bottom: 2px solid var(--grey-950); }   /* closing line before Explore: 2px Grey 950 (rulebook 7.5), as the home page Who RAAPID Serves list (7 Dec 2026) */
+.check-list { list-style: none; margin: var(--space-close) 0 0; padding: 0; border-bottom: 1px solid var(--grey-150); }   /* light closing line under the points; the dark 2px separator sits after the Explore link */
 .check-list li { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 16px; padding: 16px 0; color: var(--grey-550); }
 .check-list li + li { border-top: 1px solid var(--grey-150); }   /* 7.5: light line between items only */
 .check-list li:first-child { padding-top: 0; }
@@ -1070,6 +1070,7 @@ main .ph { background: var(--grey-50); }
 .sol-detail { display: flex; flex-direction: column; }
 .sol-tabs:not(.is-tabbed) .sol-lead, .sol-tabs:not(.is-tabbed) .sol-points { display: contents; }
 .sol-tabs:not(.is-tabbed) .sol-detail .rb-link { order: 9; }
+.sol-tabs:not(.is-tabbed) .sol-detail::after { content: ""; order: 10; display: block; margin-top: var(--space-item); border-top: 2px solid var(--grey-950); }   /* dark 2px Grey 950 separator after the Explore link (rulebook 7.5), 7 Dec 2026 */
 .sol-tabs:not(.is-tabbed) .sol-lead h3 { margin: 0; }
 .sol-tabs:not(.is-tabbed) .check-list li .t-body-s-bold { display: block; color: var(--brand-navy); }   /* stacked: same title-over-description points */
 .sol-tabs:not(.is-tabbed) .check-list li .t-body-s-regular { display: block; margin-top: 4px; }
@@ -1277,7 +1278,7 @@ textarea.ff-input { min-height: 128px; padding-top: 30px; resize: vertical; }
   html.opt-3 .sol-body h3 { max-width: none; margin-top: 0; }
   html.opt-3 .sol-tabs:not(.is-tabbed) .sol-text { margin-top: var(--space-close); }
   html.opt-3 .sol-tabs:not(.is-tabbed) .sol-with { margin-top: var(--grid-gap) !important; }
-  html.opt-3 .sol-tabs:not(.is-tabbed) .check-list { display: block; margin-top: var(--space-close); border-bottom: 2px solid var(--grey-950); }
+  html.opt-3 .sol-tabs:not(.is-tabbed) .check-list { display: block; margin-top: var(--space-close); border-bottom: 1px solid var(--grey-150); }
   html.opt-3 .sol-tabs:not(.is-tabbed) .check-list li, html.opt-3 .sol-tabs:not(.is-tabbed) .check-list li + li { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 16px; padding: var(--space-close) 0; border-top: 1px solid var(--grey-150); }
   html.opt-3 .sol-tabs:not(.is-tabbed) .check-list li > p { grid-column: 2; margin: 0; }   /* indicator (violet dash) in its own 10px column; title + description align beside it */
   html.opt-3 .sol-tabs:not(.is-tabbed) .sol-detail .rb-link { margin-top: var(--space-item); }
