@@ -704,7 +704,8 @@ main > section.ticker-wrap { max-width: none; padding-left: 0; padding-right: 0;
 .trust-head { grid-column: 1 / 3; grid-row: 1; position: relative; z-index: 1; padding-top: 40px; }
 .trust-head h2 { margin: 0; max-width: 800px; }
 .trust-head .t-h1-bold { display: block; }
-.trust-image { display: block; grid-column: 2; grid-row: 1 / 3; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 0; }   /* stretches to the height of the three stories, cropped to fit */
+.trust-image { display: block; grid-column: 2; grid-row: 1 / 3; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 0; }
+.cs-trust .trust-image { object-position: 50% 85%; }   /* T2 cube stack sits low in its image: keep the whole stack in frame */   /* stretches to the height of the three stories, cropped to fit */
 .trust-stats {
   grid-column: 4; grid-row: 1 / 3; align-self: center;
   display: flex; flex-direction: column; gap: var(--space-group);   /* clear space between stories (48px) */
@@ -1749,14 +1750,14 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
 
   <!-- ---------- Section 3: Customer Speak ---------- -->
   <section class="container" aria-labelledby="customers-title">
-    <!-- Same layout as the T1 "Why Trust RAAPID" module, by request (4 Dec 2026). Image is a placeholder from T1 until a T2 image is chosen. -->
+    <!-- Same layout as the T1 "Why Trust RAAPID" module, by request (4 Dec 2026). T2 image added 7 Dec 2026. -->
     <div class="trust-grid cs-trust">
       <div class="trust-head">
         <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">Customer Speak</p>
         <h2 id="customers-title" class="t-h1-light split-head">Real Programs. <span class="t-h1-bold">Tangible Impact.</span></h2>
       </div>
 
-      <img class="trust-image" src="assets/img-why-trust-raapid.png" alt="Glowing violet and blue data cubes moving along a glass track" width="510" height="667" loading="lazy" decoding="async">
+      <img class="trust-image" src="assets/img-customer-speak.jpg" alt="Stacked violet glass blocks rising to a glowing cube" width="1122" height="1402" loading="lazy" decoding="async">
 
       <div class="trust-stats">
         <!-- SME CONFIRMATION NEEDED: $2,320 · $11.6 million · 5,000 members -->
