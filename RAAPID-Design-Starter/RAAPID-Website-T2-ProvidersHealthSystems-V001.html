@@ -989,9 +989,9 @@ main > section.container.page-hero-section {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; margin: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 6%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 6%, #000 22%, #000 78%, transparent 100%);   /* image mask (effect): a soft wash at the top so the rings melt in under the menu (no hard cut), and melts into the page at the bottom */
 }
-.hero-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; --hz: 1.4; transform: scale(var(--hz)); transform-origin: 100% 42%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v2: zoomed 1.4× from the right edge, so the rings grow in towards the centre and balance the copy */
+.hero-banner img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 100% 30%; --hz: 1; transform: scale(var(--hz)); transform-origin: 100% 42%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v6 (7 Dec 2026): the full rings sit on the right half of a white image, so it is fitted whole (contain) on desktop: the rings stay right of the copy at every width; phones crop in (below) */
 @keyframes hero-settle { from { transform: scale(calc(var(--hz) + .08)); opacity: 0; } 30% { opacity: 1; } to { transform: scale(var(--hz)); opacity: 1; } }
-@media (min-width: 961px) and (max-width: 1280px) { .hero-banner img { --hz: 1.22; } }   /* laptops: a little less zoom so the rings stay clear of the heading */
+@media (min-width: 961px) and (max-width: 1280px) { .hero-banner img { --hz: .88; } }   /* laptops: rings a little smaller, anchored right, so they clear the heading */
 @media (prefers-reduced-motion: reduce) { .hero-banner img { animation: none; } }
 @media (max-width: 960px) {
   main > section.container.page-hero-section { justify-content: flex-start; padding-top: calc(var(--section-y) * .5); }
@@ -1001,7 +1001,7 @@ main > section.container.page-hero-section {
   .page-hero-section .scroll-cue { display: none; }   /* stacked: the rings already lead the eye down */
   .hero-banner { top: auto; height: clamp(300px, 70vw, 560px);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%); }
-  .hero-banner img { object-position: 94% 30%; transform-origin: 100% 30%; }
+  .hero-banner img { object-fit: cover; object-position: 94% 30%; transform-origin: 100% 30%; }
   .hero-banner img { animation-name: hero-settle-m; }
   @keyframes hero-settle-m { from { transform: scale(1.75); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1.6); opacity: 1; } }   /* zoomed into the rings */
 }
@@ -1386,7 +1386,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
   html.opt-3 .sol-tabs:not(.is-tabbed) .check-list li > p { grid-column: 2; margin: 0; }   /* indicator (violet dash) in its own 10px column; title + description align beside it */
   html.opt-3 .sol-tabs:not(.is-tabbed) .sol-detail .rb-link { margin-top: var(--space-item); }
 }
-html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no eyebrow above each solution, any size */
+html.opt-3 .sol-row .sol-body > .eyebrow { margin-bottom: var(--space-item); }   /* solution name tag above each heading, as in the content doc (shown again 7 Dec 2026) */
 @media (min-width: 1101px) and (prefers-reduced-motion: reduce) {
   html.opt-3 .sol-row .sol-body, html.opt-3 .sol-media, html.opt-3 .sol-media .sol-img { transition: none; }
 }
@@ -1559,7 +1559,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
         <span class="t-link-s-medium">Request a Demo</span>
       </a>
     </div>
-    <figure class="hero-banner"><img src="assets/img-hero-banner-v5.jpg" alt="" width="2667" height="1398" fetchpriority="high" decoding="async"></figure>
+    <figure class="hero-banner"><img src="assets/img-hero-banner-v6.jpg" alt="" width="2667" height="1398" fetchpriority="high" decoding="async"></figure>
     <a href="#clients" class="scroll-cue" aria-label="Scroll to the next section">
       <span class="scroll-cue-label t-eyebrow">Scroll</span>
       <span class="scroll-cue-line" aria-hidden="true"></span>
@@ -1580,6 +1580,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <li><img src="assets/logo-horizon.png" alt="Horizon Blue Cross Blue Shield of New Jersey" width="204" height="44" style="--h:44px" decoding="async"></li>
           <li><img src="assets/logo-arkansas-bcbs.png" alt="Arkansas Blue Cross Blue Shield" width="155" height="57" style="--h:57px" decoding="async"></li>
           <li><img src="assets/logo-bcbs-rhode-island.png" alt="Blue Cross Blue Shield of Rhode Island" width="190" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="assets/logo-cotiviti.png" alt="Cotiviti" width="312" height="45" style="--h:35px" decoding="async"></li>
       </ul>
       <ul class="logo-track" aria-hidden="true">
           <li><img src="assets/logo-sentara.png" alt="" width="223" height="39" style="--h:39px" decoding="async"></li>
@@ -1589,6 +1590,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <li><img src="assets/logo-horizon.png" alt="" width="204" height="44" style="--h:44px" decoding="async"></li>
           <li><img src="assets/logo-arkansas-bcbs.png" alt="" width="155" height="57" style="--h:57px" decoding="async"></li>
           <li><img src="assets/logo-bcbs-rhode-island.png" alt="" width="190" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="assets/logo-cotiviti.png" alt="" width="312" height="45" style="--h:35px" decoding="async"></li>
       </ul>
       <ul class="logo-track" aria-hidden="true">
           <li><img src="assets/logo-sentara.png" alt="" width="223" height="39" style="--h:39px" decoding="async"></li>
@@ -1598,6 +1600,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <li><img src="assets/logo-horizon.png" alt="" width="204" height="44" style="--h:44px" decoding="async"></li>
           <li><img src="assets/logo-arkansas-bcbs.png" alt="" width="155" height="57" style="--h:57px" decoding="async"></li>
           <li><img src="assets/logo-bcbs-rhode-island.png" alt="" width="190" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="assets/logo-cotiviti.png" alt="" width="312" height="45" style="--h:35px" decoding="async"></li>
       </ul>
     </div>
   </section>
