@@ -990,7 +990,7 @@ main > section.container.page-hero-section {
 .page-hero-section .scroll-cue { margin: var(--space-group) auto 0; }
 .hero-banner {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; margin: 0; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);   /* image mask (effect): melts into the page */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 6%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 6%, #000 22%, #000 78%, transparent 100%);   /* image mask (effect): a soft wash at the top so the rings melt in under the menu (no hard cut), and melts into the page at the bottom */
 }
 .hero-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; --hz: 1.4; transform: scale(var(--hz)); transform-origin: 100% 42%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v2: zoomed 1.4× from the right edge, so the rings grow in towards the centre and balance the copy */
 @keyframes hero-settle { from { transform: scale(calc(var(--hz) + .08)); opacity: 0; } 30% { opacity: 1; } to { transform: scale(var(--hz)); opacity: 1; } }
