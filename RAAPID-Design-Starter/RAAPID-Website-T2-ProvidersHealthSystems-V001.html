@@ -1032,14 +1032,14 @@ main .ph { background: var(--grey-50); }
 /* 3D glass icons from the home page pillars (same float + ground shadow); per-icon widths for the shadow */
 .diff-row:nth-child(1) .diff-icon { --iw: 112px; --float-delay: 0s; }      /* One Platform */
 .diff-row:nth-child(2) .diff-icon { --iw: 90px;  --float-delay: -1.5s; }   /* Evidence */
-.diff-row:nth-child(3) .diff-icon { --iw: 123px; --float-delay: -3s; }     /* Accountable */
+.diff-row:nth-child(3) .diff-icon { --iw: 112px; --float-delay: -3s; }     /* Accountable: same width as One Platform (was 123px, read wider than the others) */
 .diff-icon { --ih: 100px; height: calc(var(--ih) + 12px); }
 @media (max-width: 960px) {
   .diff-row { grid-template-columns: 140px minmax(0, 1fr); row-gap: var(--space-close); }
   .diff-row .diff-icon { grid-row: span 2; }
   .diff-row p { grid-column: 2; padding-top: 0; }
   .diff-icon { --ih: 88px; }
-  .diff-row:nth-child(1) .diff-icon { --iw: 99px; } .diff-row:nth-child(2) .diff-icon { --iw: 79px; } .diff-row:nth-child(3) .diff-icon { --iw: 108px; }
+  .diff-row:nth-child(1) .diff-icon { --iw: 99px; } .diff-row:nth-child(2) .diff-icon { --iw: 79px; } .diff-row:nth-child(3) .diff-icon { --iw: 99px; }
 }
 @media (max-width: 640px) {
   .diff-row { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
@@ -1516,7 +1516,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
         <p class="t-body-s-regular">Explainable AI shows the clinical reasoning behind each suggestion, so coders and CDI specialists confirm instead of search. You get accurate claims out faster with the same team, and a better total cost of ownership.</p>
       </article>
       <article class="diff-row">
-        <div class="pillar diff-icon"><img class="pillar-icon" src="assets/icon-diff-accountable.png?v=2" alt="" width="123" height="100"></div>
+        <div class="pillar diff-icon"><img class="pillar-icon" src="assets/icon-diff-accountable.png?v=2" alt="" width="112" height="100"></div>
         <h3 class="t-h3-semibold">Accountable for Outcomes</h3>
         <p class="t-body-s-regular">Your baseline and targets are agreed up front. Then we track coding and documentation quality, provider adoption, review effort and the financial return after program costs, with built-in analytics showing what changed.</p>
       </article>
