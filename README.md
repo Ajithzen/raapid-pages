@@ -1,17 +1,36 @@
 # RAAPID pages
 
-Design builds of RAAPID website pages. Each page lives in its own folder and is deployed by its own Vercel project, which redeploys automatically on every push to `main`.
+Design builds of RAAPID website pages, plus the design rules they follow.
 
-| Folder | Page | Live link |
-|---|---|---|
-| `providers-health-systems/` | T2 · Providers & Health Systems | https://raapid-providers-health-systems.vercel.app |
+```
+raapid-pages/
+├── RAAPID-Design-Starter/        Main rule reference (kept exactly as provided)
+│   ├── START-HERE.md / CLAUDE.md   how to work on a template
+│   ├── RAAPID-DESIGN-RULEBOOK.md   the design rulebook (Swiss style, grid, type, colour, lines)
+│   ├── RAAPID-UI-KIT.html          type, colour and buttons
+│   ├── RAAPID-Website-HomePage-V006.html   T1 master: header, footer, grid, look and feel
+│   ├── RAAPID-Website-T2-ProvidersHealthSystems-V001.html   working file for the T2 page
+│   └── assets/
+└── pages/
+    └── L1/                        Level-1 pages, one folder each, each with its own Vercel link
+        └── providers-health-systems/   T2 · Providers & Health Systems
+```
 
-Each folder is a static site: `index.html` plus the `assets/` it uses. No build step.
+## Pages
+
+| Level | Folder | Page | Live link |
+|---|---|---|---|
+| L1 | `pages/L1/providers-health-systems/` | T2 · Providers & Health Systems | https://raapid-providers-health-systems.vercel.app |
+
+Each page folder is a static site: `index.html` plus the `assets/` it uses. No build step.
+
+## Rules
+Every page follows `RAAPID-Design-Starter/RAAPID-DESIGN-RULEBOOK.md` and the UI kit. The rulebook, UI kit and other provided files are reference only and are not edited.
 
 ## How updates go live
-1. Edit the page, copy it into its folder here.
+1. Edit the page in `RAAPID-Design-Starter/`, copy it into its folder under `pages/`.
 2. Commit and push to `main`.
 3. Vercel redeploys that page automatically (about a minute).
 
 ## Adding a new page
-Create a new folder (e.g. `health-plans/`) with its `index.html` and `assets/`, push, then in Vercel: Add New → Project → import `raapid-pages` → set **Root Directory** to the new folder. Each page gets its own `*.vercel.app` link.
+Create `pages/<level>/<page-name>/` with its `index.html` and `assets/`, push, then in Vercel: Add New → Project → import `raapid-pages` → set **Root Directory** to that folder. Each page gets its own `*.vercel.app` link.
