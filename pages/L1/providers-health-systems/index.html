@@ -990,9 +990,9 @@ main > section.container.page-hero-section {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; margin: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 6%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 6%, #000 22%, #000 78%, transparent 100%);   /* image mask (effect): a soft wash at the top so the rings melt in under the menu (no hard cut), and melts into the page at the bottom */
 }
-.hero-banner img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 100% 30%; --hz: 1.15; transform: scale(var(--hz)); transform-origin: 0% 45%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v6 (7 Dec 2026): the rings sit on the right half of a white image, fitted whole (contain) on desktop, then zoomed 1.15× from the left so the rings move further right and run slightly off the right edge; phones crop in (below) */
-@keyframes hero-settle { from { transform: scale(calc(var(--hz) + .08)); opacity: 0; } 30% { opacity: 1; } to { transform: scale(var(--hz)); opacity: 1; } }
-@media (min-width: 961px) and (max-width: 1280px) { .hero-banner img { --hz: 1.1; } }   /* laptops: a little less zoom */
+.hero-banner img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 100% 30%; --hz: 1.15; --hx: -10%; transform: translateX(var(--hx)) scale(var(--hz)); transform-origin: 0% 45%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v6 (7 Dec 2026): the rings sit on the right half of a white image, fitted whole (contain) on desktop, then zoomed 1.15× from the left and shifted 10% left (above 1280px) so the rings sit just right of the copy; phones crop in (below) */
+@keyframes hero-settle { from { transform: translateX(var(--hx, 0)) scale(calc(var(--hz) + .08)); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(var(--hx, 0)) scale(var(--hz)); opacity: 1; } }
+@media (min-width: 961px) and (max-width: 1280px) { .hero-banner img { --hz: 1.1; --hx: 0%; } }   /* laptops: a little less zoom, no left shift, so the rings clear the heading */
 @media (prefers-reduced-motion: reduce) { .hero-banner img { animation: none; } }
 @media (max-width: 960px) {
   main > section.container.page-hero-section { justify-content: flex-start; padding-top: calc(var(--section-y) * .5); }
