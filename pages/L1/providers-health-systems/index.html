@@ -967,7 +967,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
    white at the top and the rings rise from the bottom of the same full-bleed hero. */
 /* Breadcrumbs (T2, new element): XS link type, Grey 550 trail, current page Grey 950, chevron separators. Sits at the top of the hero,
    32px under the header; the hero copy stays centred in the space below. */
-.crumbs { position: relative; z-index: 1; margin-top: -48px; }
+.crumbs { position: relative; z-index: 1; margin-top: -48px; margin-bottom: var(--space-item); }   /* at least 24px above the eyebrow when the hero is tight */
 .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-pair); }
 .crumbs li { display: flex; align-items: center; gap: var(--space-pair); }
 .crumbs li + li::before {
@@ -992,8 +992,9 @@ main > section.container.page-hero-section {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; margin: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);   /* image mask (effect): melts into the page */
 }
-.hero-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; transform-origin: 100% 30%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v2 (7 Dec 2026): already composed with the rings on the right, so no extra zoom */
-@keyframes hero-settle { from { transform: scale(1.08); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+.hero-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; --hz: 1.4; transform: scale(var(--hz)); transform-origin: 100% 42%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v2: zoomed 1.4× from the right edge, so the rings grow in towards the centre and balance the copy */
+@keyframes hero-settle { from { transform: scale(calc(var(--hz) + .08)); opacity: 0; } 30% { opacity: 1; } to { transform: scale(var(--hz)); opacity: 1; } }
+@media (min-width: 961px) and (max-width: 1280px) { .hero-banner img { --hz: 1.22; } }   /* laptops: a little less zoom so the rings stay clear of the heading */
 @media (prefers-reduced-motion: reduce) { .hero-banner img { animation: none; } }
 @media (max-width: 960px) {
   main > section.container.page-hero-section { justify-content: flex-start; padding-top: var(--section-y); }
