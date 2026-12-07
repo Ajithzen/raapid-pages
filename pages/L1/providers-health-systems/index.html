@@ -965,6 +965,20 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
    edge to edge behind it, settles in with a slow zoom, and fades into the white page at the bottom so there is no hard edge. The copy
    sits on the photo's empty left side (7/12); the home page scroll cue rests on the bottom edge. Phones/tablets: the copy sits on
    white at the top and the rings rise from the bottom of the same full-bleed hero. */
+/* Breadcrumbs (T2, new element): XS link type, Grey 550 trail, current page Grey 950, chevron separators. Sits at the top of the hero,
+   32px under the header; the hero copy stays centred in the space below. */
+.crumbs { position: relative; z-index: 1; margin-top: -48px; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-pair); }
+.crumbs li { display: flex; align-items: center; gap: var(--space-pair); }
+.crumbs li + li::before {
+  content: ""; width: 12px; height: 12px; flex: none; background: var(--grey-550);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.crumbs a { color: var(--grey-550); text-decoration: none; transition: color .2s ease; }
+.crumbs a:hover, .crumbs a:focus-visible { color: var(--raapid-violet); }
+.crumbs [aria-current="page"] { color: var(--grey-950); }
+@media (max-width: 960px) { .crumbs { margin-top: calc(var(--space-item) - var(--section-y)); margin-bottom: var(--space-group); } }
 main > section.container.page-hero-section {
   position: relative; isolation: isolate; overflow-x: clip; display: flex; flex-direction: column; justify-content: center;
   min-height: max(600px, calc(100svh - var(--header-h, 128px))); padding-block: 80px 0;
@@ -1095,10 +1109,11 @@ main .ph { background: var(--grey-50); }
   flex-basis: 100%; position: relative; overflow: hidden; min-height: 320px; padding: 48px 64px;
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto; row-gap: var(--grid-gap); align-content: center;
   --art: url("assets/bg-quote-code.jpg");
-  background: var(--art) right center / auto 100% no-repeat var(--grey-50);
+  background: var(--art) right -48px center / auto 135% no-repeat var(--grey-50);   /* artwork scaled 135% (7 Dec 2026) so the object balances the quote; the image's empty left side stays behind the text */
 }
 .tg:not(.tg--cards) .tg-card:nth-child(2) { --art: url("assets/bg-quote-layers.jpg"); }
 .tg:not(.tg--cards) .tg-card:nth-child(3) { --art: url("assets/bg-quote-fan.jpg"); }
+@media (min-width: 961px) { .tg:not(.tg--cards) .tg-card:nth-child(3) { background-position: right center; } }   /* the fan already runs off the right edge: no extra offset */
 .tg:not(.tg--cards) .tg-card > * { position: relative; z-index: 1; grid-column: 1; }
 .tg:not(.tg--cards) .tg-card blockquote { align-self: end; }
 .tg:not(.tg--cards) .tg-card figcaption { align-self: start; }
@@ -1423,6 +1438,13 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
 <main>
   <!-- ---------- Inner-page hero ---------- -->
   <section class="container page-hero-section" aria-labelledby="page-title">
+    <!-- Breadcrumbs (new element, by request 7 Dec 2026): trail from the content doc, "RAAPID > Providers & Health Systems" -->
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="#" class="t-link-xs-regular">RAAPID</a></li>
+        <li><span class="t-link-xs-regular" aria-current="page">Providers &amp; Health Systems</span></li>
+      </ol>
+    </nav>
     <div class="page-hero">
       <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">Clinical Intelligence for Providers &amp; Health Systems</p>
       <h1 id="page-title" class="t-h1-light split-head">Advance Patient Care.<br class="br-desktop"> <span class="t-h1-bold">Strengthen Financial Perfor&shy;mance.</span></h1>
@@ -1633,19 +1655,19 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
         <article class="trust-stat">
           <p class="t-h2-bold">$2,320</p>
           <p class="trust-desc t-body-s-regular">revenue per member, $11.6 million across 5,000 members: Florida Value-Based Multispecialty Medical Group</p>
-          <a href="https://raapidinc.com/case-studies/florida-medical-group-diagnosis-gaps/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+          <a href="https://raapidinc.com/case-studies/florida-medical-group-diagnosis-gaps/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore Success Story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         </article>
         <!-- SME CONFIRMATION NEEDED: 21 percentage points · $5–15 million -->
         <article class="trust-stat">
           <p class="t-h2-bold">21 percentage points</p>
           <p class="trust-desc t-body-s-regular">above accuracy benchmark, with $5–15 million in annual revenue potential: Fortune 500 Health System</p>
-          <a href="https://raapidinc.com/case-studies/fortune-500-health-system-accuracy-benchmarks/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+          <a href="https://raapidinc.com/case-studies/fortune-500-health-system-accuracy-benchmarks/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore Success Story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         </article>
         <!-- SME CONFIRMATION NEEDED: 90K+ -->
         <article class="trust-stat">
           <p class="t-h2-bold">90K+</p>
           <p class="trust-desc t-body-s-regular">emerging HCC and RxHCC suspects identified for physician assessment across ~250K targeted members, from ~500K eligible members, in under 2 weeks: Regional Provider-Owned Health Plan</p>
-          <a href="https://raapidinc.com/case-studies/provider-owned-health-plan-prospective-hcc-suspects/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+          <a href="https://raapidinc.com/case-studies/provider-owned-health-plan-prospective-hcc-suspects/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore Success Story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         </article>
       </div>
     </div>
@@ -1692,7 +1714,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <div class="news-body">
           <p class="t-body-s-bold">Prospective Risk Adjustment: Point-of-Care Decision Support for Defensible Coding</p>
           <p class="ins-desc t-body-s-regular">How evidence-backed findings support clinical assessment and more complete risk capture.</p>
-          <a href="https://raapidinc.com/blogs/prospective-risk-adjustment/" class="rb rb-link news-link"><span class="t-link-s-medium">Read article</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+          <a href="https://raapidinc.com/blogs/prospective-risk-adjustment/" class="rb rb-link news-link"><span class="t-link-s-medium">Read Blog</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         
           </div>
         </article>
@@ -1701,7 +1723,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <div class="news-body">
           <p class="t-body-s-bold">How ACOs Can Implement Prospective Risk Adjustment Using AI</p>
           <p class="ins-desc t-body-s-regular">A practical look at preparing for risk adjustment before and during the visit.</p>
-          <a href="https://raapidinc.com/blogs/accountable-care-organizations/" class="rb rb-link news-link"><span class="t-link-s-medium">Read article</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+          <a href="https://raapidinc.com/blogs/accountable-care-organizations/" class="rb rb-link news-link"><span class="t-link-s-medium">Read Blog</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         
           </div>
         </article>
@@ -1710,7 +1732,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <div class="news-body">
           <p class="t-body-s-bold">Boosting Outpatient CDI Accuracy While Reducing Provider Burnout</p>
           <p class="ins-desc t-body-s-regular">How clinical intelligence can support documentation review and more focused physician queries.</p>
-          <a href="https://raapidinc.com/blogs/outpatient-cdi/" class="rb rb-link news-link"><span class="t-link-s-medium">Read article</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+          <a href="https://raapidinc.com/blogs/outpatient-cdi/" class="rb rb-link news-link"><span class="t-link-s-medium">Read Blog</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         
           </div>
         </article>
@@ -1719,7 +1741,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <div class="news-body">
           <p class="t-body-s-bold">Concurrent Coding: How AI Transforms Real-Time Risk Adjustment</p>
           <p class="ins-desc t-body-s-regular">How reviewing documentation and coding while the encounter is open can help teams address gaps earlier.</p>
-          <a href="https://raapidinc.com/blogs/concurrent-coding/" class="rb rb-link news-link"><span class="t-link-s-medium">Read article</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
+          <a href="https://raapidinc.com/blogs/concurrent-coding/" class="rb rb-link news-link"><span class="t-link-s-medium">Read Blog</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         
           </div>
         </article>
