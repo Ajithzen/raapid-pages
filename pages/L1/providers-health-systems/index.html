@@ -1079,6 +1079,19 @@ main .ph { background: var(--grey-50); }
 .sol-tabs:not(.is-tabbed) .check-list li .t-body-s-regular { display: block; margin-top: 4px; }
 @keyframes sol-text-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
+
+/* ---------- Form section: split (chosen 7 Dec 2026) ---------- */
+.df-copy h2 { margin: 0; text-wrap: balance; }
+.df-lede { margin: var(--space-item) 0 0; max-width: 480px; color: var(--grey-550); }
+.demo-form.df-form { padding: 0; background: none; }   /* beats the old .demo-form panel padding at every width */
+.df1 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: start; }
+.df1 .df-copy { grid-column: 1 / span 6; }
+.df1 .df-form { grid-column: 8 / span 5; }
+@media (max-width: 960px) {
+  .df1 .df-copy, .df1 .df-form { grid-column: 1 / -1; }
+  .df1 .df-form { margin-top: var(--space-group); padding: 0; }
+}
+
 /* ---------- Customer Speak: proof figures + testimonial gallery (new element) ---------- */
 .proof-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); margin-top: var(--head-gap); }
 .proof-cols { grid-template-rows: repeat(3, auto); }
@@ -1782,16 +1795,15 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
     </div>
   </section>
 
-  <!-- ---------- Form section ---------- -->
+  <!-- ---------- Form section: split (chosen 7 Dec 2026). Copy left (6/12), minimal form right (5/12), plain white ---------- -->
+  <!-- Destination: Request a Demo L2 (URL to be supplied) -->
   <section class="container" id="request-demo" aria-labelledby="demo-title">
-    <div class="demo-grid">
-      <div class="demo-copy">
+    <div class="df1">
+      <div class="df-copy">
         <h2 id="demo-title" class="t-h1-light split-head">See <span class="t-h1-bold">RAAPID in Action.</span></h2>
-        <p class="t-body-s-regular">Tell us what you want to improve in risk adjustment, documentation or coding. We'll show you how RAAPID's platform can support your goals and how you can measure success.</p>
-        <div class="demo-art"><img src="assets/img-form-plates.jpg?v=1" alt="" width="1102" height="1427" loading="lazy" decoding="async"></div>
+        <p class="df-lede t-body-s-regular">Tell us what you want to improve in risk adjustment, documentation or coding. We'll show you how RAAPID's platform can support your goals and how you can measure success.</p>
       </div>
-      <!-- Destination: Request a Demo L2 (URL to be supplied) -->
-      <form class="demo-form" action="#" method="post">
+      <form class="demo-form df-form" action="#" method="post">
         <div class="ff-grid">
           <div class="ff"><label for="ff-first" class="t-link-xs-medium">First name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-first" name="first_name" class="ff-input t-body-s-regular" placeholder=" " type="text" autocomplete="given-name" required></div>
           <div class="ff"><label for="ff-last" class="t-link-xs-medium">Last name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-last" name="last_name" class="ff-input t-body-s-regular" placeholder=" " type="text" autocomplete="family-name" required></div>
