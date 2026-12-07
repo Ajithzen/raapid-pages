@@ -1049,6 +1049,7 @@ main .ph { background: var(--grey-50); }
 
 /* ---------- Solutions: alternating solution rows (new element) ---------- */
 .sol-rows { margin-top: var(--head-gap); display: flex; flex-direction: column; gap: calc(var(--head-gap) * 1.5); }
+.sol-steps { display: none; }   /* step indicators show on desktop only (sticky layout) */
 .sol-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: stretch; }
 .sol-body { grid-column: 1 / span 5; grid-row: 1; display: flex; flex-direction: column; }
 .sol-media { grid-column: 7 / span 6; grid-row: 1; position: relative; overflow: hidden; min-height: 480px; }
@@ -1274,6 +1275,19 @@ textarea.ff-input { min-height: 128px; padding-top: 30px; resize: vertical; }
   html.opt-3 .sol-row .sol-body + .sol-media { transition: opacity .7s ease, top .35s cubic-bezier(.2, .8, .2, 1); }
   html.opt-3 .sol-media .sol-img { transform: scale(1.05); transition: transform 1.4s cubic-bezier(.2, .8, .2, 1); }
   html.opt-3 .sol-row.is-current .sol-media .sol-img { transform: none; }
+  /* step indicators: a sticky column just right of the photo frame, vertically centred on it */
+  html.opt-3 .sol-steps {
+    grid-column: 7; grid-row: 1 / span 4; align-self: start; position: sticky; top: max(96px, calc(50vh - 340px));
+    height: min(680px, calc(100vh - 192px)); margin: 0; padding: 0; list-style: none;
+    display: flex; flex-direction: column; justify-content: center; gap: var(--space-close);
+    transition: top .35s cubic-bezier(.2, .8, .2, 1);
+  }
+  html.opt-3 .site-header:not(.is-hidden) ~ main .sol-steps { top: calc(var(--header-h, 128px) + 24px); }
+  html.opt-3 .sol-steps a { display: flex; align-items: center; gap: 12px; color: var(--grey-550); text-decoration: none; transition: color .3s ease; }
+  html.opt-3 .sol-step-bar { width: 2px; height: 40px; background: var(--grey-150); transition: background-color .3s ease, height .3s ease; }
+  html.opt-3 .sol-steps a:hover { color: var(--brand-navy); }
+  html.opt-3 .sol-steps a[aria-current="step"] { color: var(--raapid-violet); }
+  html.opt-3 .sol-steps a[aria-current="step"] .sol-step-bar { background: var(--raapid-violet); height: 64px; }
   /* no eyebrow above each solution (feedback 4 Dec); points one below the other */
   html.opt-3 .sol-body h3 { max-width: none; margin-top: 0; }
   html.opt-3 .sol-tabs:not(.is-tabbed) .sol-text { margin-top: var(--space-close); }
@@ -1626,6 +1640,13 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
         </div>
         <div class="sol-media"><img class="sol-img" src="assets/img-sol-medical-coding-services-v3.jpg" alt="Clusters of violet glass columns" width="1316" height="1195" loading="lazy" decoding="async"></div>
       </article>
+      <!-- Step indicators (desktop): one per solution, beside the photo frame; the current one is RAAPID Violet -->
+      <ol class="sol-steps" aria-label="Solutions">
+        <li><a href="#panel-sol-pra" class="t-eyebrow" aria-label="Prospective Risk Adjustment"><span class="sol-step-bar"></span>01</a></li>
+        <li><a href="#panel-sol-cdi" class="t-eyebrow" aria-label="Clinical Documentation Integrity"><span class="sol-step-bar"></span>02</a></li>
+        <li><a href="#panel-sol-coding" class="t-eyebrow" aria-label="Medical Coding"><span class="sol-step-bar"></span>03</a></li>
+        <li><a href="#panel-sol-services" class="t-eyebrow" aria-label="Medical Coding Services"><span class="sol-step-bar"></span>04</a></li>
+      </ol>
     </div>
     </div>
   </section>
@@ -2210,6 +2231,11 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
   const rows = [...document.querySelectorAll('.sol-row')];
   if (!rows.length) return;
   let cur = null;
+  const steps = [...document.querySelectorAll('.sol-steps a')];
+  steps.forEach(a => a.addEventListener('click', e => {   /* rows use display: contents, so scroll to the solution's text block */
+    const row = document.querySelector(a.getAttribute('href')); if (!row) return;
+    e.preventDefault(); row.querySelector('.sol-body').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+  }));
   const update = () => {
     const mid = window.innerHeight / 2;
     let best = rows[0], bestD = Infinity;
@@ -2218,7 +2244,8 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
       const d = mid < b.top ? b.top - mid : mid > b.bottom ? mid - b.bottom : 0;   // 0 when the middle line is inside this block
       if (d < bestD) { bestD = d; best = r; }
     });
-    if (best !== cur) { cur = best; rows.forEach(x => x.classList.toggle('is-current', x === best)); }
+    if (best !== cur) { cur = best; rows.forEach(x => x.classList.toggle('is-current', x === best));
+      steps.forEach(a => a.getAttribute('href') === '#' + best.id ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); }
   };
   const onScroll = update;   /* four rectangles per scroll: cheap enough to run directly */
   window.addEventListener('scroll', onScroll, { passive: true });
