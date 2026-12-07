@@ -1116,11 +1116,11 @@ main .ph { background: var(--grey-50); }
 main > section.container.demo-dark {
   max-width: none; position: relative; isolation: isolate; overflow: hidden; background: var(--raapid-navy);
   padding-inline: max(var(--page-x), calc((100% - var(--max)) / 2 + var(--page-x)));
-  padding-block: calc(var(--section-y) + 16px);
+  padding-block: calc(var(--section-y) * 2) calc(var(--section-y) * 1.75);   /* taller: 128px above, 112px below on desktop */
 }
 .df-tubes {
   position: absolute; left: 0; bottom: 0; z-index: -1; pointer-events: none;
-  width: min(56%, 960px); aspect-ratio: 1659 / 948; transform: rotate(180deg);
+  width: min(56%, 960px); aspect-ratio: 1659 / 948; transform: rotate(180deg); mix-blend-mode: lighten;   /* the photo's darker backdrop drops out, only the glowing tubes show over the Midnight Indigo */
   background: url("assets/img-footer-tubes.webp") right top / 100% auto no-repeat;
   -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, #000 30%, transparent 78%);
   -webkit-mask-composite: source-in;
