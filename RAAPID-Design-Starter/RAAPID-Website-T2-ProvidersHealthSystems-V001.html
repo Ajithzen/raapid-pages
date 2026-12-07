@@ -1136,7 +1136,6 @@ main > section.container.demo-dark {
 .demo-dark .ff:hover .ff-input { border-bottom-color: var(--violet-300); }
 .demo-dark .ff::after { background: var(--violet-300); }
 .demo-dark .ff::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23ab9cff' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E"); }
-.demo-dark .ff:has(.ff-input:focus-visible) .ff-input { outline-color: var(--white); }
 .demo-dark .ff-input:-webkit-autofill { -webkit-text-fill-color: var(--white); transition: background-color 9999s; }
 .demo-dark .ff-consent { color: var(--violet-150); }
 .demo-dark .ff-consent a { color: var(--white); }
@@ -1291,10 +1290,9 @@ main > section.container.demo-dark {
 textarea.ff-input { min-height: 80px; resize: vertical; }
 .ff-input::placeholder { color: transparent; }
 .ff:hover .ff-input { border-color: var(--grey-550); }
-.ff-input:focus, .ff-input:focus-visible { outline: none; }
+.ff-input:focus, .ff-input:focus-visible { outline: none; }   /* no box: focus shows as the drawn line under the field + the label colour */
 .ff::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--raapid-violet); transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
 .ff:focus-within::after { transform: scaleX(1); }   /* a 2px violet line draws across under the active field */
-.ff:has(.ff-input:focus-visible) .ff-input { outline: 2px solid var(--raapid-navy); outline-offset: 4px; }   /* keyboard focus stays obvious */
 .ff::before {   /* valid tick, on the line at the right */
   content: ""; position: absolute; right: 0; bottom: 12px; width: 16px; height: 16px; opacity: 0; transform: scale(.6); pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%235e58e0' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 16px no-repeat;
