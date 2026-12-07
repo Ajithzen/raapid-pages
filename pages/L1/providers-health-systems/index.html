@@ -1109,6 +1109,45 @@ main .ph { background: var(--grey-50); }
   }
 }
 
+
+/* ---------- Form section, dark (7 Dec 2026): Midnight Indigo, full bleed, running straight into the footer (whose headline, CTA and
+   corner artwork are removed on this page). Copy and fields use the footer's light violets; the footer's glass tubes sit in the
+   section's bottom-left corner, turned 180°, fading towards the copy and the form. ---------- */
+main > section.container.demo-dark {
+  max-width: none; position: relative; isolation: isolate; overflow: hidden; background: var(--raapid-navy);
+  padding-inline: max(var(--page-x), calc((100% - var(--max)) / 2 + var(--page-x)));
+  padding-block: calc(var(--section-y) + 16px);
+}
+.df-tubes {
+  position: absolute; left: 0; bottom: 0; z-index: -1; pointer-events: none;
+  width: min(56%, 960px); aspect-ratio: 1659 / 948; transform: rotate(180deg);
+  background: url("assets/img-footer-tubes.webp") right top / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, #000 30%, transparent 78%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to left, #000 55%, transparent 100%), linear-gradient(to bottom, #000 30%, transparent 78%);
+          mask-composite: intersect;
+}
+.demo-dark .df-copy h2, .demo-dark .df-copy h2 .t-h1-bold { color: var(--white); }
+.demo-dark .df-lede { color: var(--violet-150); }
+.demo-dark .ff label { color: var(--violet-150); }
+.demo-dark .ff:has(.ff-input:not(:placeholder-shown)) label { color: var(--violet-300); }
+.demo-dark .ff:focus-within label, .demo-dark .ff-req { color: var(--violet-300); }
+.demo-dark .ff-input { color: var(--white); border-bottom-color: var(--indigo-700); caret-color: var(--violet-300); }
+.demo-dark .ff:hover .ff-input { border-bottom-color: var(--violet-300); }
+.demo-dark .ff::after { background: var(--violet-300); }
+.demo-dark .ff::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23ab9cff' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E"); }
+.demo-dark .ff:has(.ff-input:focus-visible) .ff-input { outline-color: var(--white); }
+.demo-dark .ff-input:-webkit-autofill { -webkit-text-fill-color: var(--white); transition: background-color 9999s; }
+.demo-dark .ff-consent { color: var(--violet-150); }
+.demo-dark .ff-consent a { color: var(--white); }
+.demo-dark .ff-consent a:hover, .demo-dark .ff-consent a:focus-visible { color: var(--violet-300); }
+@media (max-width: 960px) { .df-tubes { width: 90%; opacity: .55; } }
+/* footer on this page: joins the dark form section (no white gap, no corner artwork); its separator line now opens it */
+.site-footer { margin-top: 0; }
+.site-footer::before { display: none; }
+.site-footer > .container { padding-top: 0; }
+.site-footer .footer-links { margin-top: 0; }
+
 /* ---------- Customer Speak: proof figures + testimonial gallery (new element) ---------- */
 .proof-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); margin-top: var(--head-gap); }
 .proof-cols { grid-template-rows: repeat(3, auto); }
@@ -1825,7 +1864,8 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
 
   <!-- ---------- Form section: split (chosen 7 Dec 2026). Copy left (6/12), minimal form right (5/12), plain white ---------- -->
   <!-- Destination: Request a Demo L2 (URL to be supplied) -->
-  <section class="container" id="request-demo" aria-labelledby="demo-title">
+  <section class="container demo-dark rb-navy" id="request-demo" aria-labelledby="demo-title">
+    <div class="df-tubes" aria-hidden="true"></div>   <!-- the footer's glass tubes, moved here and turned to the bottom-left corner -->
     <div class="df1">
       <div class="df-copy">
         <h2 id="demo-title" class="t-h1-light split-head">See <span class="t-h1-bold">RAAPID in Action.</span></h2>
@@ -1857,13 +1897,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
 <footer class="site-footer rb-navy">
 <div class="container">
   <div class="footer-top">
-    <div class="footer-intro">
-      <p class="footer-title t-h2-light split-head">Put clinical intelligence to work&nbsp;<span class="t-h2-bold">for your revenue integrity.</span></p>
-      <a href="#" class="rb rb-primary footer-cta">
-        <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
-        <span class="t-link-s-medium">Request a demo</span>
-      </a>
-    </div>
+    <!-- Footer headline + CTA removed on this page (7 Dec 2026): the dark form section above now closes the page -->
     <div class="footer-links">
       <nav class="footer-col" aria-label="Health Plans">
         <p class="footer-head t-link-s-medium">Health Plans</p>
