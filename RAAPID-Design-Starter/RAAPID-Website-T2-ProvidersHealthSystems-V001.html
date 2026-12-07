@@ -1089,6 +1089,26 @@ main .ph { background: var(--grey-50); }
   .df1 .df-form { margin-top: var(--space-group); padding: 0; }
 }
 
+
+/* Platform band photo (7 Dec 2026): a brighter office photo, so a stronger overlay than the Labs band keeps the white copy readable:
+   a Midnight Indigo tint over the whole photo plus a dark gradient behind the copy on the left. */
+.labs.labs--platform {
+  background:
+    linear-gradient(90deg, rgba(14, 10, 30, .92) 0%, rgba(14, 10, 30, .8) 38%, rgba(14, 10, 30, .45) 62%, rgba(14, 10, 30, .25) 100%),
+    linear-gradient(rgba(33, 21, 74, .35), rgba(33, 21, 74, .35)),
+    url("assets/img-platform-band.jpg") right center / cover no-repeat,
+    var(--raapid-navy);
+}
+@media (max-width: 960px) {
+  .labs.labs--platform {
+    background:
+      linear-gradient(90deg, rgba(14, 10, 30, .9) 0%, rgba(14, 10, 30, .75) 60%, rgba(14, 10, 30, .55) 100%),
+      linear-gradient(rgba(33, 21, 74, .35), rgba(33, 21, 74, .35)),
+      url("assets/img-platform-band.jpg") 75% center / cover no-repeat,
+      var(--raapid-navy);
+  }
+}
+
 /* ---------- Customer Speak: proof figures + testimonial gallery (new element) ---------- */
 .proof-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); margin-top: var(--head-gap); }
 .proof-cols { grid-template-rows: repeat(3, auto); }
@@ -1209,27 +1229,27 @@ main .ph { background: var(--grey-50); }
 @keyframes demo-float { from { transform: translateY(0) rotate(var(--rot)) scale(1.05); } to { transform: translateY(-8px) rotate(var(--rot)) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .demo-art img { animation: none; } }
 .demo-form { grid-column: 8 / span 5; display: flex; flex-direction: column; justify-content: center; background: none; padding: 64px 0 64px 64px; }   /* rulebook 8: 7/12 copy + 5/12 form; plain white, no panel (7 Dec 2026) */
-.ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-item) var(--grid-gap); }   /* 24px between rows (plus the 24px the label floats into) */
+.ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-close) var(--grid-gap); }   /* 16px between rows (plus the 20px the label floats into) */
 /* Fields (7 Dec 2026, minimal + floating labels): no box, one 1px Grey 150 line under each field. At rest the label sits inside the
    field at the size of the typed text (t-link-xs-medium scaled to 18px, matching t-body-s-regular), Grey 550; on focus or once filled it glides up above the
    line at its own 16px, Grey 950 (violet while typing). The line darkens on hover and a 2px violet line draws across under the active
    field; a small violet tick appears once a field is filled in correctly. Kit type only. */
-.ff { position: relative; min-width: 0; padding-top: 24px; }
+.ff { position: relative; min-width: 0; padding-top: 20px; }
 .ff--full { grid-column: 1 / -1; }
 .ff label {
   position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; color: var(--grey-550); white-space: nowrap;
-  transform-origin: left top; transform: translateY(30px) scale(1.125);   /* at rest: 18px, the same size as the body copy and the typed text */
+  transform-origin: left top; transform: translateY(24px) scale(1.125);   /* at rest: 18px, the same size as the body copy and the typed text */
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), color .2s ease;
 }
 .ff:focus-within label, .ff:has(.ff-input:not(:placeholder-shown)) label { transform: none; color: var(--grey-950); }
 .ff:focus-within label { color: var(--raapid-violet); }
 .ff-req { color: var(--raapid-violet); }
 .ff-input {
-  display: block; width: 100%; margin: 0; padding: 6px 32px 12px 0; border-radius: 0; appearance: none; min-height: 48px;   /* typed text in t-body-s-regular, like the body copy */
+  display: block; width: 100%; margin: 0; padding: 4px 32px 8px 0; border-radius: 0; appearance: none; min-height: 40px;   /* typed text in t-body-s-regular, like the body copy */
   background: transparent; color: var(--grey-950); border: 0; border-bottom: 1px solid var(--grey-150); caret-color: var(--raapid-violet);
   transition: border-color .2s ease;
 }
-textarea.ff-input { min-height: 112px; resize: vertical; }
+textarea.ff-input { min-height: 80px; resize: vertical; }
 .ff-input::placeholder { color: transparent; }
 .ff:hover .ff-input { border-color: var(--grey-550); }
 .ff-input:focus, .ff-input:focus-visible { outline: none; }
@@ -1237,14 +1257,14 @@ textarea.ff-input { min-height: 112px; resize: vertical; }
 .ff:focus-within::after { transform: scaleX(1); }   /* a 2px violet line draws across under the active field */
 .ff:has(.ff-input:focus-visible) .ff-input { outline: 2px solid var(--raapid-navy); outline-offset: 4px; }   /* keyboard focus stays obvious */
 .ff::before {   /* valid tick, on the line at the right */
-  content: ""; position: absolute; right: 0; bottom: 16px; width: 16px; height: 16px; opacity: 0; transform: scale(.6); pointer-events: none;
+  content: ""; position: absolute; right: 0; bottom: 12px; width: 16px; height: 16px; opacity: 0; transform: scale(.6); pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%235e58e0' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 16px no-repeat;
   transition: opacity .2s ease, transform .2s cubic-bezier(.2, .8, .2, 1);
 }
 .ff:has(input.ff-input:not(:placeholder-shown):valid)::before { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .ff::before, .ff::after, .ff-input, .ff label { transition: none; } }
 .ff-help { color: var(--grey-550); }
-.ff-consent { margin: var(--grid-gap) 0 0; max-width: 520px; color: var(--grey-550); }   /* consent line just above the submit (t-body-xs-regular, Grey 550) */
+.ff-consent { margin: var(--space-item) 0 0; max-width: 520px; color: var(--grey-550); }   /* consent line just above the submit (t-body-xs-regular, Grey 550) */
 .ff-consent a { color: var(--grey-950); text-decoration: underline; text-underline-offset: 3px; }
 .ff-consent a:hover, .ff-consent a:focus-visible { color: var(--raapid-violet); }
 .demo-form .rb { margin-top: var(--space-item); align-self: flex-start; }   /* natural-width submit under the consent line */
@@ -1671,9 +1691,9 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
     </div>
   </section>
 
-  <!-- ---------- Platform callout: same full-bleed photo band as the home page's RAAPID Labs section (photo reused for now) ---------- -->
+  <!-- ---------- Platform callout: same full-bleed photo band as the home page's RAAPID Labs section, with its own photo (7 Dec 2026) ---------- -->
   <section class="container labs-wrap" aria-labelledby="platform-title">
-    <div class="labs labs--photo rb-navy">
+    <div class="labs labs--photo labs--platform rb-navy">
       <h2 id="platform-title" class="labs-title t-h2-light split-head"><span class="t-h2-bold">The Intelligence</span> Powering Your Workflows.</h2>
       <div class="labs-side">
         <p class="labs-text t-body-s-regular">Explore how RAAPID's Neuro-Symbolic AI brings explainable clinical reasoning to risk adjustment, documentation and coding, supporting better-informed patient care with less administrative burden on physicians.</p>
