@@ -1081,16 +1081,11 @@ main .ph { background: var(--grey-50); }
 .df-lede { margin: var(--space-item) 0 0; max-width: 480px; color: var(--grey-550); }
 .demo-form.df-form { padding: 0; background: none; }   /* beats the old .demo-form panel padding at every width */
 .df1 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: stretch; }
-.df1 .df-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; }   /* heading + lede at the top, the glass plates fill the foot of the column */
-.df-art { margin: auto 0 0; width: min(100%, 480px); aspect-ratio: 4 / 3; overflow: hidden; pointer-events: none; }
-.df-art img { display: block; width: 100%; height: 100%; object-fit: contain; transform: rotate(38deg) scale(1.15); animation: df-float 6s ease-in-out infinite alternate; }   /* white-background version of the plates, rotated so the stack lies along the bottom */
-@keyframes df-float { from { transform: translateY(0) rotate(38deg) scale(1.15); } to { transform: translateY(-8px) rotate(38deg) scale(1.15); } }
-@media (prefers-reduced-motion: reduce) { .df-art img { animation: none; } }
+.df1 .df-copy { grid-column: 1 / span 6; }   /* heading + lede at the top of the column */
 .df1 .df-form { grid-column: 8 / span 5; }
 @media (max-width: 960px) {
   .df1 .df-copy, .df1 .df-form { grid-column: 1 / -1; }
   .df1 .df-copy { display: block; }
-  .df-art { margin-top: var(--space-group); width: min(100%, 360px); }
   .df1 .df-form { margin-top: var(--space-group); padding: 0; }
 }
 
@@ -1216,21 +1211,21 @@ main .ph { background: var(--grey-50); }
 .demo-form { grid-column: 8 / span 5; display: flex; flex-direction: column; justify-content: center; background: none; padding: 64px 0 64px 64px; }   /* rulebook 8: 7/12 copy + 5/12 form; plain white, no panel (7 Dec 2026) */
 .ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-group) var(--grid-gap); }
 /* Fields (7 Dec 2026, minimal + floating labels): no box, one 1px Grey 150 line under each field. At rest the label sits inside the
-   field at the size of the typed text (t-link-xs-medium scaled 1.5 = 24px), Grey 550; on focus or once filled it glides up above the
+   field at the size of the typed text (t-link-xs-medium scaled to 18px, matching t-body-s-regular), Grey 550; on focus or once filled it glides up above the
    line at its own 16px, Grey 950 (violet while typing). The line darkens on hover and a 2px violet line draws across under the active
    field; a small violet tick appears once a field is filled in correctly. Kit type only. */
 .ff { position: relative; min-width: 0; padding-top: 24px; }
 .ff--full { grid-column: 1 / -1; }
 .ff label {
   position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; color: var(--grey-550); white-space: nowrap;
-  transform-origin: left top; transform: translateY(32px) scale(1.5);
+  transform-origin: left top; transform: translateY(30px) scale(1.125);   /* at rest: 18px, the same size as the body copy and the typed text */
   transition: transform .35s cubic-bezier(.2, .8, .2, 1), color .2s ease;
 }
 .ff:focus-within label, .ff:has(.ff-input:not(:placeholder-shown)) label { transform: none; color: var(--grey-950); }
 .ff:focus-within label { color: var(--raapid-violet); }
 .ff-req { color: var(--raapid-violet); }
 .ff-input {
-  display: block; width: 100%; margin: 0; padding: 6px 32px 12px 0; border-radius: 0; appearance: none; min-height: 56px;   /* typed text in t-body-l-light */
+  display: block; width: 100%; margin: 0; padding: 6px 32px 12px 0; border-radius: 0; appearance: none; min-height: 48px;   /* typed text in t-body-s-regular, like the body copy */
   background: transparent; color: var(--grey-950); border: 0; border-bottom: 1px solid var(--grey-150); caret-color: var(--raapid-violet);
   transition: border-color .2s ease;
 }
@@ -1242,7 +1237,7 @@ textarea.ff-input { min-height: 112px; resize: vertical; }
 .ff:focus-within::after { transform: scaleX(1); }   /* a 2px violet line draws across under the active field */
 .ff:has(.ff-input:focus-visible) .ff-input { outline: 2px solid var(--raapid-navy); outline-offset: 4px; }   /* keyboard focus stays obvious */
 .ff::before {   /* valid tick, on the line at the right */
-  content: ""; position: absolute; right: 0; bottom: 18px; width: 16px; height: 16px; opacity: 0; transform: scale(.6); pointer-events: none;
+  content: ""; position: absolute; right: 0; bottom: 16px; width: 16px; height: 16px; opacity: 0; transform: scale(.6); pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%235e58e0' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 16px no-repeat;
   transition: opacity .2s ease, transform .2s cubic-bezier(.2, .8, .2, 1);
 }
@@ -1815,16 +1810,15 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
       <div class="df-copy">
         <h2 id="demo-title" class="t-h1-light split-head">See <span class="t-h1-bold">RAAPID in Action.</span></h2>
         <p class="df-lede t-body-s-regular">Tell us what you want to improve in risk adjustment, documentation or coding. We'll show you how RAAPID's platform can support your goals and how you can measure success.</p>
-        <div class="df-art"><img src="assets/img-form-plates-white.jpg" alt="" width="600" height="777" loading="lazy" decoding="async"></div>
       </div>
       <form class="demo-form df-form" action="#" method="post">
         <div class="ff-grid">
-          <div class="ff"><label for="ff-first" class="t-link-xs-medium">First name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-first" name="first_name" class="ff-input t-body-l-light" placeholder=" " type="text" autocomplete="given-name" required></div>
-          <div class="ff"><label for="ff-last" class="t-link-xs-medium">Last name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-last" name="last_name" class="ff-input t-body-l-light" placeholder=" " type="text" autocomplete="family-name" required></div>
-          <div class="ff"><label for="ff-email" class="t-link-xs-medium">Business email<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-email" name="email" class="ff-input t-body-l-light" placeholder=" " type="email" autocomplete="work email" required></div>
-          <div class="ff"><label for="ff-org" class="t-link-xs-medium">Organization name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-org" name="organization" class="ff-input t-body-l-light" placeholder=" " type="text" autocomplete="organization" required></div>
-          <div class="ff ff--full"><label for="ff-phone" class="t-link-xs-medium">Phone (optional)</label><input id="ff-phone" name="phone" class="ff-input t-body-l-light" placeholder=" " type="tel" autocomplete="tel"></div>
-          <div class="ff ff--full"><label for="ff-help" class="t-link-xs-medium">How can we help you?</label><textarea id="ff-help" name="message" class="ff-input t-body-l-light" placeholder=" " rows="3"></textarea></div>
+          <div class="ff"><label for="ff-first" class="t-link-xs-medium">First name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-first" name="first_name" class="ff-input t-body-s-regular" placeholder=" " type="text" autocomplete="given-name" required></div>
+          <div class="ff"><label for="ff-last" class="t-link-xs-medium">Last name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-last" name="last_name" class="ff-input t-body-s-regular" placeholder=" " type="text" autocomplete="family-name" required></div>
+          <div class="ff"><label for="ff-email" class="t-link-xs-medium">Business email<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-email" name="email" class="ff-input t-body-s-regular" placeholder=" " type="email" autocomplete="work email" required></div>
+          <div class="ff"><label for="ff-org" class="t-link-xs-medium">Organization name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-org" name="organization" class="ff-input t-body-s-regular" placeholder=" " type="text" autocomplete="organization" required></div>
+          <div class="ff ff--full"><label for="ff-phone" class="t-link-xs-medium">Phone (optional)</label><input id="ff-phone" name="phone" class="ff-input t-body-s-regular" placeholder=" " type="tel" autocomplete="tel"></div>
+          <div class="ff ff--full"><label for="ff-help" class="t-link-xs-medium">How can we help you?</label><textarea id="ff-help" name="message" class="ff-input t-body-s-regular" placeholder=" " rows="3"></textarea></div>
         </div>
         <!-- Privacy Policy URL to be supplied -->
         <p class="ff-consent t-body-xs-regular">By submitting this form, you agree that RAAPID may contact you about your request and process your information as described in our <a href="#">Privacy Policy</a>.</p>
