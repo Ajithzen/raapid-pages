@@ -1050,6 +1050,8 @@ main .ph { background: var(--grey-50); }
 /* ---------- Solutions: alternating solution rows (new element) ---------- */
 .sol-rows { margin-top: var(--head-gap); display: flex; flex-direction: column; gap: calc(var(--head-gap) * 1.5); }
 .sol-steps { display: none; }   /* thumbnails show on desktop only (sticky layout) */
+.sol-media .sol-num { position: absolute; top: var(--space-item); left: var(--space-item); z-index: 1; padding: 6px 12px; background: var(--white); color: var(--grey-550); }   /* "01 / 04" tag on each solution photo */
+.sol-media .sol-num b { font-weight: inherit; color: var(--raapid-violet); }
 .sol-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: stretch; }
 .sol-body { grid-column: 1 / span 5; grid-row: 1; display: flex; flex-direction: column; }
 .sol-media { grid-column: 7 / span 6; grid-row: 1; position: relative; overflow: hidden; min-height: 480px; }
@@ -1273,7 +1275,7 @@ textarea.ff-input { min-height: 128px; padding-top: 30px; resize: vertical; }
    All content is always readable; nothing is hidden behind clicks. Below 1101px the solutions stack (photo first). */
 @media (min-width: 1101px) {
   html.opt-3 .sol-rows { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); gap: 0 var(--grid-gap); margin-top: var(--head-gap);
-    --sol-h: min(580px, calc(100vh - 300px)); --sol-top: max(96px, calc(50vh - (var(--sol-h) + 104px) / 2)); }   /* frame height + top, shared with the thumbnails */
+    --sol-h: min(680px, calc(100vh - 192px)); --sol-top: max(96px, calc(50vh - var(--sol-h) / 2)); --th: 80px; }   /* frame height + top and thumbnail size, shared with the thumbnail column */
   html.opt-3 .site-header:not(.is-hidden) ~ main .sol-rows { --sol-top: calc(var(--header-h, 128px) + 24px); }
   html.opt-3 .sol-row { display: contents; }
   html.opt-3 .sol-row .sol-body, html.opt-3 .sol-row--flip .sol-body {
@@ -1287,24 +1289,26 @@ textarea.ff-input { min-height: 128px; padding-top: 30px; resize: vertical; }
   html.opt-3 .sol-row.is-current .sol-body { opacity: 1; }
   html.opt-3 .sol-row .sol-body + .sol-media, html.opt-3 .sol-row--flip .sol-media {
     grid-column: 1 / span 6; grid-row: 1 / span 4; align-self: start; position: sticky;   /* photo on the left */ top: var(--sol-top);
-    height: var(--sol-h); min-height: 0; z-index: 0; margin-bottom: calc(88px + var(--space-close));   /* room kept under the frame for the thumbnails, so they never overlap at the end of the section */
+    height: var(--sol-h); min-height: 0; z-index: 0;
     opacity: 0; transition: opacity .7s ease;
   }
   html.opt-3 .sol-row.is-current .sol-media { opacity: 1; z-index: 1; }
   html.opt-3 .sol-row .sol-body + .sol-media { transition: opacity .7s ease, top .35s cubic-bezier(.2, .8, .2, 1); }
   html.opt-3 .sol-media .sol-img { transform: scale(1.05); transition: transform 1.4s cubic-bezier(.2, .8, .2, 1); }
   html.opt-3 .sol-row.is-current .sol-media .sol-img { transform: none; }
-  /* thumbnails: a row of three small squares under the photo frame (right-aligned), showing the solutions not on screen; the frame is
-     shortened so frame + thumbnails fit the viewport together */
+  /* thumbnails: a column of three small squares just right of the photo frame, bottom-aligned with it (sketch, 7 Dec 2026); they show
+     the solutions not on screen, each with its number */
   html.opt-3 .sol-steps {
-    grid-column: 1 / span 6; grid-row: 1 / span 4; align-self: start; justify-self: end; position: sticky; z-index: 2;
-    top: calc(var(--sol-top) + var(--sol-h) + var(--space-close)); margin: calc(var(--sol-h) + var(--space-close)) 0 0; padding: 0; list-style: none;   /* starts under the frame, sticks with it */
-    display: flex; gap: var(--space-pair); transition: top .35s cubic-bezier(.2, .8, .2, 1);
+    grid-column: 7; grid-row: 1 / span 4; align-self: start; position: sticky; z-index: 2;
+    --stack: calc(3 * var(--th) + 2 * var(--space-pair));
+    top: calc(var(--sol-top) + var(--sol-h) - var(--stack)); margin: calc(var(--sol-h) - var(--stack)) 0 0; padding: 0; list-style: none;   /* starts level with the frame's foot, sticks with it */
+    display: flex; flex-direction: column; gap: var(--space-pair); transition: top .35s cubic-bezier(.2, .8, .2, 1);
   }
   html.opt-3 .sol-steps li:has(a[aria-current]) { display: none; }   /* the current solution is already in the big frame */
-  html.opt-3 .sol-steps a { display: block; width: 88px; height: 88px; overflow: hidden; background: var(--grey-50); outline: 1px solid transparent; outline-offset: 0; transition: outline-color .25s ease; }
+  html.opt-3 .sol-steps a { position: relative; display: block; width: var(--th); height: var(--th); overflow: hidden; background: var(--grey-50); text-decoration: none; }
   html.opt-3 .sol-steps img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-  html.opt-3 .sol-steps a:hover, html.opt-3 .sol-steps a:focus-visible { outline: 2px solid var(--raapid-violet); }
+  html.opt-3 .sol-steps .sol-num { position: absolute; left: 0; bottom: 0; padding: 2px 6px; background: var(--white); color: var(--brand-navy); }
+  html.opt-3 .sol-steps a:hover, html.opt-3 .sol-steps a:focus-visible { outline: 2px solid var(--raapid-violet); outline-offset: 0; }
   html.opt-3 .sol-steps a:hover img { transform: scale(1.06); }
   /* no eyebrow above each solution (feedback 4 Dec); points one below the other */
   html.opt-3 .sol-body h3 { max-width: none; margin-top: 0; }
@@ -1585,7 +1589,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           </div>
           </div>
         </div>
-        <div class="sol-media"><img class="sol-img" src="assets/img-sol-prospective-risk-adjustment-v4.jpg" alt="Violet glass panels arranged in a circle" width="1600" height="1600" loading="lazy" decoding="async"></div>
+        <div class="sol-media"><span class="sol-num t-eyebrow" aria-hidden="true"><b>01</b> / 04</span><img class="sol-img" src="assets/img-sol-prospective-risk-adjustment-v4.jpg" alt="Violet glass panels arranged in a circle" width="1600" height="1600" loading="lazy" decoding="async"></div>
       </article>
 
       <!-- Clinical Documentation Integrity -->
@@ -1609,7 +1613,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           </div>
           </div>
         </div>
-        <div class="sol-media"><img class="sol-img" src="assets/img-sol-cdi-v3.jpg" alt="Stacked violet glass layers" width="1254" height="1254" loading="lazy" decoding="async"></div>
+        <div class="sol-media"><span class="sol-num t-eyebrow" aria-hidden="true"><b>02</b> / 04</span><img class="sol-img" src="assets/img-sol-cdi-v3.jpg" alt="Stacked violet glass layers" width="1254" height="1254" loading="lazy" decoding="async"></div>
       </article>
 
       <!-- Medical Coding -->
@@ -1633,7 +1637,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           </div>
           </div>
         </div>
-        <div class="sol-media"><img class="sol-img" src="assets/img-sol-medical-coding-v3.jpg" alt="Violet glass bars receding along a bright corridor" width="1254" height="1254" loading="lazy" decoding="async"></div>
+        <div class="sol-media"><span class="sol-num t-eyebrow" aria-hidden="true"><b>03</b> / 04</span><img class="sol-img" src="assets/img-sol-medical-coding-v3.jpg" alt="Violet glass bars receding along a bright corridor" width="1254" height="1254" loading="lazy" decoding="async"></div>
       </article>
 
       <!-- Medical Coding Services -->
@@ -1656,14 +1660,14 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           </div>
           </div>
         </div>
-        <div class="sol-media"><img class="sol-img" src="assets/img-sol-medical-coding-services-v3.jpg" alt="Clusters of violet glass columns" width="1316" height="1195" loading="lazy" decoding="async"></div>
+        <div class="sol-media"><span class="sol-num t-eyebrow" aria-hidden="true"><b>04</b> / 04</span><img class="sol-img" src="assets/img-sol-medical-coding-services-v3.jpg" alt="Clusters of violet glass columns" width="1316" height="1195" loading="lazy" decoding="async"></div>
       </article>
-      <!-- Thumbnails (desktop, 7 Dec 2026): under the photo frame, the other three solutions as small square images; click one to jump to it -->
+      <!-- Thumbnails (desktop, 7 Dec 2026): a column right of the photo frame, the other three solutions as small square images with their number; click one to jump to it -->
       <ol class="sol-steps" aria-label="Solutions">
-        <li><a href="#panel-sol-pra" aria-label="Prospective Risk Adjustment"><img src="assets/img-sol-prospective-risk-adjustment-v4.jpg" alt="" width="88" height="88" loading="lazy" decoding="async"></a></li>
-        <li><a href="#panel-sol-cdi" aria-label="Clinical Documentation Integrity"><img src="assets/img-sol-cdi-v3.jpg" alt="" width="88" height="88" loading="lazy" decoding="async"></a></li>
-        <li><a href="#panel-sol-coding" aria-label="Medical Coding"><img src="assets/img-sol-medical-coding-v3.jpg" alt="" width="88" height="88" loading="lazy" decoding="async"></a></li>
-        <li><a href="#panel-sol-services" aria-label="Medical Coding Services"><img src="assets/img-sol-medical-coding-services-v3.jpg" alt="" width="88" height="88" loading="lazy" decoding="async"></a></li>
+        <li><a href="#panel-sol-pra" aria-label="Prospective Risk Adjustment"><img src="assets/img-sol-prospective-risk-adjustment-v4.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="sol-num t-eyebrow" aria-hidden="true">01</span></a></li>
+        <li><a href="#panel-sol-cdi" aria-label="Clinical Documentation Integrity"><img src="assets/img-sol-cdi-v3.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="sol-num t-eyebrow" aria-hidden="true">02</span></a></li>
+        <li><a href="#panel-sol-coding" aria-label="Medical Coding"><img src="assets/img-sol-medical-coding-v3.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="sol-num t-eyebrow" aria-hidden="true">03</span></a></li>
+        <li><a href="#panel-sol-services" aria-label="Medical Coding Services"><img src="assets/img-sol-medical-coding-services-v3.jpg" alt="" width="80" height="80" loading="lazy" decoding="async"><span class="sol-num t-eyebrow" aria-hidden="true">04</span></a></li>
       </ol>
     </div>
     </div>
