@@ -1057,8 +1057,8 @@ main .ph { background: var(--grey-50); }
 .sol-media .ph { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sol-media .sol-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }   /* solution photo fills the panel, faces kept in frame */
 .sol-body h3 { margin: 0; max-width: 560px; text-wrap: balance; }
-.sol-text { margin-top: var(--space-close); color: var(--brand-navy); max-width: 640px; }
-.sol-with { margin-top: var(--space-group) !important; color: var(--brand-navy); }
+.sol-text { margin-top: var(--space-close); color: var(--grey-950); max-width: 640px; }   /* intro copy in Grey 950 (7 Dec 2026) */
+.sol-with { margin-top: var(--space-group) !important; color: var(--raapid-violet); }   /* "With RAAPID:" in Body M Bold, RAAPID Violet (7 Dec 2026) */
 .check-list { list-style: none; margin: var(--space-close) 0 0; padding: 0; border-bottom: 1px solid var(--grey-150); }   /* closing line before Explore: light 1px Grey 150 by request (rulebook 7.5 default is 2px Grey 950) */
 .check-list li { display: grid; grid-template-columns: 10px minmax(0, 1fr); column-gap: 16px; padding: 16px 0; color: var(--grey-550); }
 .check-list li + li { border-top: 1px solid var(--grey-150); }   /* 7.5: light line between items only */
@@ -1168,13 +1168,13 @@ main .ph { background: var(--grey-50); }
 .demo-copy { grid-column: 1 / span 6; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 680px; padding: 64px; background: var(--grey-100); }
 .demo-copy h2 { margin: 0; text-wrap: balance; position: relative; z-index: 1; }
 .demo-copy p { margin-top: var(--space-item); max-width: 480px; color: var(--grey-950); position: relative; z-index: 1; }
-.demo-art {   /* zoomed-in crop of the cube, anchored in the bottom-right corner and bleeding off both edges; a radial mask fades it toward the text */
-  position: absolute; right: -6%; bottom: -10%; width: 58%; aspect-ratio: 1102 / 1427; z-index: 0; margin: 0; pointer-events: none;
-  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 54% 56%, #000 72%, transparent 100%); mask-image: radial-gradient(ellipse 72% 72% at 54% 56%, #000 72%, transparent 100%);
+.demo-art {   /* plates rotated so the stack lies along the bottom of the panel (7 Dec 2026): fills the bottom-left that was empty; a soft mask fades the edges into the Grey 100 panel */
+  position: absolute; right: -4%; bottom: -36%; width: 104%; aspect-ratio: 1 / 1; z-index: 0; margin: 0; pointer-events: none; --rot: 38deg;
+  -webkit-mask-image: radial-gradient(ellipse 70% 58% at 50% 58%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 70% 58% at 50% 58%, #000 62%, transparent 100%);
 }
-.demo-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover;
+.demo-art img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transform: rotate(var(--rot)) scale(1.05);
   animation: demo-float 6s ease-in-out infinite alternate; }   /* the section's one ambient motion: a slow 8px drift */
-@keyframes demo-float { from { transform: translateY(0) scale(1.02); } to { transform: translateY(-8px) scale(1.02); } }
+@keyframes demo-float { from { transform: translateY(0) rotate(var(--rot)) scale(1.05); } to { transform: translateY(-8px) rotate(var(--rot)) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .demo-art img { animation: none; } }
 .demo-form { grid-column: 7 / span 6; display: flex; flex-direction: column; justify-content: center; background: var(--grey-50); padding: 64px; }
 .ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-close); }
@@ -1217,7 +1217,7 @@ textarea.ff-input { min-height: 128px; padding-top: 30px; resize: vertical; }
   .demo-copy, .demo-form { grid-column: 1 / -1; }
   .demo-copy { min-height: 0; padding: 48px 48px 0; }
   .demo-copy { min-height: 0; padding-bottom: 380px; }   /* room under the text for the corner cube */
-  .demo-art { right: -32px; bottom: -40px; width: min(320px, 48%); }   /* stacked: the cube still sits in the panel's bottom-right corner */
+  .demo-art { right: -4%; bottom: -46%; width: 88%; }   /* stacked: the rotated plates run along the bottom of the panel */
   .demo-form { padding: 48px; }
   .tg-card { flex-basis: 100%; }
   .tg--cards .tg-card { flex-basis: calc((100% - var(--grid-gap)) / 2); }
@@ -1238,7 +1238,7 @@ textarea.ff-input { min-height: 128px; padding-top: 30px; resize: vertical; }
   .demo-form { padding: var(--space-item); }
   .demo-copy { padding: var(--space-item) var(--space-item) 0; }
   .demo-copy { padding-bottom: 290px; }
-  .demo-art { right: -24px; bottom: -32px; width: 64%; }
+  .demo-art { right: -8%; bottom: -30%; width: 116%; }
   .ff-grid { grid-template-columns: minmax(0, 1fr); }
   .sol-body .rb-link, .proof .rb-link { white-space: normal; }   /* long link labels wrap on phones, as T1 card CTAs do */
   main h1, main h2 { hyphens: manual; -webkit-hyphens: manual; }   /* long words split only at their soft hyphen, as on the T1 Labs heading */
@@ -1543,6 +1543,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
             <a href="#" class="rb rb-link"><span class="t-link-s-medium">Explore Prospective Risk Adjustment</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
           </div>
           <div class="sol-points">
+            <p class="sol-with t-body-m-bold">With RAAPID:</p>
             <ul class="check-list">
             <li><p><span class="t-body-s-bold">Pre-visit targeting and suspecting:</span> <span class="t-body-s-regular">Identify emerging suspects and recapture opportunities, with supporting evidence for team validation.</span></p></li>
             <li><p><span class="t-body-s-bold">Insights within the EHR:</span> <span class="t-body-s-regular">Deliver validated findings and concise clinical justification for physician assessment at the point of care.</span></p></li>
@@ -1565,6 +1566,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
             <a href="#" class="rb rb-link"><span class="t-link-s-medium">Explore Clinical Documentation Integrity</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
           </div>
           <div class="sol-points">
+            <p class="sol-with t-body-m-bold">With RAAPID:</p>
             <ul class="check-list">
             <li><p><span class="t-body-s-bold">High-impact charts first:</span> <span class="t-body-s-regular">Reviewers start with the cases most likely to change the outcome.</span></p></li>
             <li><p><span class="t-body-s-bold">Evidence-backed queries for physician review:</span> <span class="t-body-s-regular">Each one cites the exact chart evidence behind it.</span></p></li>
@@ -1588,6 +1590,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
             <a href="#" class="rb rb-link"><span class="t-link-s-medium">Explore Medical Coding</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
           </div>
           <div class="sol-points">
+            <p class="sol-with t-body-m-bold">With RAAPID:</p>
             <ul class="check-list">
             <li><p><span class="t-body-s-bold">Suggestions you can check:</span> <span class="t-body-s-regular">Every suggested code links to the chart documentation that supports it.</span></p></li>
             <li><p><span class="t-body-s-bold">Review in one view:</span> <span class="t-body-s-regular">Accept, edit or reject additions, deletions and corrections on a single screen.</span></p></li>
@@ -1611,6 +1614,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
             <a href="#" class="rb rb-link"><span class="t-link-s-medium">Explore Medical Coding Services</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
           </div>
           <div class="sol-points">
+            <p class="sol-with t-body-m-bold">With RAAPID:</p>
             <ul class="check-list">
             <li><p><span class="t-body-s-bold">Backlogs managed to agreed measures:</span> <span class="t-body-s-regular">Address volume spikes with surge capacity, while tracking quality and completion.</span></p></li>
             <li><p><span class="t-body-s-bold">Flexible delivery model:</span> <span class="t-body-s-regular">Choose onshore, offshore or hybrid delivery to fit your team.</span></p></li>
