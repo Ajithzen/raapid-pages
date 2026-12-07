@@ -1198,28 +1198,28 @@ main .ph { background: var(--grey-50); }
   animation: demo-float 6s ease-in-out infinite alternate; }   /* the section's one ambient motion: a slow 8px drift */
 @keyframes demo-float { from { transform: translateY(0) rotate(var(--rot)) scale(1.05); } to { transform: translateY(-8px) rotate(var(--rot)) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .demo-art img { animation: none; } }
-.demo-form { grid-column: 8 / span 5; display: flex; flex-direction: column; justify-content: center; background: var(--grey-50); padding: 64px 56px; }   /* rulebook 8: 7/12 copy + 5/12 form */
-.ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-item) var(--space-close); }
+.demo-form { grid-column: 8 / span 5; display: flex; flex-direction: column; justify-content: center; background: none; padding: 64px 0 64px 64px; }   /* rulebook 8: 7/12 copy + 5/12 form; plain white, no panel (7 Dec 2026) */
+.ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap) var(--grid-gap); }
 /* Fields (7 Dec 2026, to the rulebook form spec): label above in t-link-xs-medium Grey 950 (required mark in violet), a square white
    input with a 1px Grey 150 border that darkens on hover; on focus a 2px violet line runs along the bottom; a small violet tick
    appears once a field is filled in correctly. Kit type only. */
-.ff { position: relative; min-width: 0; display: flex; flex-direction: column; gap: var(--space-pair); }
+.ff { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 0; }
 .ff--full { grid-column: 1 / -1; }
 .ff label { color: var(--grey-950); }
 .ff-req { color: var(--raapid-violet); }
-.ff-input {
-  display: block; width: 100%; margin: 0; padding: 14px 44px 14px 16px; border-radius: 0; appearance: none; min-height: 56px;
-  background: var(--white); color: var(--grey-950); border: 1px solid var(--grey-150);
+.ff-input {   /* minimal (7 Dec 2026): no box, one 1px Grey 150 line under the field */
+  display: block; width: 100%; margin: 0; padding: 8px 32px 12px 0; border-radius: 0; appearance: none; min-height: 48px;
+  background: transparent; color: var(--grey-950); border: 0; border-bottom: 1px solid var(--grey-150);
   transition: border-color .2s ease, box-shadow .2s ease;
 }
-textarea.ff-input { min-height: 136px; resize: vertical; }
+textarea.ff-input { min-height: 96px; resize: vertical; }
 .ff-input::placeholder { color: transparent; }
 .ff-input:hover { border-color: var(--grey-550); }
-.ff-input:focus, .ff-input:focus-visible { outline: none; border-color: var(--grey-150); box-shadow: inset 0 -2px 0 var(--raapid-violet); }   /* the violet line along the active field */
+.ff-input:focus, .ff-input:focus-visible { outline: none; border-color: var(--raapid-violet); box-shadow: inset 0 -1px 0 var(--raapid-violet); }   /* the violet line along the active field */
 .ff:focus-within label { color: var(--raapid-violet); }
 .ff:has(.ff-input:focus-visible) .ff-input { outline: 2px solid var(--raapid-navy); outline-offset: 2px; }   /* keyboard focus stays obvious */
 .ff::before {   /* valid tick, inside the field on the right */
-  content: ""; position: absolute; right: 16px; bottom: 20px; width: 16px; height: 16px; opacity: 0; transform: scale(.6); pointer-events: none;
+  content: ""; position: absolute; right: 0; bottom: 16px; width: 16px; height: 16px; opacity: 0; transform: scale(.6); pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%235e58e0' stroke-width='2' stroke-linecap='square'/%3E%3C/svg%3E") center / 16px no-repeat;
   transition: opacity .2s ease, transform .2s cubic-bezier(.2, .8, .2, 1);
 }
@@ -1227,7 +1227,7 @@ textarea.ff-input { min-height: 136px; resize: vertical; }
 @media (prefers-reduced-motion: reduce) { .ff::before, .ff-input { transition: none; } }
 .ff-help { color: var(--grey-550); }
 .demo-form .rb { margin-top: var(--grid-gap); align-self: stretch; justify-content: center; }   /* full-width submit across the form column */
-@media (min-width: 961px) and (max-width: 1280px) { .demo-form { padding: 48px 40px; } .ff-grid { grid-template-columns: minmax(0, 1fr); } }   /* narrow 5/12 column: one field per row */
+@media (min-width: 961px) and (max-width: 1280px) { .demo-form { padding: 48px 0 48px 40px; } .ff-grid { grid-template-columns: minmax(0, 1fr); } }   /* narrow 5/12 column: one field per row */
 
 /* ---------- T2 responsive ---------- */
 @media (max-width: 1100px) {
@@ -1238,7 +1238,7 @@ textarea.ff-input { min-height: 136px; resize: vertical; }
   .demo-copy { min-height: 0; padding: 48px 48px 0; }
   .demo-copy { min-height: 0; padding-bottom: 380px; }   /* room under the text for the corner cube */
   .demo-art { right: -4%; bottom: -46%; width: 88%; }   /* stacked: the rotated plates run along the bottom of the panel */
-  .demo-form { padding: 48px; }
+  .demo-form { padding: 48px 0 0; }   /* plain form: aligns with the page edge under the copy panel */
   .tg-card { flex-basis: 100%; }
   .tg--cards .tg-card { flex-basis: calc((100% - var(--grid-gap)) / 2); }
 }
@@ -1255,7 +1255,7 @@ textarea.ff-input { min-height: 136px; resize: vertical; }
   .proof .proof-fig { white-space: normal; }
   .proof-unit { display: block; margin: 8px 0 0; }   /* phones: the unit drops under the figure */
   .tg--cards .tg-card { flex-basis: 100%; padding: 0; }
-  .demo-form { padding: var(--space-item); }
+  .demo-form { padding: var(--space-group) 0 0; }
   .demo-copy { padding: var(--space-item) var(--space-item) 0; }
   .demo-copy { padding-bottom: 290px; }
   .demo-art { right: -8%; bottom: -30%; width: 116%; }
