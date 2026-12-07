@@ -483,6 +483,14 @@ main > section.ticker-wrap { max-width: none; padding-left: 0; padding-right: 0;
 .pillar-text { margin-top: var(--space-close); max-width: 580px; color: var(--grey-550); }
 .difference-note { margin-top: var(--head-gap); padding-top: var(--space-item); border-top: 1px solid var(--grey-150); color: var(--grey-550); }
 
+
+/* ---------- Platform callout (T2): centred head in a Grey 50 box, one text link ---------- */
+.pc-box { background: var(--grey-50); padding: var(--section-y) 48px; text-align: center; }
+.pc-box .platform-lede { color: var(--grey-550); }
+.pc-box h2 { text-wrap: balance; }
+.pc-link { margin-top: var(--space-item); }
+@media (max-width: 640px) { .pc-box { padding: var(--space-group) 24px; } }
+
 /* ---------- How RAAPID Delivers (platform) ---------- */
 .platform-head { text-align: center; max-width: 1040px; margin: 0 auto; }
 .platform-head .eyebrow { justify-content: center; }
@@ -1425,34 +1433,52 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
     <div class="page-hero">
       <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">Clinical Intelligence for Providers &amp; Health Systems</p>
       <h1 id="page-title" class="t-h1-light split-head">Advance Patient Care.<br class="br-desktop"> <span class="t-h1-bold">Strengthen Financial Perfor&shy;mance.</span></h1>
-      <p class="page-hero-lede t-body-s-regular">RAAPID’s platform brings clinical intelligence to risk adjustment, documentation and coding across value-based care and revenue cycle management. Give physicians timely insights to support proactive care, follow the evidence behind each finding and measure results against agreed goals.</p>
+      <p class="page-hero-lede t-body-s-regular">RAAPID helps providers &amp; health systems document patient complexity completely, capture the revenue entitled to, and reduce administrative burden on physicians. One platform supports both value-based care and revenue cycle: pre-visit suspect analytics, point-of-care insights, concurrent CDI and coding, and inpatient and outpatient coding, reducing workflow fragmentation and the number of tools your teams manage.</p>
       <a href="#request-demo" class="rb rb-primary">
         <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
         <span class="t-link-s-medium">Request a Demo</span>
       </a>
     </div>
     <figure class="hero-banner"><img src="assets/img-hero-banner.jpg?v=1" alt="" width="1800" height="944" fetchpriority="high" decoding="async"></figure>
-    <a href="#stats" class="scroll-cue" aria-label="Scroll to the next section">
+    <a href="#clients" class="scroll-cue" aria-label="Scroll to the next section">
       <span class="scroll-cue-label t-eyebrow">Scroll</span>
       <span class="scroll-cue-line" aria-hidden="true"></span>
     </a>
   </section>
 
-  <!-- ---------- Stats ---------- -->
-  <section class="container hero-stats" id="stats" aria-label="RAAPID by the numbers">
-    <div class="stats">
-      <div class="stat">
-        <p class="stat-value t-display-m">225+</p>
-        <p class="stat-label t-body-s-regular">Health Plans and Providers Supported</p>
-      </div>
-      <div class="stat">
-        <p class="stat-value t-display-m">1B+</p>
-        <p class="stat-label t-body-s-regular">Chart Pages Processed Annually</p>
-      </div>
-      <div class="stat">
-        <p class="stat-value t-display-m">4M+</p>
-        <p class="stat-label t-body-s-regular">Members Reviewed to Date</p>
-      </div>
+  <!-- ---------- Logo strip: greyscale, colour on hover ---------- -->
+  <section class="container clients clients--mono" id="clients" aria-labelledby="clients-title">
+    <div class="clients-head">
+      <h2 id="clients-title" class="clients-title t-h3-light split-head">Trusted by Leading Healthcare Organizations.</h2>
+    </div>
+    <div class="logo-marquee">
+      <ul class="logo-track">
+          <li><img src="assets/logo-sentara.png" alt="Sentara" width="223" height="39" style="--h:39px" decoding="async"></li>
+          <li><img src="assets/logo-upmc.png" alt="UPMC" width="185" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="assets/logo-louisiana-blue.png" alt="Louisiana Blue" width="145" height="60" style="--h:60px" decoding="async"></li>
+          <li><img src="assets/logo-bcbs-michigan.png" alt="Blue Cross Blue Shield of Michigan" width="179" height="49" style="--h:49px" decoding="async"></li>
+          <li><img src="assets/logo-horizon.png" alt="Horizon Blue Cross Blue Shield of New Jersey" width="204" height="44" style="--h:44px" decoding="async"></li>
+          <li><img src="assets/logo-arkansas-bcbs.png" alt="Arkansas Blue Cross Blue Shield" width="155" height="57" style="--h:57px" decoding="async"></li>
+          <li><img src="assets/logo-bcbs-rhode-island.png" alt="Blue Cross Blue Shield of Rhode Island" width="190" height="47" style="--h:47px" decoding="async"></li>
+      </ul>
+      <ul class="logo-track" aria-hidden="true">
+          <li><img src="assets/logo-sentara.png" alt="" width="223" height="39" style="--h:39px" decoding="async"></li>
+          <li><img src="assets/logo-upmc.png" alt="" width="185" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="assets/logo-louisiana-blue.png" alt="" width="145" height="60" style="--h:60px" decoding="async"></li>
+          <li><img src="assets/logo-bcbs-michigan.png" alt="" width="179" height="49" style="--h:49px" decoding="async"></li>
+          <li><img src="assets/logo-horizon.png" alt="" width="204" height="44" style="--h:44px" decoding="async"></li>
+          <li><img src="assets/logo-arkansas-bcbs.png" alt="" width="155" height="57" style="--h:57px" decoding="async"></li>
+          <li><img src="assets/logo-bcbs-rhode-island.png" alt="" width="190" height="47" style="--h:47px" decoding="async"></li>
+      </ul>
+      <ul class="logo-track" aria-hidden="true">
+          <li><img src="assets/logo-sentara.png" alt="" width="223" height="39" style="--h:39px" decoding="async"></li>
+          <li><img src="assets/logo-upmc.png" alt="" width="185" height="47" style="--h:47px" decoding="async"></li>
+          <li><img src="assets/logo-louisiana-blue.png" alt="" width="145" height="60" style="--h:60px" decoding="async"></li>
+          <li><img src="assets/logo-bcbs-michigan.png" alt="" width="179" height="49" style="--h:49px" decoding="async"></li>
+          <li><img src="assets/logo-horizon.png" alt="" width="204" height="44" style="--h:44px" decoding="async"></li>
+          <li><img src="assets/logo-arkansas-bcbs.png" alt="" width="155" height="57" style="--h:57px" decoding="async"></li>
+          <li><img src="assets/logo-bcbs-rhode-island.png" alt="" width="190" height="47" style="--h:47px" decoding="async"></li>
+      </ul>
     </div>
   </section>
 
@@ -1460,23 +1486,23 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
   <section class="container inset" aria-labelledby="difference-title">
     <div class="sec-head">
       <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">The RAAPID Difference</p>
-      <h2 id="difference-title" class="t-h1-light split-head">Clinical Reasoning You Can Follow. <span class="t-h1-bold">Outcomes You Can Measure</span>.</h2>
+      <h2 id="difference-title" class="t-h1-light split-head">Why Providers and Health Systems <span class="t-h1-bold">Choose RAAPID.</span></h2>
     </div>
     <div class="diff-rows">
       <article class="diff-row">
         <div class="pillar diff-icon"><img class="pillar-icon" src="assets/icon-diff-one-platform.png?v=2" alt="" width="112" height="100"></div>
-        <h3 class="t-h3-semibold">One Platform Across the Encounter Lifecycle.</h3>
-        <p class="t-body-s-regular">The same clinical evidence and coding logic run across risk adjustment, documentation and coding. Expert coding services are delivered on the same technology.</p>
+        <h3 class="t-h3-semibold">Built for the Way Physicians Work</h3>
+        <p class="t-body-s-regular">RAAPID fits into the workflows your teams already use and cuts through chart complexity. Physicians see only what needs their clinical judgment, keeping the focus on patients, while your CDI and coding teams start from clear findings instead of raw charts.</p>
       </article>
       <article class="diff-row">
         <div class="pillar diff-icon"><img class="pillar-icon" src="assets/icon-diff-evidence.png?v=2" alt="" width="90" height="100"></div>
-        <h3 class="t-h3-semibold">Evidence Behind Every Recommendation.</h3>
-        <p class="t-body-s-regular">Follow the supporting clinical evidence and reasoning, so teams can assess findings and substantiate documentation and coding decisions.</p>
+        <h3 class="t-h3-semibold">Accuracy, Speed and Value. No Trade-Offs</h3>
+        <p class="t-body-s-regular">Explainable AI shows the clinical reasoning behind each suggestion, so coders and CDI specialists confirm instead of search. You get accurate claims out faster with the same team, and a better total cost of ownership.</p>
       </article>
       <article class="diff-row">
         <div class="pillar diff-icon"><img class="pillar-icon" src="assets/icon-diff-accountable.png?v=2" alt="" width="123" height="100"></div>
-        <h3 class="t-h3-semibold">Accountable for Outcomes.</h3>
-        <p class="t-body-s-regular">Set baseline and success metrics before delivery. Track coding and documentation quality, provider adoption, review effort, and financial impact after program costs.</p>
+        <h3 class="t-h3-semibold">Accountable for Outcomes</h3>
+        <p class="t-body-s-regular">Your baseline and targets are agreed up front. Then we track coding and documentation quality, provider adoption, review effort and the financial return after program costs, with built-in analytics showing what changed.</p>
       </article>
     </div>
   </section>
@@ -1485,7 +1511,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
   <section class="container" aria-labelledby="solutions-title">
     <div class="sec-head">
       <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">Solutions</p>
-      <h2 id="solutions-title" class="t-h1-light split-head"><span class="t-h1-bold">Improve</span> Risk Capture, Documen&shy;tation and Coding Perfor&shy;mance.</h2>
+      <h2 id="solutions-title" class="t-h1-light split-head">Built Around Your <span class="t-h1-bold">Clinical and Financial Goals.</span></h2>
     </div>
 
     <div class="sol-tabs">
@@ -1496,12 +1522,11 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">Prospective Risk Adjustment</p>
           <div class="sol-detail">
           <div class="sol-lead">
-            <h3 id="sol-pra" class="t-h3-semibold">Prospective Risk Adjustment That Goes Beyond Recapture.</h3>
+            <h3 id="sol-pra" class="t-h3-semibold">Prospective Risk Adjustment That Goes Beyond Recapture</h3>
             <p class="sol-text t-body-l-light">Connect suspect analytics, point-of-care insights and concurrent CDI and coding to support clinical assessment and accurate codes on claims.</p>
             <a href="#" class="rb rb-link"><span class="t-link-s-medium">Explore Prospective Risk Adjustment</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
           </div>
           <div class="sol-points">
-            <p class="sol-with t-body-s-bold">With RAAPID:</p>
             <ul class="check-list">
             <li><p><span class="t-body-s-bold">Pre-visit targeting and suspecting:</span> <span class="t-body-s-regular">Identify emerging suspects and recapture opportunities, with supporting evidence for team validation.</span></p></li>
             <li><p><span class="t-body-s-bold">Insights within the EHR:</span> <span class="t-body-s-regular">Deliver validated findings and concise clinical justification for physician assessment at the point of care.</span></p></li>
@@ -1519,12 +1544,11 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">Clinical Documentation Integrity (CDI)</p>
           <div class="sol-detail">
           <div class="sol-lead">
-            <h3 id="sol-cdi" class="t-h3-semibold">Documentation That Reflects True Patient Acuity.</h3>
+            <h3 id="sol-cdi" class="t-h3-semibold">Documentation That Reflects True Patient Acuity</h3>
             <p class="sol-text t-body-l-light">High chart volumes make it difficult for CDI teams to review every case. We prioritize records that need clarification and connect physician queries to the relevant clinical evidence.</p>
             <a href="#" class="rb rb-link"><span class="t-link-s-medium">Explore Clinical Documentation Integrity</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
           </div>
           <div class="sol-points">
-            <p class="sol-with t-body-s-bold">With RAAPID:</p>
             <ul class="check-list">
             <li><p><span class="t-body-s-bold">High-impact charts first:</span> <span class="t-body-s-regular">Reviewers start with the cases most likely to change the outcome.</span></p></li>
             <li><p><span class="t-body-s-bold">Evidence-backed queries for physician review:</span> <span class="t-body-s-regular">Each one cites the exact chart evidence behind it.</span></p></li>
@@ -1543,14 +1567,13 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">Medical Coding</p>
           <div class="sol-detail">
           <div class="sol-lead">
-            <h3 id="sol-coding" class="t-h3-semibold">Accurate Coding, With a Clear Basis for Review.</h3>
-            <p class="sol-text t-body-l-light">Two experienced coders can code the same chart differently. Keyword-based tools flag conditions out of context, and backlogs hold up billing and cash flow.</p>
+            <h3 id="sol-coding" class="t-h3-semibold">Accurate Coding, With a Clear Basis for Review</h3>
+            <p class="sol-text t-body-l-light">AI-assisted inpatient and outpatient coding reads each chart in clinical context and links every suggested code to its supporting text, so coders work faster and more consistently.</p>
             <a href="#" class="rb rb-link"><span class="t-link-s-medium">Explore Medical Coding</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
           </div>
           <div class="sol-points">
-            <p class="sol-with t-body-s-bold">With RAAPID:</p>
             <ul class="check-list">
-            <li><p><span class="t-body-s-bold">Suggestions read in context:</span> <span class="t-body-s-regular">Every suggested code links to the text that supports it.</span></p></li>
+            <li><p><span class="t-body-s-bold">Suggestions you can check:</span> <span class="t-body-s-regular">Every suggested code links to the chart documentation that supports it.</span></p></li>
             <li><p><span class="t-body-s-bold">Review in one view:</span> <span class="t-body-s-regular">Accept, edit or reject additions, deletions and corrections on a single screen.</span></p></li>
             <li><p><span class="t-body-s-bold">Less searching and rework:</span> <span class="t-body-s-regular">Coders reach supported decisions without hunting through the chart.</span></p></li>
             <li><p><span class="t-body-s-bold">Inpatient and outpatient:</span> <span class="t-body-s-regular">Start with either, on one platform.</span></p></li>
@@ -1567,15 +1590,14 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
           <p class="eyebrow t-eyebrow"><img class="icon-pentagon" src="assets/raapid-pentagon.svg" alt="">Medical Coding Services</p>
           <div class="sol-detail">
           <div class="sol-lead">
-            <h3 id="sol-services" class="t-h3-semibold">Expert Coding Delivery on RAAPID’s Platform.</h3>
+            <h3 id="sol-services" class="t-h3-semibold">Expert Coding Delivery on RAAPID’s Platform</h3>
             <p class="sol-text t-body-l-light">Our coding teams work on the platform to manage ongoing workloads and backlogs, combining AI-assisted review, expert validation and built-in quality assurance.</p>
             <a href="#" class="rb rb-link"><span class="t-link-s-medium">Explore Medical Coding Services</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
           </div>
           <div class="sol-points">
-            <p class="sol-with t-body-s-bold">With RAAPID:</p>
             <ul class="check-list">
             <li><p><span class="t-body-s-bold">Backlogs managed to agreed measures:</span> <span class="t-body-s-regular">Address volume spikes with surge capacity, while tracking quality and completion.</span></p></li>
-            <li><p><span class="t-body-s-bold">Flexible delivery model:</span> <span class="t-body-s-regular">Onshore, offshore, or blended, in the model that fits your team.</span></p></li>
+            <li><p><span class="t-body-s-bold">Flexible delivery model:</span> <span class="t-body-s-regular">Choose onshore, offshore or hybrid delivery to fit your team.</span></p></li>
             <li><p><span class="t-body-s-bold">Documentation feedback for physicians:</span> <span class="t-body-s-regular">Address any recurring gaps.</span></p></li>
           </ul>
           </div>
@@ -1584,6 +1606,18 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
         <div class="sol-media"><img class="sol-img" src="assets/img-sol-medical-coding-services.jpg?v=2" alt="Coding professional working on a laptop" width="1200" height="1200" loading="lazy" decoding="async"></div>
       </article>
     </div>
+    </div>
+  </section>
+
+  <!-- ---------- Platform callout ---------- -->
+  <section class="container platform-callout" aria-labelledby="platform-title">
+    <div class="pc-box">
+      <header class="platform-head">
+        <h2 id="platform-title" class="t-h1-light split-head">The Intelligence <span class="t-h1-bold">Powering Your Workflows.</span></h2>
+        <p class="platform-lede t-body-s-regular">Explore how RAAPID's Neuro-Symbolic AI brings explainable clinical reasoning to risk adjustment, documentation and coding, supporting better-informed patient care with less administrative burden on physicians.</p>
+      </header>
+      <!-- Leads to L1: Clinical Intelligence Platform (URL to be supplied) -->
+      <a href="#" class="rb rb-link pc-link"><span class="t-link-s-medium">Explore the RAAPID Platform</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
     </div>
   </section>
 
@@ -1603,21 +1637,21 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
         <article class="trust-stat">
           <p class="t-h2-bold">$2,320</p>
           <p class="trust-desc t-body-s-regular">revenue per member, $11.6 million across 5,000 members</p>
-          <p class="trust-org t-body-s-bold">Florida value-based multispecialty medical group</p>
+          <p class="trust-org t-body-s-bold">Florida Value-Based Multispecialty Medical Group</p>
           <a href="https://raapidinc.com/case-studies/florida-medical-group-diagnosis-gaps/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         </article>
         <!-- SME CONFIRMATION NEEDED: 21 percentage points · $5–15 million -->
         <article class="trust-stat">
           <p class="t-h2-bold">21 percentage points</p>
-          <p class="trust-desc t-body-s-regular">above its accuracy benchmark, with $5–15 million in annual revenue potential</p>
-          <p class="trust-org t-body-s-bold">Fortune 500 health system</p>
+          <p class="trust-desc t-body-s-regular">above accuracy benchmark, with $5–15 million in annual revenue potential</p>
+          <p class="trust-org t-body-s-bold">Fortune 500 Health System</p>
           <a href="https://raapidinc.com/case-studies/fortune-500-health-system-accuracy-benchmarks/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         </article>
         <!-- SME CONFIRMATION NEEDED: 90K+ -->
         <article class="trust-stat">
           <p class="t-h2-bold">90K+</p>
-          <p class="trust-desc t-body-s-regular">emerging HCC and RxHCC suspects identified for physician assessment across ~250K targeted members, from ~500K eligible members, in under two weeks</p>
-          <p class="trust-org t-body-s-bold">Regional provider-owned health plan</p>
+          <p class="trust-desc t-body-s-regular">emerging HCC and RxHCC suspects identified for physician assessment across ~250K targeted members, from ~500K eligible members, in under 2 weeks</p>
+          <p class="trust-org t-body-s-bold">Regional Provider-Owned Health Plan</p>
           <a href="https://raapidinc.com/case-studies/provider-owned-health-plan-prospective-hcc-suspects/" class="rb rb-link story-link"><span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></a>
         </article>
       </div>
