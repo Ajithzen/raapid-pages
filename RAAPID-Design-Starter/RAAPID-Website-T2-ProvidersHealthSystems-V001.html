@@ -1209,7 +1209,7 @@ main .ph { background: var(--grey-50); }
 @keyframes demo-float { from { transform: translateY(0) rotate(var(--rot)) scale(1.05); } to { transform: translateY(-8px) rotate(var(--rot)) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .demo-art img { animation: none; } }
 .demo-form { grid-column: 8 / span 5; display: flex; flex-direction: column; justify-content: center; background: none; padding: 64px 0 64px 64px; }   /* rulebook 8: 7/12 copy + 5/12 form; plain white, no panel (7 Dec 2026) */
-.ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-group) var(--grid-gap); }
+.ff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-item) var(--grid-gap); }   /* 24px between rows (plus the 24px the label floats into) */
 /* Fields (7 Dec 2026, minimal + floating labels): no box, one 1px Grey 150 line under each field. At rest the label sits inside the
    field at the size of the typed text (t-link-xs-medium scaled to 18px, matching t-body-s-regular), Grey 550; on focus or once filled it glides up above the
    line at its own 16px, Grey 950 (violet while typing). The line darkens on hover and a 2px violet line draws across under the active
@@ -1244,7 +1244,7 @@ textarea.ff-input { min-height: 112px; resize: vertical; }
 .ff:has(input.ff-input:not(:placeholder-shown):valid)::before { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .ff::before, .ff::after, .ff-input, .ff label { transition: none; } }
 .ff-help { color: var(--grey-550); }
-.ff-consent { margin: var(--space-group) 0 0; max-width: 520px; color: var(--grey-550); }   /* consent line just above the submit (t-body-xs-regular, Grey 550) */
+.ff-consent { margin: var(--grid-gap) 0 0; max-width: 520px; color: var(--grey-550); }   /* consent line just above the submit (t-body-xs-regular, Grey 550) */
 .ff-consent a { color: var(--grey-950); text-decoration: underline; text-underline-offset: 3px; }
 .ff-consent a:hover, .ff-consent a:focus-visible { color: var(--raapid-violet); }
 .demo-form .rb { margin-top: var(--space-item); align-self: flex-start; }   /* natural-width submit under the consent line */
