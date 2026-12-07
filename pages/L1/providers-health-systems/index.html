@@ -1132,6 +1132,24 @@ main .ph { background: var(--grey-50); }
 @media (max-width: 640px) {
   .tg:not(.tg--cards) .tg-card { padding: 150px var(--space-item) var(--space-item); background-size: auto 170px; background-position: right -40px top -10px; }
 }
+/* Testimonials, single card (7 Dec 2026): one fixed Grey 50 card with the glass quote-mark artwork on the right; the arrows change only the
+   quote and name (a soft crossfade in place), the card itself never moves. All three quotes share one grid cell, so the card keeps the
+   height of the longest quote and nothing jumps. */
+.tg.tg--fade .tg-track {
+  display: grid; overflow: visible; scroll-snap-type: none; padding: 48px 64px; min-height: 320px; align-items: center;
+  background: url("assets/bg-quote-marks.jpg") right center / auto 100% no-repeat var(--grey-50);
+}
+.tg.tg--fade .tg-card { grid-area: 1 / 1; padding: 0; min-height: 0; background: none; overflow: visible;
+  opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+.tg.tg--fade .tg-card.is-active { opacity: 1; visibility: visible; transition: opacity .45s ease .1s, visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .tg.tg--fade .tg-card, .tg.tg--fade .tg-card.is-active { transition: none; } }
+@media (max-width: 960px) {
+  .tg.tg--fade .tg-track { padding: 200px 40px 40px; min-height: 0; align-items: start; background-size: auto 220px; background-position: right -20px top -10px; }
+  .tg.tg--fade .tg-card { padding: 0; background: none; }
+}
+@media (max-width: 640px) {
+  .tg.tg--fade .tg-track { padding: 150px var(--space-item) var(--space-item); background-size: auto 170px; }
+}
 .tg.is-static .tg-bar { display: none; }   /* every card already in view: no arrows */
 .tg-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-item); margin-top: var(--space-item); }
 .tg-progress { flex: 1; height: 2px; background: var(--grey-150); position: relative; overflow: hidden; }
@@ -1700,17 +1718,17 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
     </div>
 
     <!-- Testimonial gallery (new element) -->
-    <div class="tg" role="region" aria-roledescription="carousel" aria-label="Customer testimonials">
+    <div class="tg tg--fade" role="region" aria-roledescription="carousel" aria-label="Customer testimonials">
       <div class="tg-track" tabindex="0">
-        <figure class="tg-card">
+        <figure class="tg-card is-active" aria-hidden="false">
           <blockquote class="t-body-l-light">"We were amazed to see the accuracy of RAAPID’s AI-powered prospective pre-visit coding solution. Our Coders achieved 5× productivity gains, with 100% of codes directly linked to defensible clinical evidence."</blockquote>
           <figcaption><span class="tg-role t-body-s-bold">VP of Risk Coding</span><span class="tg-org t-body-s-regular">Florida-Based Multispecialty Medical Group</span></figcaption>
         </figure>
-        <figure class="tg-card">
+        <figure class="tg-card" aria-hidden="true">
           <blockquote class="t-body-l-light">"We needed suspected emerging conditions in front of our providers during the encounter, with the evidence right there. RAAPID reviewed our population, and every suspect came back linked to the chart evidence behind it, with a multi-million-dollar potential benefit for our plan."</blockquote>
           <figcaption><span class="tg-role t-body-s-bold">Director, Risk Adjustment</span><span class="tg-org t-body-s-regular">Regional Provider-Owned Health Plan</span></figcaption>
         </figure>
-        <figure class="tg-card">
+        <figure class="tg-card" aria-hidden="true">
           <blockquote class="t-body-l-light">"RAAPID's platform ensures every code we submit is backed by verifiable clinical evidence captured at the right time."</blockquote>
           <figcaption><span class="tg-role t-body-s-bold">Executive Leader</span><span class="tg-org t-body-s-regular">Health System</span></figcaption>
         </figure>
@@ -2197,7 +2215,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
 <script>
 /* Testimonial gallery (T2): arrows scroll one card; the bar shows where you are; arrows disable at the ends */
 (function () {
-  document.querySelectorAll('.tg').forEach(tg => {
+  document.querySelectorAll('.tg:not(.tg--fade)').forEach(tg => {
     const track = tg.querySelector('.tg-track'), prev = tg.querySelector('.tg-btn--prev'), next = tg.querySelector('.tg-btn--next');
     const bar = tg.querySelector('.tg-progress span');
     const step = () => { const c = track.querySelector('.tg-card'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; };
@@ -2223,6 +2241,33 @@ html.opt-3 .sol-row .sol-body > .eyebrow { display: none; }   /* Option 3: no ey
     update();
   });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.tg-track').forEach(t => t.style.scrollBehavior = 'auto');
+})();
+</script>
+<script>
+/* Testimonials (single card): the arrows swap the quote in place; 01 / 03 and the progress line follow; arrows disable at the ends */
+(function () {
+  document.querySelectorAll('.tg--fade').forEach(tg => {
+    const cards = [...tg.querySelectorAll('.tg-card')], n = cards.length;
+    const prev = tg.querySelector('.tg-btn--prev'), next = tg.querySelector('.tg-btn--next');
+    const bar = tg.querySelector('.tg-progress span'), count = tg.querySelector('.tg-count'), track = tg.querySelector('.tg-track');
+    let i = 0;
+    const show = k => {
+      i = Math.max(0, Math.min(n - 1, k));
+      cards.forEach((c, j) => { c.classList.toggle('is-active', j === i); c.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+      prev.disabled = i === 0; next.disabled = i === n - 1;
+      const w = 1 / n;
+      bar.style.setProperty('--tg-w', (w * 100) + '%');
+      bar.style.setProperty('--tg-x', (n > 1 ? i / (n - 1) * (1 - w) * 100 : 0) + '%');
+      if (count) count.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b> / ${String(n).padStart(2, '0')}`;
+    };
+    prev.addEventListener('click', () => show(i - 1));
+    next.addEventListener('click', () => show(i + 1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    });
+    show(0);
+  });
 })();
 </script>
 <script>
