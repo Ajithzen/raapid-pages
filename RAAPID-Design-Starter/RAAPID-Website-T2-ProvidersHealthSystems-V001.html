@@ -990,10 +990,8 @@ main > section.container.page-hero-section {
   position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1; margin: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 6%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 6%, #000 22%, #000 78%, transparent 100%);   /* image mask (effect): a soft wash at the top so the rings melt in under the menu (no hard cut), and melts into the page at the bottom */
 }
-.hero-banner img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 100% 30%; --hz: 1.15; --hx: -10%; transform: translateX(var(--hx)) scale(var(--hz)); transform-origin: 0% 45%; animation: hero-settle 2.4s cubic-bezier(.2, .8, .2, 1) both; }   /* banner v6 (7 Dec 2026): the rings sit on the right half of a white image, fitted whole (contain) on desktop, then zoomed 1.15× from the left and shifted 10% left (above 1280px) so the rings sit just right of the copy; phones crop in (below) */
-@keyframes hero-settle { from { transform: translateX(var(--hx, 0)) scale(calc(var(--hz) + .08)); opacity: 0; } 30% { opacity: 1; } to { transform: translateX(var(--hx, 0)) scale(var(--hz)); opacity: 1; } }
+.hero-banner img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 100% 30%; --hz: 1.15; --hx: -10%; transform: translateX(var(--hx)) scale(var(--hz)); transform-origin: 0% 45%; }   /* banner (8 Dec 2026: static, no entrance animation): the rings sit on the right half of a white image, fitted whole (contain) on desktop, then zoomed 1.15× from the left and shifted 10% left (above 1280px) so the rings sit just right of the copy; phones crop in (below) */
 @media (min-width: 961px) and (max-width: 1280px) { .hero-banner img { --hz: 1.1; --hx: 0%; } }   /* laptops: a little less zoom, no left shift, so the rings clear the heading */
-@media (prefers-reduced-motion: reduce) { .hero-banner img { animation: none; } }
 @media (max-width: 960px) {
   main > section.container.page-hero-section { justify-content: flex-start; padding-top: calc(var(--section-y) * .5); }
   .page-hero-section .page-hero { margin-block: 0; }
@@ -1002,11 +1000,8 @@ main > section.container.page-hero-section {
   .page-hero-section .scroll-cue { display: none; }   /* stacked: the rings already lead the eye down */
   .hero-banner { top: auto; height: clamp(300px, 70vw, 560px);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%); }
-  .hero-banner img { object-fit: cover; object-position: 94% 30%; transform-origin: 100% 30%; }
-  .hero-banner img { animation-name: hero-settle-m; }
-  @keyframes hero-settle-m { from { transform: scale(1.75); opacity: 0; } 30% { opacity: 1; } to { transform: scale(1.6); opacity: 1; } }   /* zoomed into the rings */
+  .hero-banner img { object-fit: cover; object-position: 94% 30%; transform: scale(1.6); transform-origin: 100% 30%; }   /* phones: a static crop into the rings */
 }
-@media (max-width: 960px) and (prefers-reduced-motion: reduce) { .hero-banner img { transform: scale(1.6); } }
 main > section.container.hero-stats { padding-top: var(--space-group); }   /* stats sit with the hero they prove */
 
 /* Image placeholders, quote cards and the form panel on this page use Grey 50 */
@@ -1560,7 +1555,7 @@ html.opt-3 .sol-row .sol-body > .eyebrow { margin-bottom: var(--space-item); }  
         <span class="t-link-s-medium">Request a Demo</span>
       </a>
     </div>
-    <figure class="hero-banner"><img src="assets/img-hero-banner-v8.jpg" alt="" width="2819" height="1477" fetchpriority="high" decoding="async"></figure>
+    <figure class="hero-banner"><img src="assets/img-hero-banner-v9.jpg" alt="" width="2819" height="1477" fetchpriority="high" decoding="async"></figure>
     <a href="#clients" class="scroll-cue" aria-label="Scroll to the next section">
       <span class="scroll-cue-label t-eyebrow">Scroll</span>
       <span class="scroll-cue-line" aria-hidden="true"></span>
