@@ -11,6 +11,7 @@ raapid-pages/
 │   ├── RAAPID-Website-HomePage-V006.html   T1 master: header, footer, grid, look and feel
 │   ├── RAAPID-Website-T2-ProvidersHealthSystems-V001.html   working file for the T2 page
 │   └── assets/
+├── downloads/                    One zip per page: only that page's index.html + the assets it uses
 └── pages/
     └── L1/                        Level-1 pages, one folder each, each with its own Vercel link
         └── providers-health-systems/   T2 · Providers & Health Systems
@@ -18,19 +19,21 @@ raapid-pages/
 
 ## Pages
 
-| Level | Folder | Page | Live link |
-|---|---|---|---|
-| L1 | `pages/L1/providers-health-systems/` | T2 · Providers & Health Systems | https://raapid-providers-health-systems.vercel.app |
+| Level | Folder | Page | Live link | Download (page only) |
+|---|---|---|---|---|
+| L1 | `pages/L1/providers-health-systems/` | T2 · Providers & Health Systems | https://raapid-providers-health-systems.vercel.app | [providers-health-systems.zip](https://github.com/Ajithzen/raapid-pages/raw/main/downloads/providers-health-systems.zip) |
 
 Each page folder is a static site: `index.html` plus the `assets/` it uses. No build step.
+The download zip holds just one folder with `index.html` and the images it actually uses; unzip and open `index.html` in a browser.
 
 ## Rules
 Every page follows `RAAPID-Design-Starter/RAAPID-DESIGN-RULEBOOK.md` and the UI kit. The rulebook, UI kit and other provided files are reference only and are not edited.
 
 ## How updates go live
 1. Edit the page in `RAAPID-Design-Starter/`, copy it into its folder under `pages/`.
-2. Commit and push to `main`.
-3. Vercel redeploys that page automatically (about a minute).
+2. Rebuild that page's zip in `downloads/` (index.html + only the assets it references).
+3. Commit and push to `main`.
+4. Vercel redeploys that page automatically (about a minute).
 
 ## Adding a new page
 Create `pages/<level>/<page-name>/` with its `index.html` and `assets/`, push, then in Vercel: Add New → Project → import `raapid-pages` → set **Root Directory** to that folder. Each page gets its own `*.vercel.app` link.
