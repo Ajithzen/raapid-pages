@@ -1208,6 +1208,8 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
    and only the lane text swaps, with no animation (boxes share one height, set in the script) */
 .flow.is-sticky .flow-panel { grid-area: 1 / 1; visibility: hidden; transition: visibility 0s linear .3s; }
 .flow.is-sticky .flow-panel.is-active { visibility: visible; transition: visibility 0s; }
+.flow.is-sticky .flow-panel { z-index: 0; }
+.flow.is-sticky .flow-panel.is-active { z-index: 1; }   /* the active step always sits on top, so a step fading out (also when scrolling back) never covers the boxes of the new one */
 .flow.is-sticky .flow-panel :is(.flow-art, .flow-head, .flow-points) { opacity: 0; translate: 0 20px; transition: opacity .3s ease, translate .3s ease; }
 .flow.is-sticky .flow-panel.is-active :is(.flow-art, .flow-head, .flow-points) { opacity: 1; translate: none;
   transition: opacity .5s ease .1s, translate .8s var(--spring-soft) .1s; }
