@@ -1294,6 +1294,11 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   .flow.is-sticky .flow-detail .flow-lane { padding: 12px var(--space-item) var(--space-close); }
 }
 .flow-panel { position: relative; }
+/* Pointer: a diagram connector (rulebook 7.5, diagram lines) from the illustration to its step title. Drawn by script; 1100px+ only */
+.flow-pointer { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 1; }
+.flow-pointer path { fill: none; stroke: var(--grey-950); stroke-width: 1; }
+.flow-pointer ellipse { fill: var(--grey-950); }
+@media (max-width: 1099.98px) { .flow-pointer { display: none; } }
 .flow:not(.is-sticky) .flow-panel + .flow-panel::before { content: ""; top: 0; translate: -50% calc(-50% - var(--space-item) / 2); }
 /* step rail as one timeline: the base line runs on through each gap and ends in an arrowhead at the next step
    (01 ──→ 02 ──→ 03); the link turns violet once the step before it is done */
@@ -1995,7 +2000,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
         </div>
         <div class="flow-panels">
           <div class="flow-panel is-active" role="tabpanel" id="flow-panel-pre" aria-labelledby="flow-tab-pre">
-            <div class="flow-art" aria-hidden="true"><img src="assets/t3-pra-01-targeting.png" alt="" width="800" height="912" decoding="async"></div>
+            <div class="flow-art" aria-hidden="true" data-point="0.639 0.157"><img src="assets/t3-pra-01-targeting.png" alt="" width="800" height="912" decoding="async"></div>
             <div class="flow-body">
               <div class="flow-head">
                 <p class="flow-num t-body-s-bold">01</p>
@@ -2012,7 +2017,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
             <p class="flow-panel-evidence t-link-xs-bold-upper">Clinical reasoning and traceable evidence throughout</p>
           </div>
           <div class="flow-panel" role="tabpanel" id="flow-panel-poc" aria-labelledby="flow-tab-poc">
-            <div class="flow-art" aria-hidden="true"><img src="assets/t3-pra-02-point-of-care.png" alt="" width="800" height="912" decoding="async"></div>
+            <div class="flow-art" aria-hidden="true" data-point="0.837 0.233"><img src="assets/t3-pra-02-point-of-care.png" alt="" width="800" height="912" decoding="async"></div>
             <div class="flow-body">
               <div class="flow-head">
                 <p class="flow-num t-body-s-bold">02</p>
@@ -2029,7 +2034,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
             <p class="flow-panel-evidence t-link-xs-bold-upper">Clinical reasoning and traceable evidence throughout</p>
           </div>
           <div class="flow-panel" role="tabpanel" id="flow-panel-post" aria-labelledby="flow-tab-post">
-            <div class="flow-art" aria-hidden="true"><img src="assets/t3-pra-03-cdi-coding.png" alt="" width="800" height="912" decoding="async"></div>
+            <div class="flow-art" aria-hidden="true" data-point="0.646 0.24"><img src="assets/t3-pra-03-cdi-coding.png" alt="" width="800" height="912" decoding="async"></div>
             <div class="flow-body">
               <div class="flow-head">
                 <p class="flow-num t-body-s-bold">03</p>
@@ -2878,6 +2883,40 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
     });
   });
   update();
+})();
+
+/* Workflow pointers: dot on the illustration → 30° isometric rise → level line ending just before the step title */
+(function () {
+  const arts = [...document.querySelectorAll('.flow-art[data-point]')];
+  if (!arts.length) return;
+  const NS = 'http://www.w3.org/2000/svg', GAP = 16;
+  const off = (el, root) => { let x = 0, y = 0; while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; };
+  const draw = () => {
+    arts.forEach(art => {
+      let svg = art.querySelector('.flow-pointer');
+      const panel = art.closest('.flow-panel'), img = art.querySelector('img'), h = panel && panel.querySelector('.flow-h');
+      if (!panel || !img || !h || innerWidth < 1100 || !img.offsetWidth) { if (svg) svg.style.display = 'none'; return; }
+      if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'flow-pointer'); svg.setAttribute('aria-hidden', 'true');
+        svg.append(document.createElementNS(NS, 'path'), document.createElementNS(NS, 'ellipse')); art.append(svg); }
+      svg.style.display = '';
+      const [fx, fy] = art.dataset.point.split(' ').map(Number);
+      const ax = img.offsetLeft + fx * img.offsetWidth, ay = img.offsetTop + fy * img.offsetHeight;
+      const a = off(art, panel), t = off(h, panel);
+      const lh = parseFloat(getComputedStyle(h).lineHeight) || 40;
+      const ey = t.y - a.y + lh / 2, ex = t.x - a.x - GAP;
+      const run = Math.min(Math.abs(ey - ay) * Math.sqrt(3), Math.max(0, (ex - ax) * .6));
+      const kx = ax + run;
+      svg.setAttribute('width', 1); svg.setAttribute('height', 1);
+      svg.querySelector('path').setAttribute('d', `M${ax} ${ay}L${kx} ${ey}L${ex} ${ey}`);
+      const e = svg.querySelector('ellipse'); e.setAttribute('cx', ax); e.setAttribute('cy', ay); e.setAttribute('rx', 4.5); e.setAttribute('ry', 3);
+    });
+  };
+  addEventListener('resize', draw);
+  addEventListener('load', draw);
+  arts.forEach(a => { const i = a.querySelector('img'); if (i && !i.complete) i.addEventListener('load', draw); });
+  if ('ResizeObserver' in window) new ResizeObserver(draw).observe(document.querySelector('.flow') || document.body);
+  document.fonts && document.fonts.ready.then(draw);
+  draw();
 })();
 </script>
 
