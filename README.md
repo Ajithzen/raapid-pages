@@ -15,6 +15,8 @@ raapid-pages/
 └── pages/
     └── L1/                        Level-1 pages, one folder each, each with its own Vercel link
         └── providers-health-systems/   T2 · Providers & Health Systems
+    └── L2/
+        └── prospective-risk-adjustment/   T3 · Prospective Risk Adjustment
 ```
 
 ## Pages
@@ -22,6 +24,7 @@ raapid-pages/
 | Level | Folder | Page | Live link | Download (page only) |
 |---|---|---|---|---|
 | L1 | `pages/L1/providers-health-systems/` | T2 · Providers & Health Systems | https://raapid-providers-health-systems.vercel.app | [providers-health-systems.zip](https://github.com/Ajithzen/raapid-pages/raw/main/downloads/providers-health-systems.zip) |
+| L2 | `pages/L2/prospective-risk-adjustment/` | T3 · Prospective Risk Adjustment | https://raapid-prospective-risk-adjustment.vercel.app | [prospective-risk-adjustment.zip](https://github.com/Ajithzen/raapid-pages/raw/main/downloads/prospective-risk-adjustment.zip) |
 
 Each page folder is a static site: `index.html` plus the `assets/` it uses. No build step.
 The download zip holds just one folder with `index.html` and the images it actually uses; unzip and open `index.html` in a browser.
