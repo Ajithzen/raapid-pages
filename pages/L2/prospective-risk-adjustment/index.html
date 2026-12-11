@@ -1223,7 +1223,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .flow.is-sticky .flow-stage > * { flex-shrink: 0; }   /* never squeeze a block to fit: the fit check falls back to the stacked view instead */
 .flow.is-sticky .flow-rail { row-gap: var(--space-pair); }
 .flow.is-sticky .flow-tab .flow-tsub { display: none; }   /* the step's sub-line shows in its panel */
-.flow.is-sticky .flow-panel { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); padding: 32px 48px; }
+.flow.is-sticky .flow-panel { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); padding: 40px 48px; }
 .flow.is-sticky .flow-body { gap: var(--space-close); }
 .flow.is-sticky .flow-art { --k: .82; }
 .flow.is-sticky .flow-items { row-gap: var(--space-close); }
@@ -1286,13 +1286,13 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
   .flow.is-sticky .flow-in-list li { padding: 4px var(--space-close) 4px 4px; }
   .flow.is-sticky .flow-in-icon { width: 32px; height: 32px; }
   .flow.is-sticky .flow-tab { padding-bottom: var(--space-pair); }
-  .flow.is-sticky .flow-panel { padding: var(--space-close) 48px; }
+  .flow.is-sticky .flow-panel { padding: var(--space-item) 48px; }
   .flow.is-sticky .flow-art { --k: .62; }
   .flow.is-sticky .flow-result { padding-block: 17px; }
   .flow.is-sticky .flow-result-icon { width: 40px; height: 40px; margin-block: -6px; }   /* tile spills into the strip padding, keeping the strip one text line tall */
-  .flow.is-sticky .flow-ends--in { --below: 30px; margin-bottom: calc(30px - var(--space-close)); }   /* both arrow gaps 30px here (pays for the strips' extra 5px padding) */
-  .flow.is-sticky .flow-result { --above: 30px; margin-top: calc(30px - var(--space-close)); }
-  .flow.is-sticky .flow-panel-evidence.flow-panel-evidence { margin-top: var(--space-item); }
+  .flow.is-sticky .flow-ends--in { --below: 28px; margin-bottom: calc(28px - var(--space-close)); }   /* both arrow gaps 28px here (pays for the strips' and panel's extra padding) */
+  .flow.is-sticky .flow-result { --above: 28px; margin-top: calc(28px - var(--space-close)); }
+  .flow.is-sticky .flow-panel-evidence.flow-panel-evidence { margin-top: 12px; }
   .flow.is-sticky .flow-detail .flow-lane { padding: 12px var(--space-item) var(--space-close); }
 }
 .flow-panel { position: relative; }
