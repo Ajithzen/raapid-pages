@@ -1255,10 +1255,10 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .flow-in-icon { flex: none; display: block; width: 40px; height: 40px; }
 .flow-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-close); }
 .flow-lane { padding: var(--space-item); }
-.flow-lane--platform { background: var(--violet-100); }   /* RAAPID leads each step */
+.flow-lane--platform { background: var(--raapid-violet); }   /* RAAPID leads each step: brand violet, the CTA colour */
 .flow-lane--team { background: var(--white); }
 .flow .flow-lane-label { margin-bottom: var(--space-close); color: var(--raapid-violet); }
-.flow .flow-lane--platform .flow-lane-label { color: var(--raapid-violet); }
+.flow .flow-lane--platform .flow-lane-label { color: var(--white); }
 .flow-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-pair) var(--space-item); padding: var(--space-item) 48px; background: var(--brand-navy); }
 .flow-result .t-body-m-bold { color: var(--white); }
 .flow-result .t-body-xs-regular { color: var(--violet-150); }
@@ -1325,7 +1325,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .flow-detail .flow-lanes { grid-template-columns: minmax(0, 1fr); gap: var(--space-pair); }   /* two lanes of the same step: no arrow between them */
 .flow-detail .flow-lane { padding: var(--space-close) var(--space-item) var(--space-item); }
 .flow .flow-detail .flow-lane-label { margin-bottom: 4px; }
-.flow-detail .flow-lane--platform .t-body-xs-regular { color: var(--brand-navy); }
+.flow-detail .flow-lane--platform .t-body-xs-regular { color: var(--white); }
 /* what holds across every step: centred at the foot of the grey step panel, between two hairlines */
 .flow .flow-panel-evidence { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-close); margin-top: 32px; color: var(--raapid-violet); text-align: center; }
 .flow-panel-evidence::before, .flow-panel-evidence::after { content: ""; flex: 1; min-width: var(--space-item); border-top: 1px solid var(--grey-250); }
