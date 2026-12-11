@@ -1138,212 +1138,6 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 @media (max-width: 1199.98px) { .t3-banner { height: auto; aspect-ratio: 2 / 1; } }
 @media (max-width: 767.98px) { .t3-banner { aspect-ratio: 16 / 10; } }
 
-/* ---------- Section 3 scroll story (.flow) ----------
-   Laptop / desktop (≥1100 wide, ≥760 tall): the stage stays on screen (sticky, one viewport) while the reader scrolls;
-   the steps change on scroll. Rail on top (diagram header lines: 2px Grey 950, violet bar fills with scroll),
-   the active step in a Grey 50 panel, deployment options along the base. Elsewhere (phones, short screens, no JS):
-   the steps stack and every panel is open. Content: the QC doc's workflow reference graphic, word for word. */
-.flow { --iso: matrix(0.866025, -0.5, 0.866025, 0.5, 0, 0); margin-top: var(--head-gap); }
-.flow p, .flow ul { margin: 0; }
-.flow ul { padding: 0; list-style: none; }
-.flow-stage { display: flex; flex-direction: column; gap: var(--space-group); }
-.flow-rail { display: none; }
-.flow-panels { display: grid; gap: var(--space-item); }
-.flow-panel { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--grid-gap); align-items: center;
-  padding: 40px 48px; background: var(--grey-50); }
-/* 3D module (the same slab artwork as the home infographic), scaled to the panel */
-.flow-art { --k: 1; position: relative; }
-.flow-art img { display: block; width: auto; max-width: 100%; height: calc(340px * var(--k)); margin-inline: auto; object-fit: contain; }
-.flow-body { display: flex; flex-direction: column; gap: var(--space-item); min-width: 0; }
-.flow-num { color: var(--raapid-violet); }
-.flow-h { margin: var(--space-pair) 0 0; color: var(--brand-navy); text-wrap: balance; }
-.flow .flow-hsub { margin-top: var(--space-pair); color: var(--grey-550); }
-.flow .t-body-s-bold { color: var(--brand-navy); }
-/* lists: column top lines (7.5) */
-.flow-list li { padding: 12px 0; border-top: 1px solid var(--grey-150); color: var(--grey-950); }
-.flow-list--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--grid-gap); }
-.flow-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-item) var(--grid-gap); }
-.flow-items li { padding-top: var(--space-close); border-top: 1px solid var(--grey-150); }
-.flow-items .t-body-s-regular { margin-top: 4px; color: var(--grey-550); }
-.flow-note { color: var(--grey-550); }
-.flow-sign { position: relative; display: inline-block; width: 22px; height: 22px; margin-right: var(--space-pair); vertical-align: middle; translate: 0 -2px; }
-.flow-sign::before, .flow-sign::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 2px; background: currentColor; translate: -50% -50%; }
-.flow-human { padding: var(--space-item); background: var(--brand-navy); }
-.flow-human .t-body-s-bold { color: var(--white); }
-.flow-human .t-body-s-regular { margin-top: var(--space-pair); color: var(--violet-100); }
-/* deployment options: label on a diagram line, three options ruled apart */
-.flow-deploy-label, .flow-platform { display: flex; align-items: center; gap: var(--space-close); white-space: nowrap; color: var(--brand-navy); }
-.flow-deploy-label::before, .flow-deploy-label::after, .flow-platform::before, .flow-platform::after { content: ""; flex: 1; border-top: 1px solid var(--grey-950); }
-.flow-deploy-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.flow ul.flow-deploy-list { margin-top: var(--space-close); }
-.flow-deploy-list li { padding: 0 var(--space-close); text-align: center; }
-.flow-deploy-list li + li { border-left: 1px solid var(--grey-950); }
-.flow-deploy-list .t-body-xs-regular { margin-top: 4px; color: var(--grey-550); }
-
-/* ---- scroll story mode (class set by the script when the screen is big enough) ---- */
-.flow.is-sticky { height: calc(100svh + (var(--n) - 1) * 75svh); }
-.flow.is-sticky .flow-stage { position: sticky; top: var(--pin, var(--hdr, 0px)); height: calc(100svh - var(--pin, var(--hdr, 0px)));   /* --pin: centred in the space under the header */ box-sizing: border-box; justify-content: flex-start; gap: var(--space-item);
-  padding: 16px 0; transition: top .3s ease, height .3s ease; }
-.flow.is-sticky { margin-top: calc(var(--head-gap) - 16px); }   /* the stage's 16px top padding completes the standard heading gap */
-.flow.is-sticky .flow-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gap); row-gap: var(--space-close); }
-.flow-platform { grid-column: 2 / -1; color: var(--raapid-violet); }
-.flow-tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--grid-gap); }
-.flow-tab { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0 0 var(--space-close); margin: 0;
-  background: none; border: 0; border-bottom: 1px solid var(--grey-150); border-radius: 0; color: inherit; text-align: left; cursor: pointer; }
-.flow-tab .flow-title { color: var(--grey-550); transition: color .15s ease; }
-.flow-tab .flow-tsub { color: var(--grey-550); }
-.flow-tab[aria-selected="true"] .flow-title, .flow-tab:hover .flow-title { color: var(--brand-navy); }
-.flow-tab:focus-visible { outline: 2px solid var(--raapid-violet); outline-offset: 4px; }
-.flow-bar { position: absolute; left: 0; bottom: -1px; height: 3px; width: calc(var(--fill, 0) * 100%); background: var(--raapid-violet); }
-/* Step states: finished and current steps read in colour; upcoming steps stay quiet */
-.flow-tab .flow-num { color: var(--grey-250); transition: color .15s ease; }
-.flow-tab[aria-selected="true"] .flow-num, .flow-tab.is-done .flow-num, .flow-tab:hover .flow-num { color: var(--raapid-violet); }
-.flow-tab.is-done .flow-title { color: var(--brand-navy); }
-/* Platform bracket: end ticks point down to steps 02-04 */
-.flow-platform::before, .flow-platform::after { height: 9px; translate: 0 4.5px; }
-.flow-platform::before { border-left: 1px solid var(--grey-950); }
-.flow-platform::after { border-right: 1px solid var(--grey-950); }
-.flow.is-sticky .flow-panels { display: grid; }
-/* step switch: art, heading and bullets cross-fade; the lane boxes, their labels and the evidence line stay put
-   and only the lane text swaps, with no animation (boxes share one height, set in the script) */
-.flow.is-sticky .flow-panel { grid-area: 1 / 1; visibility: hidden; transition: visibility 0s linear .3s; }
-.flow.is-sticky .flow-panel.is-active { visibility: visible; transition: visibility 0s; }
-.flow.is-sticky .flow-panel { z-index: 0; }
-.flow.is-sticky .flow-panel.is-active { z-index: 1; }   /* the active step always sits on top, so a step fading out (also when scrolling back) never covers the boxes of the new one */
-.flow.is-sticky .flow-panel :is(.flow-art, .flow-head, .flow-points) { opacity: 0; translate: 0 20px; transition: opacity .3s ease, translate .3s ease; }
-.flow.is-sticky .flow-panel.is-active :is(.flow-art, .flow-head, .flow-points) { opacity: 1; translate: none;
-  transition: opacity .5s ease .1s, translate .8s var(--spring-soft) .1s; }
-.flow.is-sticky .flow-panel:not(.is-active) :is(.flow-lanes, .flow-panel-evidence) { visibility: hidden; }
-.flow.is-sticky.is-pre .flow-lane > :not(.flow-lane-label) { visibility: hidden; }   /* until the stage pins on step 01, the boxes show only their labels */
-.flow.is-sticky .flow-panel { align-items: start; grid-template-rows: 1fr auto; }   /* lanes start at the same height in every step; the evidence line sits on the panel foot */
-.flow.is-sticky .flow-art { align-self: center; }
-.flow.is-sticky .flow-head .flow-num { display: none; }   /* the rail already shows the number */
-/* one viewport even with the header back in view: tighter rail, 3/9 panel, closer spacing */
-.flow.is-sticky .flow-stage { gap: var(--space-close); }
-.flow.is-sticky .flow-stage > * { flex-shrink: 0; }   /* never squeeze a block to fit: the fit check falls back to the stacked view instead */
-.flow.is-sticky .flow-rail { row-gap: var(--space-pair); }
-.flow.is-sticky .flow-tab .flow-tsub { display: none; }   /* the step's sub-line shows in its panel */
-.flow.is-sticky .flow-panel { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); padding: 40px 48px; }
-.flow.is-sticky .flow-body { gap: var(--space-close); }
-.flow.is-sticky .flow-art { --k: .82; }
-.flow.is-sticky .flow-items { row-gap: var(--space-close); }
-.flow.is-sticky .flow-deploy-list li { padding-inline: var(--space-pair); }
-@media (prefers-reduced-motion: reduce) { .flow.is-sticky .flow-panel, .flow.is-sticky .flow-panel :is(.flow-art, .flow-head, .flow-points), .flow.is-sticky .flow-stage { transition: none; translate: none; } }
-
-/* ---- stacked mode on smaller screens ---- */
-@media (max-width: 1099.98px) {
-  .flow-panel { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-item); padding: var(--space-group) var(--space-item); }
-  .flow-art { --k: .8; }
-}
-@media (max-width: 639.98px) {
-  .flow-art { --k: .6; }
-  .flow-items, .flow-list--2 { grid-template-columns: minmax(0, 1fr); }
-  .flow-deploy-list { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-close); }
-  .flow-deploy-list li + li { border-left: 0; padding-top: var(--space-close); border-top: 1px solid var(--grey-150); }
-}
-
-/* ---------- Prospective: 3-step variant of the scroll story ----------
-   Patient Data on a diagram line above the rail, two lanes per step (RAAPID Platform / Your Teams, as the QC graphic),
-   an evidence bracket under all three steps, and the outcome in a navy strip. */
-.flow--3.is-sticky .flow-rail, .flow--3 .flow-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-/* Patient Data: the workflow's input, a Grey 50 box of white source tiles (icons in the Data Inputs style) */
-.flow-ends--in { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); align-items: center; column-gap: var(--grid-gap); padding: calc(var(--space-close) + 5px) var(--space-close) calc(var(--space-close) + 5px) var(--space-item); background: var(--grey-50); }
-.flow .flow-in-label { color: var(--raapid-violet); }
-.flow .flow-ends-note { margin-top: 4px; color: var(--grey-550); }
-.flow-in-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-close); }
-.flow-in-list li { display: flex; align-items: center; gap: var(--space-pair); padding: var(--space-pair) var(--space-close) var(--space-pair) var(--space-pair); background: var(--white); color: var(--brand-navy); line-height: 1.2; }
-.flow-in-icon { flex: none; display: block; width: 40px; height: 40px; }
-.flow-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-close); }
-.flow-lane { padding: var(--space-item); }
-.flow-lane--platform { background: var(--raapid-violet); }   /* RAAPID leads each step: brand violet, the CTA colour */
-.flow-lane--team { background: var(--white); }
-.flow .flow-lane-label { margin-bottom: var(--space-close); color: var(--raapid-violet); }
-.flow .flow-lane--platform .flow-lane-label { color: var(--white); }
-.flow-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-pair) var(--space-item); padding: calc(var(--space-item) + 5px) 48px; background: var(--brand-navy); }
-.flow-result .t-body-m-bold { color: var(--white); }
-.flow-result .t-body-xs-regular { color: var(--violet-150); }
-/* outcome icon: the same glass style as the Patient Data source icons */
-.flow-result-head { display: flex; align-items: center; gap: 12px; }
-.flow-result-icon { flex: none; display: block; width: 48px; height: 48px; margin-block: -4px; }   /* on-dark version of the glass icon: lighter card, lime coin */
-.flow-result-head { gap: var(--space-close); }
-/* Process direction: violet connector chips on each hand-off (data → steps, steps → result),
-   arrows between the steps in the rail, and between stacked steps on smaller screens. Diagram marks, no extra height. */
-.flow-ends--in, .flow-lane, .flow-result { position: relative; }
-.flow-dir, .flow:not(.is-sticky) .flow-panel + .flow-panel::before { position: absolute; z-index: 2; left: 50%; width: 18px; height: 18px; background: var(--raapid-violet);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg transform='rotate%2890 8 8%29 translate%280.69 1.64%29'%3E%3Cpath fill='%23000000' d='M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z'/%3E%3C/g%3E%3C/svg%3E") center / 18px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg transform='rotate%2890 8 8%29 translate%280.69 1.64%29'%3E%3Cpath fill='%23000000' d='M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z'/%3E%3C/g%3E%3C/svg%3E") center / 18px no-repeat; }   /* plain violet arrow, no box */
-/* the data → steps arrow sits centred, in the middle of a wider gap under the band */
-.flow-ends--in { --below: var(--space-group); }
-.flow.is-sticky .flow-ends--in { --below: 48px; margin-bottom: calc(48px - var(--space-close)); }
-.flow-dir--out { top: calc(100% + var(--below) / 2); translate: -50% -50%; }
-/* and the steps → result arrow, centred in the same 48px gap above the navy strip */
-.flow-result { --above: var(--space-group); }
-.flow.is-sticky .flow-result { --above: 48px; margin-top: calc(48px - var(--space-close)); }
-.flow-dir--in { top: calc(var(--above) / -2); translate: -50% -50%; }
-/* short laptop windows (e.g. 1280–1440 wide, under ~860 tall): a tighter pinned layout so the workflow still
-   pins in one screen instead of falling back to the stacked view — slimmer data band, smaller art, closer padding */
-@media (min-width: 1100px) and (max-height: 860px) {
-  .flow.is-sticky .flow-ends--in { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); padding: calc(var(--space-pair) + 5px) var(--space-pair) calc(var(--space-pair) + 5px) var(--space-item); }   /* note on one line */
-  .flow.is-sticky .flow-in-list li { padding: 4px var(--space-close) 4px 4px; }
-  .flow.is-sticky .flow-in-icon { width: 32px; height: 32px; }
-  .flow.is-sticky .flow-tab { padding-bottom: var(--space-pair); }
-  .flow.is-sticky .flow-panel { padding: var(--space-item) 48px; }
-  .flow.is-sticky .flow-art { --k: .62; }
-  .flow.is-sticky .flow-result { padding-block: 17px; }
-  .flow.is-sticky .flow-result-icon { width: 40px; height: 40px; margin-block: -6px; }   /* tile spills into the strip padding, keeping the strip one text line tall */
-  .flow.is-sticky .flow-ends--in { --below: 28px; margin-bottom: calc(28px - var(--space-close)); }   /* both arrow gaps 28px here (pays for the strips' and panel's extra padding) */
-  .flow.is-sticky .flow-result { --above: 28px; margin-top: calc(28px - var(--space-close)); }
-  .flow.is-sticky .flow-panel-evidence.flow-panel-evidence { margin-top: 12px; }
-  .flow.is-sticky .flow-detail .flow-lane { padding: 12px var(--space-item) var(--space-close); }
-}
-.flow-panel { position: relative; }
-/* Pointer: a diagram connector (rulebook 7.5, diagram lines) from the illustration to its step title. Drawn by script; 1100px+ only */
-.flow-pointer { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 1; }
-.flow-pointer path { fill: none; stroke: var(--grey-950); stroke-width: 1; }
-.flow-pointer ellipse { fill: var(--grey-950); }
-@media (max-width: 1099.98px) { .flow-pointer { display: none; } }
-.flow:not(.is-sticky) .flow-panel + .flow-panel::before { content: ""; top: 0; translate: -50% calc(-50% - var(--space-item) / 2); }
-/* step rail as one timeline: the base line runs on through each gap and ends in an arrowhead at the next step
-   (01 ──→ 02 ──→ 03); the link turns violet once the step before it is done */
-.flow-tab:not(:last-child)::after { content: ""; position: absolute; left: calc(100% + 4px); bottom: -5px; width: calc(var(--grid-gap) - 8px); height: 11px;
-  background: var(--grey-250);   /* pending: 1px shaft on the same axis as the step line, small solid head */
-  clip-path: polygon(0 5px, calc(100% - 7px) 5px, calc(100% - 7px) 1.5px, 100% 5.5px, calc(100% - 7px) 9.5px, calc(100% - 7px) 6px, 0 6px); }
-.flow-tab.is-done:not(:last-child)::after { background: var(--raapid-violet);   /* done: same 3px weight as the progress bar */
-  clip-path: polygon(0 4px, calc(100% - 9px) 4px, calc(100% - 9px) 0, 100% 5.5px, calc(100% - 9px) 11px, calc(100% - 9px) 7px, 0 7px); }
-/* each step: its full points (QC accordion copy) beside the two lanes, so the whole step reads in one view */
-/* step copy: heading + bullets in the left column, the two lane cards in the right column from the heading's top,
-   so the heading never runs over the cards */
-.flow--3 .flow-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto minmax(max-content, 1fr); align-content: start;   /* a taller lane column stretches only the bullets row, never the title row */ column-gap: var(--space-group); row-gap: var(--space-close); align-items: start; }
-.flow--3 .flow-detail { display: contents; }
-.flow--3 .flow-head { grid-column: 1; grid-row: 1; }
-.flow--3 .flow-points { grid-column: 1; grid-row: 2; }
-.flow--3 .flow-detail .flow-lanes { grid-column: 2; grid-row: 1 / 3; }
-.flow--3 .flow-h { margin-top: 0; }
-.flow ul.flow-points { display: flex; flex-direction: column; gap: var(--space-pair); padding-left: 0; list-style: none; color: var(--grey-950); }
-.flow-points li { display: flex; gap: 12px; }
-.flow-points li::before { content: ""; flex: none; width: 12px; height: 2px; margin-top: calc(0.5lh - 1px); background: var(--raapid-violet); }   /* the page's T2 check-list dash, centred on the first line */
-.flow-points li { text-wrap: pretty; }
-.flow-detail .flow-lanes { grid-template-columns: minmax(0, 1fr); gap: var(--space-pair); }   /* two lanes of the same step: no arrow between them */
-.flow-detail .flow-lane { padding: var(--space-close) var(--space-item) var(--space-item); }
-.flow .flow-detail .flow-lane-label { margin-bottom: 4px; }
-.flow-detail .flow-lane--platform .t-body-xs-regular { color: var(--white); }
-/* what holds across every step: centred at the foot of the grey step panel, between two hairlines */
-.flow .flow-panel-evidence { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-close); margin-top: 32px; color: var(--raapid-violet); text-align: center; }
-.flow-panel-evidence::before, .flow-panel-evidence::after { content: ""; flex: 1; min-width: var(--space-item); border-top: 1px solid var(--grey-250); }
-@media (max-width: 767.98px) { .flow .flow-panel-evidence { display: block; margin-top: 0; padding-top: var(--space-close); border-top: 1px solid var(--grey-250); text-wrap: balance; } .flow-panel-evidence::before, .flow-panel-evidence::after { content: none; } }   /* phone: one hairline above, text centred */
-.flow-detail .flow-lane--team .t-body-xs-regular { margin-top: 4px; color: var(--grey-550); }
-@media (max-width: 1099.98px) {
-  .flow-ends--in { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-close); padding: calc(var(--space-item) + 5px) var(--space-item); }
-  .flow-in-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .flow-result { padding-inline: var(--space-item); }
-}
-@media (max-width: 1099.98px) { .flow--3 .flow-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: var(--space-item); } .flow--3 .flow-head, .flow--3 .flow-points, .flow--3 .flow-detail .flow-lanes { grid-column: 1; grid-row: auto; } }
-@media (max-width: 639.98px) {
-  .flow-lanes { grid-template-columns: minmax(0, 1fr); }
-  /* phones: the bracket runs full width with its ticks up, the long label wraps centred under it */
-  .flow-in-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-pair); }
-}
-
-
 /* ---------- Goals: image frame + check rows (same element as the Medical Coding page's goals module) ---------- */
 .mc-goals-head { --gy: var(--space-item); align-items: end; }
 .mc-goals h2 { margin: 0; }
@@ -1631,6 +1425,166 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 .site-footer--form .ff-consent a { color: var(--white); }
 .site-footer--form .ff-consent a:hover, .site-footer--form .ff-consent a:focus-visible { color: var(--violet-300); }
 
+/* ---------- Prospective How It Works: exploded workflow stack (Figma: PRA How It Works – infographic v3) ----------
+   Read top to bottom: Patient Data → 01 → 02 → 03 → Documented, Supported, Ready for Billing.
+   Phones and tablets (< 1200): one topic after the other, each with its own layer image above its text (rulebook 4.1 rule 7). */
+.pig { margin-top: var(--head-gap); }
+.pig-canvas { display: none; }
+.pig-rows { display: flex; flex-direction: column; gap: var(--space-group); }
+.pig-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-item); }
+.pig-pic { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+.pig-row--data .pig-pic, .pig-row--result .pig-pic { max-width: 320px; }
+.pig .pig-t { margin: 0; color: var(--brand-navy); text-wrap: balance; }
+.pig .pig-num { margin: 0 0 4px; color: var(--raapid-violet); }
+.pig .pig-note { margin: 4px 0 0; color: var(--raapid-violet); }   /* RAAPID Violet, 5E58E0 */
+.pig ul.pig-src { display: flex; flex-wrap: wrap; gap: 4px 0; margin: var(--space-pair) 0 0; padding: 0; list-style: none; color: var(--grey-950); }
+.pig-src li:not(:last-child)::after { content: "·"; margin: 0 8px; color: var(--grey-250); }
+.pig ul.pig-points { display: flex; flex-direction: column; gap: var(--space-pair); margin: var(--space-close) 0 0; padding: 0; list-style: none; color: var(--grey-950); }
+.pig-points li { display: flex; gap: 12px; text-wrap: pretty; }
+.pig-points li::before { content: ""; flex: none; width: 12px; height: 2px; margin-top: calc(0.5lh - 1px); background: var(--raapid-violet); }   /* the page's check-list dash */
+.pig .pig-evidence { display: flex; align-items: center; gap: var(--space-close); margin: 0; color: var(--raapid-violet); text-align: center; }
+.pig-evidence::before, .pig-evidence::after { content: ""; flex: 1; min-width: var(--space-item); border-top: 1px solid var(--grey-250); }
+@media (max-width: 767.98px) { .pig .pig-evidence { display: block; padding-top: var(--space-close); border-top: 1px solid var(--grey-250); text-wrap: balance; } .pig-evidence::before, .pig-evidence::after { content: none; } }
+/* Tablets (768–1199): the stack stays pinned in the left 5 columns, centred in the screen, while the topics scroll in the right 7;
+   each layer slides up 72px → 0 and fades in as its topic passes (Patient Data is in from the start, so the frame is never empty) */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .pig { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--grid-gap); align-items: start; }
+  .pig-canvas { display: block; position: sticky; top: var(--pig-top, 24px); height: calc(1380px * var(--pig-t, .5)); overflow: visible; }
+  .pig-stack { position: absolute; left: 50%; top: 0; width: 1240px; height: 1410px; transform-origin: 0 0;
+    transform: translate(calc(-781px * var(--pig-t, .5)), calc(-20px * var(--pig-t, .5))) scale(var(--pig-t, .5)); }   /* stack centre (x 781) on the column centre */
+  .pig-box { position: absolute; }
+  .pig-box img { display: block; width: 100%; height: 100%; }
+  .pig-face, .pig-lines { display: none; }
+  .pig-row .pig-pic { display: none; }
+  .pig-rows { gap: 0; }
+  .pig-row { min-height: 52vh; align-content: center; padding-block: var(--space-group); }
+  .pig .pig-evidence { margin-block: var(--space-item); }
+  .pig.is-tab [data-layer] { opacity: 0; translate: 0 72px; transition: opacity .5s ease, translate .7s cubic-bezier(.2, .8, .2, 1); }
+  .pig.is-tab [data-layer].is-built { opacity: 1; translate: none; }
+  .pig-row .pig-t { transition: color .2s ease; }
+  .pig.is-tab .pig-row.is-current .pig-t { color: var(--raapid-violet); }
+}
+/* Desktop (1200+): a compact, pinned version of the stack. The section pins in the screen while you scroll through its five topics
+   (Patient Data → 01 → 02 → 03 → Ready for Billing); the current layer opens out of the stack, its row opens on the left with a
+   leader line to it, and the evidence bracket follows the three steps. The frame scales down to fit shorter or narrower screens. */
+.pig-track, .pig-sticky, .pig-pin, .pig-frame { display: contents; }
+/* Version switch (desktop only): two plain text buttons at the top right of the section; the chosen one is violet */
+.how { position: relative; }
+.pig-switch { display: none; }
+@media (min-width: 1200px) {
+  .pig-switch { display: flex; gap: var(--space-close); position: absolute; top: var(--space-item); right: 0; z-index: 3; }
+  .how.pig-tall .pig-switch { top: var(--section-y); right: var(--page-x); }   /* no pinned box in this version: placed in the section */
+  .pig-switch button { padding: 0; border: 0; background: none; color: var(--grey-550); cursor: pointer; transition: color .2s ease; }
+  .pig-switch button:hover, .pig-switch button[aria-pressed="true"] { color: var(--raapid-violet); }
+}
+@media (min-width: 1200px) {
+  /* the section heading pins with the diagram: the track gives the scroll distance, the sticky box holds heading + diagram below the site header */
+  .how:not(.pig-tall) .pig-track { display: block; position: relative; height: calc(100vh - var(--pig-head, 0px) + var(--pig-run, 300vh)); }
+  .how:not(.pig-tall) .pig-sticky { display: flex; flex-direction: column; position: sticky; top: var(--pig-head, 0px); height: calc(100vh - var(--pig-head, 0px)); padding-top: var(--space-item); }
+  .how:not(.pig-tall) .pig { position: relative; flex: 1; min-height: 0; margin-top: var(--space-group); }
+  .how:not(.pig-tall) .pig-pin { display: flex; position: absolute; inset: 0; align-items: center; justify-content: center; }
+  /* short screens: only the current topic's text shows (the plates still carry every step's name) */
+  .how:not(.pig-tall) .pig.is-brief .pig-row:not(.is-current) { display: none; }
+  /* only the diagram scales to fit the screen; the text column keeps its full size */
+  .how:not(.pig-tall) .pig-frame { display: block; position: relative; flex: none; width: var(--pig-w, 1240px); height: calc(var(--pig-h, 900px) * var(--pig-z, 1)); }
+  .how:not(.pig-tall) .pig-canvas { display: block; position: absolute; left: var(--pig-cxz, 0px); top: 0; width: 1240px; height: var(--pig-h, 900px); zoom: var(--pig-z, 1); }
+  .how:not(.pig-tall) .pig-stack, .how:not(.pig-tall) .pig-lines { position: absolute; left: 0; top: 0; width: 1240px; height: 100%; }
+  .how:not(.pig-tall) .pig-lines { pointer-events: none; overflow: visible; }
+  .how:not(.pig-tall) .pig-lines path { fill: none; stroke: var(--grey-950); stroke-width: 1; }
+  .how:not(.pig-tall) .pig-lines ellipse { fill: var(--grey-950); }
+  .how:not(.pig-tall) .pig-box { position: absolute; transition: top .7s var(--spring-soft); }
+  .how:not(.pig-tall) .pig-box img { display: block; width: 100%; height: 100%; }
+  .how:not(.pig-tall) .pig-face { display: none; }
+  .how:not(.pig-tall) .pig-lead { transition: opacity .3s ease; }
+  .how:not(.pig-tall) .pig-lead:not(.is-current) { opacity: 0; }
+  .how:not(.pig-tall) .pig-rows { position: absolute; left: 0; top: var(--pig-ry, 160px); width: 420px; display: flex; flex-direction: column; gap: var(--space-item); }
+  .how:not(.pig-tall) .pig-row { display: block; position: relative; cursor: pointer; }
+  .how:not(.pig-tall) .pig-row .pig-pic { display: none; }
+  .how:not(.pig-tall) .pig-head { display: flex; align-items: baseline; gap: 12px; }
+  .how:not(.pig-tall) .pig .pig-num { margin: 0; }
+  .how:not(.pig-tall) .pig-row .pig-t { color: var(--grey-550); transition: color .3s ease; }
+  .how:not(.pig-tall) .pig-row.is-current .pig-t { color: var(--brand-navy); }
+  .how:not(.pig-tall) .pig-row:hover .pig-t { color: var(--brand-navy); }
+  .how:not(.pig-tall) .pig .pig-row :is(.pig-note, .pig-src, .pig-points) { display: none; }
+  .how:not(.pig-tall) .pig .pig-row.is-current :is(.pig-src, .pig-points) { display: flex; animation: pig-open .5s ease both; }
+  .how:not(.pig-tall) .pig .pig-row.is-current .pig-note { display: block; animation: pig-open .5s ease both; }
+  @keyframes pig-open { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: none; } }
+  /* the diagram keeps its 1440 type sizes at every desktop width (rulebook: diagram exception) */
+  .how:not(.pig-tall) .pig .t-body-m-bold { font-size: 20px; line-height: 28px; }
+  .how:not(.pig-tall) .pig .t-body-xs-regular { font-size: 16px; line-height: 20px; }
+  .how:not(.pig-tall) .pig .t-link-xs-bold-upper { font-size: 14px; line-height: 18px; }
+  .how:not(.pig-tall) .pig .pig-evidence { position: absolute; left: var(--ev-x, 1076px); top: var(--ev-ry, 290px);   /* beside the bracket, placed from the script */ translate: 0 -50%; width: 164px; display: block; text-align: left; text-wrap: balance; transition: top .7s var(--spring-soft); }
+  .how:not(.pig-tall) .pig-evidence::before, .how:not(.pig-tall) .pig-evidence::after { content: none; }
+  .how:not(.pig-tall) .pig-bracket path { transition: d .7s var(--spring-soft); }
+  /* flow arrows: down through the gaps on both sides, Patient Data → 01 → 02 → 03 → base (rulebook 7.5 diagram lines) */
+  .how:not(.pig-tall) .pig .pig-flow { display: inline; }
+  .how:not(.pig-tall) .pig-flow path { opacity: 0; transition: d .7s var(--spring-soft), opacity .3s ease; }
+  .how:not(.pig-tall) .pig-flow path.is-on { opacity: 1; transition: d .7s var(--spring-soft), opacity .4s ease .35s; }   /* fades in once the layers have opened */
+}
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
+  .how:not(.pig-tall) .pig-box, .how:not(.pig-tall) .pig .pig-evidence, .how:not(.pig-tall) .pig-bracket path, .how:not(.pig-tall) .pig-flow path { transition: none; }
+  .how:not(.pig-tall) .pig-row.is-current :is(.pig-note, .pig-src, .pig-points) { animation: none; }
+}
+/* Option 2, "Tall stack" (desktop): the full-height exploded diagram, hover a row or layer to open its points */
+/* Desktop: the full diagram on a fixed 1240 × 1410 canvas (scaled down to fit between 1200 and 1320) */
+@media (min-width: 1200px) {
+  .how.pig-tall .pig { position: relative; width: 1240px; height: 1410px; margin: var(--head-gap) auto 0; zoom: var(--pig-z, 1); }
+  .how.pig-tall .pig-canvas { display: block; position: absolute; inset: 0; }
+  .how.pig-tall .pig-stack, .how.pig-tall .pig-lines { position: absolute; left: 0; top: 0; width: 1240px; height: 1410px; }
+  .how.pig-tall .pig-lines { pointer-events: none; overflow: visible; }
+  .how.pig-tall .pig-lines path { fill: none; stroke: var(--grey-950); stroke-width: 1; }
+  .how.pig-tall .pig-lines ellipse { fill: var(--grey-950); }
+  .how.pig-tall .pig-box { position: absolute; }
+  .how.pig-tall .pig-box img { display: block; width: 100%; height: 100%; }
+  .how.pig-tall .pig-face { position: absolute; inset: 0; }
+  .how.pig-tall .pig-rows { position: absolute; left: 0; top: 0; width: 420px; height: 100%; display: block; }
+  .how.pig-tall .pig-row { position: absolute; left: 0; top: calc(var(--y) - 14px); width: 420px; display: block; }   /* title line centred on its leader */
+  .how.pig-tall .pig-row .pig-pic { display: none; }
+  .how.pig-tall .pig-head { display: flex; align-items: baseline; gap: 12px; }
+  .how.pig-tall .pig .pig-num { margin: 0; }
+  /* the diagram keeps its 1440 type sizes at every desktop width (rulebook: diagram exception) */
+  .how.pig-tall .pig .t-body-m-bold { font-size: 20px; line-height: 28px; }
+  .how.pig-tall .pig .t-body-xs-regular { font-size: 16px; line-height: 20px; }
+  .how.pig-tall .pig .t-link-xs-bold-upper { font-size: 14px; line-height: 18px; }
+  .how.pig-tall .pig .pig-evidence { position: absolute; left: 1076px; top: 620.7px; translate: 0 -50%; width: 164px; display: block; text-align: left; text-wrap: balance; }
+  .how.pig-tall .pig-evidence::before, .how.pig-tall .pig-evidence::after { content: none; }
+}
+/* Hover (desktop with a mouse): a row or its layer opens the step's points; the layer lifts, the others fade back */
+@media (min-width: 1200px) and (hover: hover) {
+  .how.pig-tall .pig-face { cursor: default; }
+  .how.pig-tall .pig-row { cursor: default; }
+  .how.pig-tall .pig-row--step .pig-points { max-height: 0; margin-top: 0; opacity: 0; overflow: hidden;
+    transition: max-height .4s cubic-bezier(.2, .8, .2, 1), margin-top .4s cubic-bezier(.2, .8, .2, 1), opacity .25s ease; }
+  .how.pig-tall .pig-row--step.is-active .pig-points { max-height: 480px; margin-top: var(--space-close); opacity: 1; transition-delay: 0s, 0s, .1s; }
+  .how.pig-tall .pig-row.is-active { z-index: 2; padding-bottom: var(--space-item); background: var(--white); }   /* the open step sits over the row below it */
+  .how.pig-tall .pig-row .pig-t { transition: color .2s ease; }
+  .how.pig-tall .pig-row.is-active .pig-t { color: var(--raapid-violet); }
+  .how.pig-tall .pig.has-active .pig-row:not(.is-active), .how.pig-tall .pig.has-active .pig-lead:not(.is-active) { opacity: .3; }
+  .how.pig-tall .pig-row, .how.pig-tall .pig-lead { transition: opacity .25s ease; }
+  .how.pig-tall .pig-box { transition: translate .3s cubic-bezier(.2, .8, .2, 1), opacity .25s ease; }
+  .how.pig-tall .pig-box.is-active { translate: 0 -8px; }
+  .how.pig-tall .pig.has-active .pig-box:not(.is-active):not(.pig-shadow) { opacity: .55; }
+  /* pulsing hotspot at the start of each step's leader, one step after the other (as the home infographic) */
+  .how.pig-tall .pig-row--step::after, .how.pig-tall .pig-row--step::before { content: ""; position: absolute; left: var(--lx, 432px); top: 14px; width: 7px; height: 7px; border-radius: 50%; translate: -50% -50%; }
+  .how.pig-tall .pig-row--step::after { background: var(--raapid-violet); }
+  .how.pig-tall .pig-row--step::before { box-sizing: border-box; border: 1.5px solid var(--raapid-violet); opacity: 0; animation: ig-ping-3 3s cubic-bezier(.2, .6, .35, 1) infinite; }
+  .how.pig-tall .pig-row[data-key="s2"]::before { animation-delay: 1s; }
+  .how.pig-tall .pig-row[data-key="s3"]::before { animation-delay: 2s; }
+  .how.pig-tall .pig-row.is-active::before { animation: none; width: 15px; height: 15px; opacity: 1; }
+  .how.pig-tall .pig.has-active .pig-row::before, .how.pig-tall .pig.has-active .pig-row::after { opacity: 0; }
+  .how.pig-tall .pig.has-active .pig-row.is-active::before, .how.pig-tall .pig.has-active .pig-row.is-active::after { opacity: 1; }
+}
+/* Entrance: the layers drop into place from the top, data first, the base last */
+@media (min-width: 1200px) {
+  .how.pig-tall .pig.pig-anim [data-layer] { opacity: 0; translate: 0 -48px; transition: opacity .6s ease, translate .8s cubic-bezier(.2, .8, .2, 1); transition-delay: calc((4 - var(--l)) * 140ms); }
+  .how.pig-tall .pig.pig-anim .pig-lines, .how.pig-tall .pig.pig-anim .pig-rows { opacity: 0; transition: opacity .6s ease .9s; }
+  .how.pig-tall .pig.pig-anim.is-in [data-layer] { opacity: 1; translate: 0 0; }
+  .how.pig-tall .pig.pig-anim.is-in .pig-lines, .how.pig-tall .pig.pig-anim.is-in .pig-rows { opacity: 1; }
+  .how.pig-tall .pig.pig-done .pig-box { transition: translate .3s cubic-bezier(.2, .8, .2, 1), opacity .25s ease; transition-delay: 0s; }
+}
+.how.pig-tall .pig [data-layer="0"] { --l: 0; } .how.pig-tall .pig [data-layer="1"] { --l: 1; } .how.pig-tall .pig [data-layer="2"] { --l: 2; } .how.pig-tall .pig [data-layer="3"] { --l: 3; } .how.pig-tall .pig [data-layer="4"] { --l: 4; }
+@media (prefers-reduced-motion: reduce) { .how.pig-tall .pig.pig-anim [data-layer], .how.pig-tall .pig.pig-anim .pig-lines, .how.pig-tall .pig.pig-anim .pig-rows { opacity: 1; translate: none; transition: none; } .how.pig-tall .pig-row--step::before { animation: none; opacity: 0; } }
+.how.pig-tall .pig-flow { display: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -1958,108 +1912,88 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
     </div>
   </section>
 
-  <!-- ---------- Section 2: How it works (scroll-story workflow module, approved on the Retrospective page; 3 steps here) ---------- -->
+  <!-- ---------- Section 2: How it works (exploded workflow infographic) ---------- -->
   <section class="container hiw how rb-white" id="how-it-works" aria-labelledby="hiw-title">
+    <div class="pig-track"><div class="pig-sticky">
+    <div class="pig-switch" role="group" aria-label="Infographic version"><button type="button" class="t-link-xs-bold-upper" data-v="scroll" aria-pressed="true">Scroll</button><button type="button" class="t-link-xs-bold-upper" data-v="tall" aria-pressed="false">Tall stack</button></div>
     <div class="sec-head">
       <h2 id="hiw-title" class="t-h1-light split-head"><span class="t-h1-bold">One Connected Workflow,</span> From Targeting to Claim.</h2>
       <p class="lede t-body-s-regular">RAAPID connects pre-visit suspecting, point-of-care assessment and post-visit CDI and coding. Each finding carries its clinical reasoning, helping physicians assess conditions and coding teams validate supported codes before submission.</p>
     </div>
 
-    <div class="flow flow--3" style="--n:3">
-      <div class="flow-stage">
-        <div class="flow-ends flow-ends--in">
-          <div class="flow-in-head">
-            <p class="flow-in-label t-link-xs-bold-upper">Patient Data</p>
-            <p class="flow-ends-note t-body-xs-regular">Structured and unstructured data</p>
-          </div>
-          <ul class="flow-in-list">
-            <li class="t-body-s-bold"><img class="flow-in-icon" src="assets/icon-src-medical-records.png" alt="" width="40" height="40" aria-hidden="true">Medical records</li>
-            <li class="t-body-s-bold"><img class="flow-in-icon" src="assets/icon-src-labs.png" alt="" width="40" height="40" aria-hidden="true">Labs</li>
-            <li class="t-body-s-bold"><img class="flow-in-icon" src="assets/icon-src-medications.png" alt="" width="40" height="40" aria-hidden="true">Medications</li>
-            <li class="t-body-s-bold"><img class="flow-in-icon" src="assets/icon-src-medical-claims.png" alt="" width="40" height="40" aria-hidden="true">Claims</li>
-            <li class="t-body-s-bold"><img class="flow-in-icon" src="assets/icon-src-ehr.png" alt="" width="40" height="40" aria-hidden="true">EHR and HIE data</li>
-          </ul>
-          <span class="flow-dir flow-dir--out" aria-hidden="true"></span>
+    <!-- How It Works infographic (Figma: "PRA How It Works – infographic v3"): patient data enters at the top, falls through the three steps,
+         and lands on the billing-ready base. Desktop 1200+: the exploded stack with its rows, leader lines and the evidence bracket; hover a row or a layer
+         to open its points. Below 1200: one topic after the other, each with its own layer image. -->
+    <div class="pig" role="group" aria-label="RAAPID prospective risk adjustment workflow, from patient data to billing">
+      <div class="pig-pin"><div class="pig-frame">
+      <div class="pig-canvas">
+        <div class="pig-stack" aria-hidden="true">
+          <div class="pig-box pig-shadow" data-layer="0" style="left:535px;top:1014px;width:512px;height:385px"><img src="assets/pra-ig/pig-shadow.webp" alt="" width="512" height="385" decoding="async"></div>
+          <div class="pig-box" data-key="result" data-layer="0" style="left:537px;top:795.7px;width:489px;height:522.8px"><img src="assets/pra-ig/pig-result.webp" alt="" width="489" height="523" decoding="async"></div>
+          <div class="pig-box" data-key="s3" data-layer="1" style="left:520px;top:570.7px;width:522px;height:425.7px"><img src="assets/pra-ig/pig-l03.webp" alt="" width="522" height="426" decoding="async"></div>
+          <div class="pig-box" data-key="s2" data-layer="2" style="left:520px;top:345.7px;width:522px;height:425.7px"><img src="assets/pra-ig/pig-l02.webp" alt="" width="522" height="426" decoding="async"></div>
+          <div class="pig-box" data-key="s1" data-layer="3" style="left:520px;top:70.7px;width:522px;height:475.7px"><img src="assets/pra-ig/pig-l01.webp" alt="" width="522" height="476" decoding="async"></div>
+          <div class="pig-box" data-key="data" data-layer="4" style="left:520px;top:20px;width:522px;height:301.3px"><img src="assets/pra-ig/pig-l00.webp" alt="" width="522" height="302" decoding="async"></div>
+          <!-- hover shapes: the top face of each layer (the base: its whole silhouette) -->
+          <span class="pig-face" data-key="result" style="clip-path:polygon(537px 1060px,781.5px 919px,1026px 1060px,1026px 1180px,781.5px 1318px,537px 1180px)"></span>
+          <span class="pig-face" data-key="s3" style="clip-path:polygon(520px 845.7px,780.7px 695.2px,1041.3px 845.7px,780.7px 996.2px)"></span>
+          <span class="pig-face" data-key="s2" style="clip-path:polygon(520px 620.7px,780.7px 470.2px,1041.3px 620.7px,780.7px 771.2px)"></span>
+          <span class="pig-face" data-key="s1" style="clip-path:polygon(520px 395.7px,780.7px 245.2px,1041.3px 395.7px,780.7px 546.2px)"></span>
+          <span class="pig-face" data-key="data" style="clip-path:polygon(520px 170.7px,780.7px 20.2px,1041.3px 170.7px,780.7px 321.2px)"></span>
         </div>
-        <div class="flow-rail">
-          <div class="flow-tabs" role="tablist" aria-label="RAAPID prospective risk adjustment workflow">
-            <button class="flow-tab" type="button" role="tab" id="flow-tab-pre" aria-controls="flow-panel-pre" aria-selected="true">
-              <span class="flow-num t-body-s-bold">01</span>
-              <span class="flow-title t-link-xs-bold-upper">Pre-Visit Targeting and Suspecting</span>
-              <i class="flow-bar" aria-hidden="true"></i>
-            </button>
-            <button class="flow-tab" type="button" role="tab" id="flow-tab-poc" aria-controls="flow-panel-poc" aria-selected="false" tabindex="-1">
-              <span class="flow-num t-body-s-bold">02</span>
-              <span class="flow-title t-link-xs-bold-upper">Point-of-Care Assessment</span>
-              <i class="flow-bar" aria-hidden="true"></i>
-            </button>
-            <button class="flow-tab" type="button" role="tab" id="flow-tab-post" aria-controls="flow-panel-post" aria-selected="false" tabindex="-1">
-              <span class="flow-num t-body-s-bold">03</span>
-              <span class="flow-title t-link-xs-bold-upper">Post-Visit Concurrent CDI and Coding</span>
-              <i class="flow-bar" aria-hidden="true"></i>
-            </button>
-          </div>
-        </div>
-        <div class="flow-panels">
-          <div class="flow-panel is-active" role="tabpanel" id="flow-panel-pre" aria-labelledby="flow-tab-pre">
-            <div class="flow-art" aria-hidden="true" data-point="0.639 0.157"><img src="assets/t3-pra-01-targeting.png" alt="" width="800" height="912" decoding="async"></div>
-            <div class="flow-body">
-              <div class="flow-head">
-                <p class="flow-num t-body-s-bold">01</p>
-                <h3 class="flow-h t-h3-semibold">Pre-Visit Targeting and Suspecting</h3>
-              </div>
-              <div class="flow-detail">
-                <ul class="flow-points t-body-xs-regular"><li>Prioritize patients for suspecting and recapture review.</li><li>Surface potential conditions supported by clinical indicators but not yet documented</li><li>Identify prior-year conditions not yet addressed during the current year</li><li>Each suspect is linked to its evidence and prioritized, and conditions already addressed are suppressed</li><li>Your pre-care team validates the list before the visit.</li></ul>
-                <div class="flow-lanes">
-                <div class="flow-lane flow-lane--platform"><p class="flow-lane-label t-link-xs-bold-upper">RAAPID Platform</p><p class="t-body-xs-regular">Target patients for review; surface and prioritize emerging suspects and recapture findings.</p></div>
-                <div class="flow-lane flow-lane--team"><p class="flow-lane-label t-link-xs-bold-upper">Your Teams</p><p class="t-body-s-bold">CDI / Pre-Care Team</p><p class="t-body-xs-regular">Validate findings and prepare for the visit.</p></div>
-                </div>
-              </div>
-            </div>
-            <p class="flow-panel-evidence t-link-xs-bold-upper">Clinical reasoning and traceable evidence throughout</p>
-          </div>
-          <div class="flow-panel" role="tabpanel" id="flow-panel-poc" aria-labelledby="flow-tab-poc">
-            <div class="flow-art" aria-hidden="true" data-point="0.837 0.233"><img src="assets/t3-pra-02-point-of-care.png" alt="" width="800" height="912" decoding="async"></div>
-            <div class="flow-body">
-              <div class="flow-head">
-                <p class="flow-num t-body-s-bold">02</p>
-                <h3 class="flow-h t-h3-semibold">Point-of-Care Assessment</h3>
-              </div>
-              <div class="flow-detail">
-                <ul class="flow-points t-body-xs-regular"><li>Deliver validated pre-visit insights within the EHR, with concise clinical justification and links to supporting evidence.</li><li>Physicians assess potential conditions within their existing workflow.</li><li>Generate draft notes for physician review and use in the EHR.</li></ul>
-                <div class="flow-lanes">
-                <div class="flow-lane flow-lane--platform"><p class="flow-lane-label t-link-xs-bold-upper">RAAPID Platform</p><p class="t-body-xs-regular">Deliver validated findings, concise clinical justification and draft notes within the EHR.</p></div>
-                <div class="flow-lane flow-lane--team"><p class="flow-lane-label t-link-xs-bold-upper">Your Teams</p><p class="t-body-s-bold">Physician</p><p class="t-body-xs-regular">Assess findings and review draft notes for documentation.</p></div>
-                </div>
-              </div>
-            </div>
-            <p class="flow-panel-evidence t-link-xs-bold-upper">Clinical reasoning and traceable evidence throughout</p>
-          </div>
-          <div class="flow-panel" role="tabpanel" id="flow-panel-post" aria-labelledby="flow-tab-post">
-            <div class="flow-art" aria-hidden="true" data-point="0.646 0.24"><img src="assets/t3-pra-03-cdi-coding.png" alt="" width="800" height="912" decoding="async"></div>
-            <div class="flow-body">
-              <div class="flow-head">
-                <p class="flow-num t-body-s-bold">03</p>
-                <h3 class="flow-h t-h3-semibold">Post-Visit Concurrent CDI and Coding</h3>
-              </div>
-              <div class="flow-detail">
-                <ul class="flow-points t-body-xs-regular"><li>Checks whether findings are reflected in documentation and proposed codes</li><li>Flags conditions documented but missing from the claim</li><li>Flags codes without chart support or gaps in Monitor, Evaluate, Assess, Treat (MEAT) documentation</li><li>Auto-adjudicates codes already fully supported, so reviewers focus on edge cases that need human judgment.</li><li>Surfaces documentation gaps for CDI review and physician clarification before coding is finalized.</li></ul>
-                <div class="flow-lanes">
-                <div class="flow-lane flow-lane--platform"><p class="flow-lane-label t-link-xs-bold-upper">RAAPID Platform</p><p class="t-body-xs-regular">Flag documentation and coding gaps; auto-adjudicate fully supported codes.</p></div>
-                <div class="flow-lane flow-lane--team"><p class="flow-lane-label t-link-xs-bold-upper">Your Teams</p><p class="t-body-s-bold">Coding and CDI Teams</p><p class="t-body-xs-regular">Resolve documentation gaps, review edge cases and finalize coding.</p></div>
-                </div>
-              </div>
-            </div>
-            <p class="flow-panel-evidence t-link-xs-bold-upper">Clinical reasoning and traceable evidence throughout</p>
+        <!-- leader lines: each row to the left corner of its layer; the evidence bracket on the right spans the three steps (diagram lines, rulebook 7.5) -->
+        <svg class="pig-lines" viewBox="0 0 1240 1410" width="1240" height="1410" aria-hidden="true">
+          <g class="pig-lead" data-key="data"><path d="M436 170.7H516"/><ellipse cx="520" cy="170.7" rx="4.5" ry="3"/></g>
+          <g class="pig-lead" data-key="s1"><path d="M436 395.7H516"/><ellipse cx="520" cy="395.7" rx="4.5" ry="3"/></g>
+          <g class="pig-lead" data-key="s2"><path d="M436 620.7H516"/><ellipse cx="520" cy="620.7" rx="4.5" ry="3"/></g>
+          <g class="pig-lead" data-key="s3"><path d="M436 845.7H516"/><ellipse cx="520" cy="845.7" rx="4.5" ry="3"/></g>
+          <g class="pig-lead" data-key="result"><path d="M436 1060H533"/><ellipse cx="537" cy="1060" rx="4.5" ry="3"/></g>
+          <g class="pig-bracket"><path d="M1046 395.7H1060V845.7H1046M1046 620.7H1060"/></g>
+          <g class="pig-flow"></g>
+        </svg>
+      </div>
+      <div class="pig-rows">
+        <div class="pig-row pig-row--data" data-key="data" style="--y:170.7px">
+          <img class="pig-pic" src="assets/pra-ig/pig-l00.webp" alt="" width="522" height="302" loading="lazy" decoding="async">
+          <div class="pig-text">
+            <p class="pig-t t-body-m-bold">Patient Data</p>
+            <p class="pig-note t-body-xs-regular">Structured and unstructured data</p>
+            <ul class="pig-src t-body-xs-regular"><li>Medical records</li><li>Labs</li><li>Medications</li><li>Claims</li><li>EHR and HIE data</li></ul>
           </div>
         </div>
-        <div class="flow-result rb-navy">
-          <span class="flow-dir flow-dir--in" aria-hidden="true"></span>
-          <p class="flow-result-head t-body-m-bold"><img class="flow-result-icon" src="assets/icon-result-billing-ready-on-dark.png" alt="" width="40" height="40" aria-hidden="true">Documented, Supported, Ready for Billing</p>
-          <p class="t-body-xs-regular">Linked to the clinical record</p>
+        <div class="pig-row pig-row--step" data-key="s1" style="--y:395.7px" tabindex="0">
+          <img class="pig-pic" src="assets/pra-ig/pig-l01-solo.webp" alt="" width="522" height="302" loading="lazy" decoding="async">
+          <div class="pig-text">
+            <div class="pig-head"><p class="pig-num t-body-m-bold">01</p><h3 class="pig-t t-body-m-bold">Pre-Visit Targeting and Suspecting</h3></div>
+            <ul class="pig-points t-body-xs-regular"><li>Prioritize patients for suspecting and recapture review.</li><li>Surface potential conditions supported by clinical indicators but not yet documented</li><li>Identify prior-year conditions not yet addressed during the current year</li><li>Each suspect is linked to its evidence and prioritized, and conditions already addressed are suppressed</li><li>Your pre-care team validates the list before the visit.</li></ul>
+          </div>
+        </div>
+        <div class="pig-row pig-row--step" data-key="s2" style="--y:620.7px" tabindex="0">
+          <img class="pig-pic" src="assets/pra-ig/pig-l02-solo.webp" alt="" width="522" height="302" loading="lazy" decoding="async">
+          <div class="pig-text">
+            <div class="pig-head"><p class="pig-num t-body-m-bold">02</p><h3 class="pig-t t-body-m-bold">Point-of-Care Assessment</h3></div>
+            <ul class="pig-points t-body-xs-regular"><li>Deliver validated pre-visit insights within the EHR, with concise clinical justification and links to supporting evidence.</li><li>Physicians assess potential conditions within their existing workflow.</li><li>Generate draft notes for physician review and use in the EHR.</li></ul>
+          </div>
+        </div>
+        <div class="pig-row pig-row--step" data-key="s3" style="--y:845.7px" tabindex="0">
+          <img class="pig-pic" src="assets/pra-ig/pig-l03-solo.webp" alt="" width="522" height="302" loading="lazy" decoding="async">
+          <div class="pig-text">
+            <div class="pig-head"><p class="pig-num t-body-m-bold">03</p><h3 class="pig-t t-body-m-bold">Post-Visit Concurrent CDI and Coding</h3></div>
+            <ul class="pig-points t-body-xs-regular"><li>Checks whether findings are reflected in documentation and proposed codes</li><li>Flags conditions documented but missing from the claim</li><li>Flags codes without chart support or gaps in Monitor, Evaluate, Assess, Treat (MEAT) documentation</li><li>Auto-adjudicates codes already fully supported, so reviewers focus on edge cases that need human judgment.</li><li>Surfaces documentation gaps for CDI review and physician clarification before coding is finalized.</li></ul>
+          </div>
+        </div>
+        <p class="pig-evidence t-link-xs-bold-upper">Clinical reasoning and traceable evidence throughout</p>
+        <div class="pig-row pig-row--result" data-key="result" style="--y:1060px">
+          <img class="pig-pic" src="assets/pra-ig/pig-result-solo.webp" alt="" width="489" height="400" loading="lazy" decoding="async">
+          <div class="pig-text">
+            <p class="pig-t t-body-m-bold">Documented, Supported, Ready for Billing</p>
+            <p class="pig-note t-body-xs-regular">Linked to the clinical record</p>
+          </div>
         </div>
       </div>
+      </div></div>
     </div>
+    </div></div>
   </section>
 
   <!-- ---------- Section 3: The RAAPID Difference (rows, as on T2) ---------- -->
@@ -2473,7 +2407,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
       header.classList.remove('is-hidden', 'is-glass');                 // normal state at the top
     } else if (y > lastY + DELTA) {
       if (!header.classList.contains('is-hidden')) { closeMenus(); header.classList.add('is-hidden'); }   // scrolling down
-    } else if (y < lastY - DELTA && !document.documentElement.classList.contains('hold-header')) {   // a pinned scroll story keeps it away
+    } else if (y < lastY - DELTA && !document.documentElement.classList.contains('hold-header')) {   // the pinned How It Works keeps it away
       header.classList.remove('is-hidden'); header.classList.add('is-glass');                          // scrolling up
     }
     if (Math.abs(y - lastY) > DELTA || atTop) lastY = y;
@@ -2800,127 +2734,195 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
     li.addEventListener('mouseenter', on); li.addEventListener('mouseleave', off);
   });
 })();
-/* How it works scroll story: on big enough screens the stage stays on screen and the step follows the scroll position;
-   tabs (click / arrow keys) scroll to their step. Elsewhere the steps stack, all open. */
-(() => {
-  const flow = document.querySelector('.flow');
-  if (!flow) return;
-  const tabs = [...flow.querySelectorAll('.flow-tab')];
-  const panels = [...flow.querySelectorAll('.flow-panel')];
-  const header = document.querySelector('.site-header');
-  const wide = matchMedia('(min-width: 1100px)');
-  const stage = flow.querySelector('.flow-stage');
-  const contentH = () => { const k = stage.children; return k[k.length - 1].getBoundingClientRect().bottom - k[0].getBoundingClientRect().top; };
-  let fits = true, lastW = 0, lastH = 0, entered = false;
-  // pinned: each lane box (platform / teams) takes the tallest step's height, so the boxes and labels never move
-  const lanes = [...flow.querySelectorAll('.flow-detail .flow-lanes')].map(g => [...g.querySelectorAll('.flow-lane')]);
-  const sameLanes = () => {
-    lanes.flat().forEach(l => l.style.minHeight = '');
-    (lanes[0] || []).forEach((_, k) => { const h = Math.max(...lanes.map(g => g[k] ? g[k].offsetHeight : 0)); lanes.forEach(g => g[k] && (g[k].style.minHeight = h + 'px')); });
-  };
-  const n = tabs.length;
-  let cur = -1, ticking = false;
-  const set = i => {
-    if (i === cur) return;
-    cur = i;
-    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; t.classList.toggle('is-done', k < i); });
-    panels.forEach((p, k) => p.classList.toggle('is-active', k === i));
-  };
-  const span = () => flow.offsetHeight - innerHeight;
-  const update = () => {
-    ticking = false;
-    if (innerWidth !== lastW || innerHeight !== lastH) {   // re-check the fit only when the window size changes
-      lastW = innerWidth; lastH = innerHeight;
-      flow.classList.add('is-sticky');
-      sameLanes();
-      fits = wide.matches && contentH() + 32 <= innerHeight;
-      if (!fits) lanes.flat().forEach(l => l.style.minHeight = '');
-    }
-    if (!fits) {
-      document.documentElement.classList.remove('hold-header');
-      flow.classList.remove('is-sticky', 'is-pre');
-      panels.forEach(p => p.classList.add('is-active'));
-      cur = -1;
-      return;
-    }
-    if (!flow.classList.contains('is-sticky')) { flow.classList.add('is-sticky'); cur = -1; }
-    const p = Math.min(1, Math.max(0, -flow.getBoundingClientRect().top / Math.max(1, span())));
-    const x = p * n * 0.999;
-    const i = Math.min(n - 1, Math.floor(x));
-    set(i);
-    tabs.forEach((t, k) => t.style.setProperty('--fill', k < i ? 1 : k > i ? 0 : (x - i).toFixed(3)));
-    // centred in the full screen: while the stage is pinned the header stays hidden (see hold-header), so nothing slides
-    const hb = 0;
-    const ch = contentH(), hdr = Math.min(hb, Math.max(0, innerHeight - ch - 32));   // clear the header as far as the screen allows
-    flow.style.setProperty('--hdr', hdr + 'px');
-    // while pinned, the content block (with its 16px top/bottom padding) sits in the middle of the space under the header;
-    // before it pins it simply follows the intro at the standard heading gap
-    flow.style.setProperty('--pin', Math.round(Math.max(hdr, (innerHeight + hdr - ch - 32) / 2)) + 'px');
-    // before the stage pins on step 01 (measured from the flow, not the stage, so the stage's own top transition can't trip it)
-    // once the stage has pinned on step 01 the box text stays, also when scrolling back up past it
-    if (!entered && !(i === 0 && flow.getBoundingClientRect().top + parseFloat(getComputedStyle(flow).paddingTop) > parseFloat(flow.style.getPropertyValue('--pin')) + 1)) entered = true;
-    flow.classList.toggle('is-pre', !entered);
-    const ft = flow.getBoundingClientRect(), pinned = ft.top + parseFloat(getComputedStyle(flow).paddingTop) <= parseFloat(flow.style.getPropertyValue('--pin')) + 1 && ft.bottom > innerHeight - 1;
-    document.documentElement.classList.toggle('hold-header', pinned);
-    if (pinned && header && !header.classList.contains('menu-open')) header.classList.add('is-hidden');
-  };
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', req);
-  header && header.addEventListener('transitionend', req);
-  const go = k => {
-    if (!flow.classList.contains('is-sticky')) return;
-    const top = flow.getBoundingClientRect().top + scrollY + (k + 0.15) / n * span();
-    scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  };
-  tabs.forEach((t, k) => {
-    t.addEventListener('click', () => go(k));
-    t.addEventListener('keydown', e => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      const j = (k + d + n) % n;
-      tabs[j].focus();
-      go(j);
-    });
-  });
-  update();
-})();
-
-/* Workflow pointers: dot on the illustration → 30° isometric rise → level line ending just before the step title */
-(function () {
-  const arts = [...document.querySelectorAll('.flow-art[data-point]')];
-  if (!arts.length) return;
-  const NS = 'http://www.w3.org/2000/svg', GAP = 16;
-  const off = (el, root) => { let x = 0, y = 0; while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; };
-  const draw = () => {
-    arts.forEach(art => {
-      let svg = art.querySelector('.flow-pointer');
-      const panel = art.closest('.flow-panel'), img = art.querySelector('img'), h = panel && panel.querySelector('.flow-h');
-      if (!panel || !img || !h || innerWidth < 1100 || !img.offsetWidth) { if (svg) svg.style.display = 'none'; return; }
-      if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'flow-pointer'); svg.setAttribute('aria-hidden', 'true');
-        svg.append(document.createElementNS(NS, 'path'), document.createElementNS(NS, 'ellipse')); art.append(svg); }
-      svg.style.display = '';
-      const [fx, fy] = art.dataset.point.split(' ').map(Number);
-      const ax = img.offsetLeft + fx * img.offsetWidth, ay = img.offsetTop + fy * img.offsetHeight;
-      const a = off(art, panel), t = off(h, panel);
-      const lh = parseFloat(getComputedStyle(h).lineHeight) || 40;
-      const ey = t.y - a.y + lh / 2, ex = t.x - a.x - GAP;
-      const run = Math.min(Math.abs(ey - ay) * Math.sqrt(3), Math.max(0, (ex - ax) * .6));
-      const kx = ax + run;
-      svg.setAttribute('width', 1); svg.setAttribute('height', 1);
-      svg.querySelector('path').setAttribute('d', `M${ax} ${ay}L${kx} ${ey}L${ex} ${ey}`);
-      const e = svg.querySelector('ellipse'); e.setAttribute('cx', ax); e.setAttribute('cy', ay); e.setAttribute('rx', 4.5); e.setAttribute('ry', 3);
-    });
-  };
-  addEventListener('resize', draw);
-  addEventListener('load', draw);
-  arts.forEach(a => { const i = a.querySelector('img'); if (i && !i.complete) i.addEventListener('load', draw); });
-  if ('ResizeObserver' in window) new ResizeObserver(draw).observe(document.querySelector('.flow') || document.body);
-  document.fonts && document.fonts.ready.then(draw);
-  draw();
-})();
 </script>
 
+<script>
+/* How It Works infographic.
+   Desktop (1200+): the compact stack pins in the screen; scrolling walks through the five topics and opens the current layer.
+   Tablets: the full stack pins in the left columns and builds a layer as its topic passes. Phones: plain list (CSS only). */
+(() => {
+  const pig = document.querySelector('.pig');
+  if (!pig) return;
+  const desk = matchMedia('(min-width: 1200px)'), tab = matchMedia('(min-width: 768px) and (max-width: 1199.98px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const frame = pig.querySelector('.pig-frame'), canvas = pig.querySelector('.pig-canvas');
+  const rows = [...pig.querySelectorAll('.pig-row')];
+  const keys = ['data', 's1', 's2', 's3', 'result'], order = { data: 0, s1: 1, s2: 2, s3: 3, result: 4 };
+  const box = k => pig.querySelector(`.pig-box[data-key="${k}"]`), shadow = pig.querySelector('.pig-shadow');
+  // each box keeps its tall-layout place (tablets) and gets a compact one (desktop): solo art, no flow lines
+  const SOLO = { data: ['pig-l00', 301.3], s1: ['pig-l01-solo', 301.5], s2: ['pig-l02-solo', 301.5], s3: ['pig-l03-solo', 301.5], result: ['pig-result-solo', 399.6] };
+  pig.querySelectorAll('.pig-box').forEach(b => { const i = b.querySelector('img'); b.dataset.tall = b.getAttribute('style'); i.dataset.full = i.getAttribute('src'); });
+  const G = 56, E = 150, BASE = 14, T0 = 20 + E / 2;   // layer gap in the stack, the opening around the current layer, extra gap above the base
+  const OUT = 70;   // the base opens further when it is the current topic, so its green tile clears step 03
+  const H = T0 + 4 * G + BASE + OUT + 400 + 10;   // frame height: lowest base position + the base (its soft shadow may run below)
+  const trk = pig.closest('.pig-track'), stick = pig.closest('.pig-sticky'), sec = pig.closest('.how');
+  let hh = 0;
+  // two desktop versions, picked with the switch at the top right: "scroll" (compact, pinned) and "tall" (the full-height stack)
+  const VKEY = 'raapid-pra-hiw-version';
+  let tallV = false; try { tallV = localStorage.getItem(VKEY) === 'tall'; } catch (e) {}
+  const lines0 = [...pig.querySelectorAll('.pig-lines path, .pig-lines ellipse')].map(el => [el, ['d', 'cx', 'cy'].map(a => el.getAttribute(a))]);
+  let mode = '', k = -1, W = 1240, Z = 1, CX = 0, RY = 0;
+  const tops = cur => keys.map((key, i) => T0 + i * G + (i === 4 ? BASE : 0) + (i < cur ? -E / 2 : i > cur ? E / 2 : 0) + (i === 4 && cur === 4 ? OUT : 0));
+  const setMode = () => {
+    const m = desk.matches ? (tallV ? 'tall' : 'desk') : tab.matches ? 'tab' : 'phone';
+    sec.classList.toggle('pig-tall', tallV);
+    if (m === mode) return;
+    mode = m; k = -1;
+    if (m !== 'desk') {   // leaving the scroll version: its lines, row states and header hold go back to the tall-layout defaults
+      lines0.forEach(([el, v]) => ['d', 'cx', 'cy'].forEach((a, i) => v[i] !== null && el.setAttribute(a, v[i])));
+      pig.classList.remove('is-brief'); rows.forEach(r => r.classList.remove('is-current'));
+      pig.querySelectorAll('.pig-lead').forEach(g => g.classList.remove('is-current'));
+      document.documentElement.classList.remove('hold-header');
+    }
+    set(null);
+    pig.querySelectorAll('.pig-box').forEach(b => {
+      const i = b.querySelector('img'), key = b.dataset.key;
+      if (m === 'desk') {
+        if (key) { i.src = `assets/pra-ig/${SOLO[key][0]}.webp`; b.style.height = SOLO[key][1] + 'px'; }
+      } else { b.setAttribute('style', b.dataset.tall); i.src = i.dataset.full; }
+    });
+    pig.classList.toggle('is-tab', m === 'tab' && !still);
+    pig.style.setProperty('--pig-h', H + 'px');
+    const svg = pig.querySelector('.pig-lines');   // the lines share the frame's coordinates
+    if (m === 'desk') { svg.setAttribute('viewBox', `0 0 1240 ${H}`); svg.setAttribute('height', H); } else { svg.setAttribute('viewBox', '0 0 1240 1410'); svg.setAttribute('height', 1410); }
+  };
+  const fit = () => {
+    setMode();
+    if (mode === 'desk') {
+      const cs = getComputedStyle(sec), w = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      hh = 0;   // while pinned the site header stays tucked away (hold-header), so heading + diagram get the whole screen
+      trk.style.setProperty('--pig-head', hh + 'px');
+      const ph = pig.clientHeight;   // what is left under the pinned heading
+      // frame W wide: text column (420) on the left, diagram on the right, its evidence label (164) at the right edge
+      W = Math.min(1240, w);
+      Z = +Math.max(.3, Math.min(1, (W - 624) / 556, (ph - 8) / H)).toFixed(4);
+      CX = W - 164 - 1076 * Z;
+      pig.style.setProperty('--pig-w', W + 'px');
+      pig.style.setProperty('--pig-z', Z);
+      pig.style.setProperty('--pig-cxz', (CX / Z) + 'px');   // a zoomed element's own left is zoomed too
+      // the text column: every topic when it fits, else only the current one; it starts at the top of the space and never runs off it
+      const list = pig.querySelector('.pig-rows'), was = rows.map(r => r.classList.contains('is-current'));
+      const measure = () => { let t = 0; rows.forEach((r, i) => { rows.forEach((o, j) => o.classList.toggle('is-current', i === j)); t = Math.max(t, list.offsetHeight); }); return t; };
+      pig.classList.remove('is-brief');
+      let tall = measure();
+      if (tall > ph) { pig.classList.add('is-brief'); tall = measure(); }
+      rows.forEach((r, i) => r.classList.toggle('is-current', was[i]));
+      const fh = H * Z, top = (ph - fh) / 2;   // frame's offset inside the space (negative when the frame is taller)
+      RY = Math.max(-top, Math.min(0, ph - top - tall));
+      pig.style.setProperty('--pig-ry', RY + 'px');
+    }
+    if (mode === 'tall') {   // the 1240px canvas scales down between 1200 and 1320; leaders start 16px after each title
+      const cs = getComputedStyle(sec), w = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      pig.style.setProperty('--pig-z', Math.min(1, w / 1240).toFixed(4));
+      const z = parseFloat(getComputedStyle(pig).zoom) || 1, bx = pig.getBoundingClientRect();
+      rows.forEach(row => {
+        const t = row.querySelector('.pig-t'), g = pig.querySelector(`.pig-lead[data-key="${row.dataset.key}"] path`);
+        if (!t || !g) return;
+        const rg = document.createRange(); rg.selectNodeContents(t); const r = [...rg.getClientRects()].pop();
+        const x = Math.round((r.right - bx.left) / z + 16); g.setAttribute('d', g.getAttribute('d').replace(/^M[\d.]+/, 'M' + x));
+        row.style.setProperty('--lx', (x - 4) + 'px');
+      });
+    }
+    if (mode === 'tab') {
+      const t = Math.min(canvas.clientWidth / 540, (innerHeight - 48) / 1380);
+      pig.style.setProperty('--pig-t', t.toFixed(4));
+      pig.style.setProperty('--pig-top', Math.max(24, (innerHeight - 1380 * t) / 2) + 'px');
+    }
+    k = -1; step();
+  };
+  // desktop: place the layers for topic `cur`, open its row, draw its leader and the evidence bracket
+  const place = cur => {
+    const y = tops(cur);
+    keys.forEach((key, i) => { box(key).style.top = y[i] + 'px'; });
+    shadow.style.top = (y[4] + 95) + 'px';
+    rows.forEach(r => r.classList.toggle('is-current', order[r.dataset.key] === cur));
+    pig.querySelectorAll('.pig-lead').forEach(g => g.classList.toggle('is-current', g.dataset.key === keys[cur]));
+    const corner = i => y[i] + (i === 4 ? 141 : 150.5);   // left / right corner of a layer's top face
+    // arrows between each pair of layers, just inside the left and right corners; drawn only where the gap shows
+    const flow = pig.querySelector('.pig-flow'), NS = 'http://www.w3.org/2000/svg';
+    if (!flow.childElementCount) for (let i = 0; i < 8; i++) flow.append(document.createElementNS(NS, 'path'));
+    const lc = i => (i === 4 ? 537 : 520), rc = i => (i === 4 ? 1026 : 1041.3);
+    const edge = (i, x, side) => corner(i) + Math.abs(x - (side ? rc(i) : lc(i))) * 0.5774;   // top face edge below/above x
+    [...flow.children].forEach((a, n) => {   // a short arrow just under the upper layer's front edge, on the layer below
+      const i = n >> 1, side = n & 1, x = side ? 981 : 579;
+      const gap = edge(i + 1, x, side) - edge(i, x, side);   // 56 when packed, more where the stack opens around the current topic
+      const y1 = edge(i, x, side) + 20, y2 = y1 + 28;
+      a.setAttribute('d', `M${x} ${y1}V${y2}M${x - 4} ${y2 - 6}L${x} ${y2}L${x + 4} ${y2 - 6}`);
+      a.classList.toggle('is-on', gap > 90);   // an indication only: shown where the layers have opened, gone where they are packed
+    });
+    const b = pig.querySelector('.pig-bracket path');
+    b.setAttribute('d', `M1046 ${corner(1)}H1060V${corner(3)}H1046M1046 ${corner(2)}H1060`);
+    pig.style.setProperty('--ev-x', (CX + 1076 * Z) + 'px');
+    pig.style.setProperty('--ev-ry', ((corner(1) + corner(3)) / 2) * Z - RY + 'px');   // the label sits in the rows box
+    requestAnimationFrame(() => {   // after the row has opened: leader from the title's end to the layer's left corner
+      const z = Z, fr = canvas.getBoundingClientRect();   // the leader is drawn in the diagram's own coordinates
+      const row = rows[cur], t = row.querySelector('.pig-t'), rg = document.createRange(); rg.selectNodeContents(t);
+      const r = [...rg.getClientRects()].pop(), x1 = Math.round((r.right + 16 - fr.left) / z), y1 = (r.top + r.height / 2 - fr.top) / z;
+      const cx = cur === 4 ? 537 : 520, cy = corner(cur);
+      const g = pig.querySelector(`.pig-lead[data-key="${keys[cur]}"]`);
+      g.querySelector('path').setAttribute('d', `M${x1} ${y1}H${Math.max(x1, 470)}L${cx - 4} ${cy}`);
+      const e = g.querySelector('ellipse'); e.setAttribute('cx', cx); e.setAttribute('cy', cy);
+    });
+  };
+  const step = () => {
+    if (mode === 'desk') {
+      const r = trk.getBoundingClientRect(), run = trk.offsetHeight - stick.offsetHeight;
+      const p = Math.min(1, Math.max(0, (hh - r.top) / run));
+      const pinned = r.top <= 1 && r.bottom >= innerHeight - 1, root = document.documentElement;
+      if (pinned !== root.classList.contains('hold-header')) {
+        root.classList.toggle('hold-header', pinned);
+        const hd = document.querySelector('.site-header');
+        if (pinned && hd && !hd.contains(document.activeElement)) hd.classList.add('is-hidden');
+      }
+      const cur = Math.min(4, Math.floor(p * 5));
+      if (cur !== k) { k = cur; place(cur); }
+    } else if (mode === 'tab') {
+      let lvl = 0;
+      rows.forEach(r => { if (r.getBoundingClientRect().top < innerHeight * 0.6) lvl = Math.max(lvl, order[r.dataset.key]); });
+      pig.querySelectorAll('.pig-stack [data-layer]').forEach(b => b.classList.toggle('is-built', still || order[b.dataset.key || 'result'] <= lvl));
+      rows.forEach(r => r.classList.toggle('is-current', order[r.dataset.key] === lvl));
+    }
+  };
+  // desktop: a row click (or Enter) scrolls to its topic
+  rows.forEach((row, i) => {
+    row.tabIndex = 0;
+    const go = () => { if (mode !== 'desk') return; const run = trk.offsetHeight - stick.offsetHeight, top = trk.getBoundingClientRect().top + scrollY - hh; scrollTo({ top: top + run * (i + 0.5) / 5, behavior: still ? 'auto' : 'smooth' }); };
+    row.addEventListener('click', go);
+    row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  // tall version: a row or its layer opens the step's points (mouse hover, or keyboard focus)
+  const parts = key => pig.querySelectorAll(`[data-key="${key}"]`);
+  let act = null;
+  function set(key) {
+    if (key === act) return;
+    if (act) parts(act).forEach(el => el.classList.remove('is-active'));
+    act = key;
+    if (key) parts(key).forEach(el => el.classList.add('is-active'));
+    pig.classList.toggle('has-active', !!key);
+  }
+  const hover = matchMedia('(hover: hover)');
+  pig.querySelectorAll('.pig-face, .pig-row').forEach(el => {
+    el.addEventListener('mouseenter', () => mode === 'tall' && hover.matches && set(el.dataset.key));
+    el.addEventListener('mouseleave', () => mode === 'tall' && hover.matches && set(null));
+  });
+  rows.forEach(el => {
+    el.addEventListener('focus', () => mode === 'tall' && set(el.dataset.key));
+    el.addEventListener('blur', () => mode === 'tall' && set(null));
+  });
+  // the version switch
+  const sw = sec.querySelectorAll('.pig-switch button');
+  const mark = () => sw.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.v === 'tall') === tallV)));
+  sw.forEach(b => b.addEventListener('click', () => {
+    tallV = b.dataset.v === 'tall'; try { localStorage.setItem(VKEY, b.dataset.v); } catch (e) {}
+    mark(); mode = ''; fit();
+    sec.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }));
+  mark();
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; step(); }); } }, { passive: true });
+  fit(); addEventListener('resize', fit); addEventListener('load', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
+</script>
 </body>
 </html>
