@@ -1247,7 +1247,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
    an evidence bracket under all three steps, and the outcome in a navy strip. */
 .flow--3.is-sticky .flow-rail, .flow--3 .flow-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Patient Data: the workflow's input, a Grey 50 box of white source tiles (icons in the Data Inputs style) */
-.flow-ends--in { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); align-items: center; column-gap: var(--grid-gap); padding: var(--space-close) var(--space-close) var(--space-close) var(--space-item); background: var(--grey-50); }
+.flow-ends--in { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); align-items: center; column-gap: var(--grid-gap); padding: calc(var(--space-close) + 5px) var(--space-close) calc(var(--space-close) + 5px) var(--space-item); background: var(--grey-50); }
 .flow .flow-in-label { color: var(--raapid-violet); }
 .flow .flow-ends-note { margin-top: 4px; color: var(--grey-550); }
 .flow-in-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-close); }
@@ -1259,7 +1259,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 .flow-lane--team { background: var(--white); }
 .flow .flow-lane-label { margin-bottom: var(--space-close); color: var(--raapid-violet); }
 .flow .flow-lane--platform .flow-lane-label { color: var(--white); }
-.flow-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-pair) var(--space-item); padding: var(--space-item) 48px; background: var(--brand-navy); }
+.flow-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-pair) var(--space-item); padding: calc(var(--space-item) + 5px) 48px; background: var(--brand-navy); }
 .flow-result .t-body-m-bold { color: var(--white); }
 .flow-result .t-body-xs-regular { color: var(--violet-150); }
 /* outcome icon: the same glass style as the Patient Data source icons */
@@ -1282,16 +1282,16 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 /* short laptop windows (e.g. 1280–1440 wide, under ~860 tall): a tighter pinned layout so the workflow still
    pins in one screen instead of falling back to the stacked view — slimmer data band, smaller art, closer padding */
 @media (min-width: 1100px) and (max-height: 860px) {
-  .flow.is-sticky .flow-ends--in { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); padding: var(--space-pair) var(--space-pair) var(--space-pair) var(--space-item); }   /* note on one line */
+  .flow.is-sticky .flow-ends--in { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); padding: calc(var(--space-pair) + 5px) var(--space-pair) calc(var(--space-pair) + 5px) var(--space-item); }   /* note on one line */
   .flow.is-sticky .flow-in-list li { padding: 4px var(--space-close) 4px 4px; }
   .flow.is-sticky .flow-in-icon { width: 32px; height: 32px; }
   .flow.is-sticky .flow-tab { padding-bottom: var(--space-pair); }
   .flow.is-sticky .flow-panel { padding: var(--space-close) 48px; }
   .flow.is-sticky .flow-art { --k: .62; }
-  .flow.is-sticky .flow-result { padding-block: 12px; }
+  .flow.is-sticky .flow-result { padding-block: 17px; }
   .flow.is-sticky .flow-result-icon { width: 40px; height: 40px; margin-block: -6px; }   /* tile spills into the strip padding, keeping the strip one text line tall */
-  .flow.is-sticky .flow-ends--in { --below: 40px; margin-bottom: calc(40px - var(--space-close)); }   /* both arrow gaps 40px here */
-  .flow.is-sticky .flow-result { --above: 40px; margin-top: calc(40px - var(--space-close)); }
+  .flow.is-sticky .flow-ends--in { --below: 30px; margin-bottom: calc(30px - var(--space-close)); }   /* both arrow gaps 30px here (pays for the strips' extra 5px padding) */
+  .flow.is-sticky .flow-result { --above: 30px; margin-top: calc(30px - var(--space-close)); }
   .flow.is-sticky .flow-panel-evidence.flow-panel-evidence { margin-top: var(--space-item); }
   .flow.is-sticky .flow-detail .flow-lane { padding: 12px var(--space-item) var(--space-close); }
 }
@@ -1332,7 +1332,7 @@ main > section.labs-wrap { max-width: none; padding-left: 0; padding-right: 0; }
 @media (max-width: 767.98px) { .flow .flow-panel-evidence { display: block; margin-top: 0; padding-top: var(--space-close); border-top: 1px solid var(--grey-250); text-wrap: balance; } .flow-panel-evidence::before, .flow-panel-evidence::after { content: none; } }   /* phone: one hairline above, text centred */
 .flow-detail .flow-lane--team .t-body-xs-regular { margin-top: 4px; color: var(--grey-550); }
 @media (max-width: 1099.98px) {
-  .flow-ends--in { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-close); padding: var(--space-item); }
+  .flow-ends--in { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-close); padding: calc(var(--space-item) + 5px) var(--space-item); }
   .flow-in-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .flow-result { padding-inline: var(--space-item); }
 }
