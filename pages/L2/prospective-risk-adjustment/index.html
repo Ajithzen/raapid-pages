@@ -1426,7 +1426,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 .site-footer--form .ff-consent a:hover, .site-footer--form .ff-consent a:focus-visible { color: var(--violet-300); }
 
 /* PF:CSS START */
-/* ---------- Prospective How It Works: v9 flow, steps change on scroll, centred title, points as tiles (11 Dec 2026, awaiting approval) ----------
+/* ---------- Prospective How It Works: v10 (Figma v6 calm): opens on the whole flow, then steps 01–03 on scroll; plain text points (11 Dec 2026, awaiting approval) ----------
    Row 1, left to right: Patient Data (five source icons) → the three-layer stack (violet glass, as the Figma art) → the navy
    result, joined by 1px Grey 950 lines (rulebook 7.5). Row 2 on one rule: the step list (01–03) on the left, the chosen step's
    points on the right. Desktop: the section holds while you scroll and the step moves 01 → 02 → 03; the chosen step is marked
@@ -1445,7 +1445,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 .pf-src span { white-space: nowrap; }
 /* the stack: violet glass layers; the chosen one is solid violet with a navy edge */
 .pf-stack { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.pf .pf-legend { max-width: 340px; color: var(--raapid-violet); text-align: center; text-wrap: balance; }
+.pf .pf-legend { max-width: 420px; color: var(--brand-navy); text-align: center; text-wrap: balance; }
 .pf-svg { display: block; width: 100%; max-width: 420px; height: auto; overflow: visible; }
 .pf-layer { cursor: pointer; }
 .pf-layer .face { fill: url(#pf-glass); stroke: #ffffff; stroke-width: 1.5; }
@@ -1463,14 +1463,14 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 .pf-result .pf-note { color: var(--signal-green); }
 /* steps: the title, then each point as its own tile */
 .pf-band { display: flex; flex-direction: column; gap: var(--space-group); margin-top: var(--space-group); }
-.pf-prog { display: none; }
+.pf-prog, .pf-preview, .pf-track { display: none; }
 .pf .pf-h { margin: 0; }
 .pf-step { display: flex; gap: 10px; padding: 0; border: 0; background: none; text-align: left; font: inherit; cursor: default; }
 .pf-step .pf-n { color: var(--raapid-violet); }
 .pf-step .pf-t { color: var(--brand-navy); }
-.pf ul.pf-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; color: var(--grey-950); }
-.pf-points li { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--grey-50); text-wrap: pretty; }
-.pf-points li::before { content: ""; display: block; width: 24px; height: 2px; background: var(--raapid-violet); }
+.pf ul.pf-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px var(--grid-gap); margin-top: 20px; color: var(--grey-950); }
+.pf-points li { display: flex; flex-direction: column; gap: 12px; text-wrap: pretty; }   /* plain text, no tile */
+.pf-points li::before { content: ""; display: block; width: 16px; height: 2px; background: var(--raapid-violet); }
 .pf-leads { display: none; }
 @media (max-width: 1199.98px) {
   .pf-panel[hidden] { display: block; }
@@ -1479,36 +1479,48 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 }
 @media (min-width: 1200px) {
   /* the pin: the section holds for three steps of scrolling */
-  .pf { height: calc(100vh + 150vh); }
-  .pf-hold { position: sticky; top: max(16px, calc((100vh - var(--pf-h, 720px)) / 2)); }
+  .pf { height: calc(100vh + 200vh); }   /* four stops: the whole flow, then steps 01, 02, 03 */
+  .pf-hold { position: sticky; top: max(16px, calc((100vh - var(--pf-h, 720px)) / 2)); min-height: var(--pf-h, 0px); }   /* same height for every step, so the scroll stops never move */
   .pf-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center; }
   .pf-in { grid-column: 1 / 4; }
   .pf ul.pf-src { display: flex; flex-direction: column; gap: 8px; }
   .pf-stack { grid-column: 5 / 9; }
   .pf-svg { max-width: clamp(240px, 38vh, 360px); }   /* shorter screens get a smaller stack so the held view fits */
-  .pf .pf-legend { max-width: 420px; }
   .pf-result { grid-column: 10 / 13; flex-direction: column; align-items: flex-start; padding: 32px; }
   /* the open step only: a centred counter and three bars (click to jump), its title centred, its points as tiles */
-  .pf-band { gap: 0; align-items: center; margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--grey-950); text-align: center; }
+  .pf-band { gap: 0; align-items: center; margin-top: 32px; text-align: center; }
+  /* progress bar in place of the rule: fills left to right as you scroll through the section, so you see where it starts and ends */
+  .pf-track { display: block; align-self: stretch; height: 2px; margin-bottom: 28px; background: var(--grey-150); }
+  .pf-track span { display: block; width: calc(var(--pf-p, 0) * 100%); height: 100%; background: var(--raapid-violet); }
   .pf-prog { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .pf-count { margin: 0; color: var(--grey-550); }
   .pf-count b { color: var(--raapid-violet); font-weight: inherit; }
   .pf-segs { display: flex; gap: 6px; }
-  .pf-seg { width: 40px; height: 4px; padding: 0; border: 0; background: var(--grey-150); cursor: pointer; }
+  .pf-seg { width: 32px; height: 3px; padding: 0; border: 0; background: var(--grey-150); cursor: pointer; }
   .pf-seg[aria-current="step"] { background: var(--raapid-violet); }
   .pf-seg:hover { background: var(--violet-400); }
   .pf-seg:focus-visible { outline: 2px solid var(--raapid-violet); outline-offset: 3px; }
   .pf-item { width: 100%; margin-top: 16px; }
   .pf-item:not(.is-on) { display: none; }
+  /* opening: no step chosen yet; the three titles wait in grey */
+  .pf-band.is-idle .pf-count { display: none; }
+  .pf-band.is-idle .pf-preview { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 48px; margin: 20px 0 0; color: var(--grey-550); }
+  .pf-preview b { font-weight: inherit; margin-right: 4px; }
   .pf-step { margin-inline: auto; cursor: default; }
   .pf-panel[hidden] { display: none; }
   /* five tiles across; a step with fewer points keeps the same tile width, centred */
-  .pf ul.pf-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 24px; text-align: left; }
-  .pf-points li { box-sizing: border-box; min-width: 0; flex: 0 0 calc((100% - 96px) / 5 - 0.5px); }   /* -0.5px stops rounding pushing the fifth tile down */
+  .pf ul.pf-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 32px; margin-top: 32px; text-align: left; }
+  .pf-points li { box-sizing: border-box; min-width: 0; flex: 0 0 calc((100% - 128px) / 5 - 0.5px); }   /* five columns; -0.5px stops rounding pushing the fifth down */
   .pf-leads { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .pf-leads path { fill: none; stroke: var(--grey-950); stroke-width: 1; }
   .pf-leads circle, .pf-leads path.tip { fill: var(--grey-950); stroke: none; }
 }
+/* Section head: centred, rulebook pattern P6 "Centred head + diagram" (as the home page platform head):
+   head max 1040px, lede max 920px, both centred; phones left-align long centred intros. */
+#how-it-works .sec-head { text-align: center; max-width: 1040px; margin-inline: auto; }
+#how-it-works .sec-head h2 { margin-inline: auto; }
+#how-it-works .sec-head .lede { max-width: 920px; margin-inline: auto; }
+@media (max-width: 767.98px) { #how-it-works .sec-head { text-align: left; } }
 /* PF:CSS END */
 </style>
 <script type="application/ld+json">
@@ -1854,7 +1866,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
           <ul class="pf-src t-body-s-bold"><li><img src="assets/icon-src-medical-records.png" alt="" width="40" height="40"><span>Medical Records</span></li><li><img src="assets/icon-src-labs.png" alt="" width="40" height="40"><span>Labs</span></li><li><img src="assets/icon-src-medications.png" alt="" width="40" height="40"><span>Medications</span></li><li><img src="assets/icon-src-medical-claims.png" alt="" width="40" height="40"><span>Claims</span></li><li><img src="assets/icon-src-ehr.png" alt="" width="40" height="40"><span>EHR and HIE Data</span></li></ul>
         </div>
         <figure class="pf-stack">
-          <figcaption class="pf-legend t-link-xs-bold-upper">Clinical reasoning &amp; traceable evidence from pre-visit through post-visit</figcaption>
+          <figcaption class="pf-legend t-body-s-bold">Clinical reasoning &amp; traceable evidence from pre-visit through post-visit</figcaption>
           <svg class="pf-svg" viewBox="0 0 444 400" role="group" aria-label="RAAPID platform: three layers, one per step"><defs><linearGradient id="pf-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--violet-100)"/><stop offset="1" style="stop-color:var(--violet-150)"/></linearGradient><linearGradient id="pf-glass-on" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--violet-400)"/><stop offset="1" style="stop-color:var(--raapid-violet)"/></linearGradient><filter id="pf-soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="222" cy="392" rx="170" ry="22" style="fill:var(--brand-navy)" opacity=".14" filter="url(#pf-soft)"/><g class="pf-layer" data-i="2" transform="translate(0 32)" role="button" tabindex="-1" aria-label="Show step 03, Post-Visit Concurrent CDI and Coding"><path class="edge" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z" transform="translate(0 8)"/><path class="face" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z"/><path class="ticks" d="M70 236 L170 294"/><text transform="matrix(0.866 0.5 -0.866 0.5 292 286)" text-anchor="middle" dominant-baseline="central">03</text></g><g class="pf-layer" data-i="1" transform="translate(0 -32)" role="button" tabindex="-1" aria-label="Show step 02, Point-of-Care Assessment"><path class="edge" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z" transform="translate(0 8)"/><path class="face" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z"/><path class="ticks" d="M70 236 L170 294"/><text transform="matrix(0.866 0.5 -0.866 0.5 292 286)" text-anchor="middle" dominant-baseline="central">02</text></g><g class="pf-layer" data-i="0" transform="translate(0 -96)" role="button" tabindex="-1" aria-label="Show step 01, Pre-Visit Targeting and Suspecting"><path class="edge" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z" transform="translate(0 8)"/><path class="face" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z"/><path class="ticks" d="M70 236 L170 294"/><text transform="matrix(0.866 0.5 -0.866 0.5 292 286)" text-anchor="middle" dominant-baseline="central">01</text></g></svg>
         </figure>
         <div class="pf-result">
@@ -1863,10 +1875,11 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
         </div>
       </div>
       <div class="pf-band" role="group" aria-label="Workflow steps">
-<div class="pf-prog" role="group" aria-label="Workflow steps"><p class="pf-count t-link-xs-bold-upper" aria-hidden="true">Step <b>01</b> / 03</p><div class="pf-segs"><button class="pf-seg" type="button" aria-controls="pf-panel-01" aria-label="Step 01: Pre-Visit Targeting and Suspecting"></button><button class="pf-seg" type="button" aria-controls="pf-panel-02" aria-label="Step 02: Point-of-Care Assessment"></button><button class="pf-seg" type="button" aria-controls="pf-panel-03" aria-label="Step 03: Post-Visit Concurrent CDI and Coding"></button></div></div>
+<div class="pf-track" aria-hidden="true"><span></span></div><div class="pf-prog" role="group" aria-label="Workflow steps"><p class="pf-count t-link-xs-bold-upper" aria-hidden="true">Step <b>01</b> / 03</p><div class="pf-segs"><button class="pf-seg" type="button" aria-controls="pf-panel-01" aria-label="Step 01: Pre-Visit Targeting and Suspecting"></button><button class="pf-seg" type="button" aria-controls="pf-panel-02" aria-label="Step 02: Point-of-Care Assessment"></button><button class="pf-seg" type="button" aria-controls="pf-panel-03" aria-label="Step 03: Post-Visit Concurrent CDI and Coding"></button></div></div>
+        <p class="pf-preview t-body-s-bold" aria-hidden="true"><span><b>01</b> Pre-Visit Targeting and Suspecting</span><span><b>02</b> Point-of-Care Assessment</span><span><b>03</b> Post-Visit Concurrent CDI and Coding</span></p>
         <div class="pf-item">
           <h3 class="pf-h"><button class="pf-step" type="button" aria-controls="pf-panel-01"><span class="pf-n t-body-m-bold">01</span><span class="pf-t t-body-m-bold">Pre-Visit Targeting and Suspecting</span></button></h3>
-          <div class="pf-panel" id="pf-panel-01"><ul class="pf-points t-body-xs-regular"><li>Prioritize patients for suspecting and recapture review</li><li>Surface potential conditions supported by clinical indicators but not yet documented</li><li>Identify prior-year conditions not yet addressed during the current year</li><li>Each suspect is linked to its evidence and prioritized, and conditions already addressed are suppressed</li><li>Your pre-care team validates the list before the visit</li></ul></div>
+          <div class="pf-panel" id="pf-panel-01" hidden><ul class="pf-points t-body-xs-regular"><li>Prioritize patients for suspecting and recapture review</li><li>Surface potential conditions supported by clinical indicators but not yet documented</li><li>Identify prior-year conditions not yet addressed during the current year</li><li>Each suspect is linked to its evidence and prioritized, and conditions already addressed are suppressed</li><li>Your pre-care team validates the list before the visit</li></ul></div>
         </div>
         <div class="pf-item">
           <h3 class="pf-h"><button class="pf-step" type="button" aria-controls="pf-panel-02"><span class="pf-n t-body-m-bold">02</span><span class="pf-t t-body-m-bold">Point-of-Care Assessment</span></button></h3>
@@ -2637,7 +2650,7 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
   const count = pf.querySelector('.pf-count b'), root = document.documentElement;
   const VB = [444, 400], ENTRY = [12, 128.5], EXIT = [432, 256.5], BASE = [222, 385];
   const pinned = () => getComputedStyle(svg).display !== 'none';
-  let on = -1;
+  let on = null;
   const show = i => {
     if (i === on) return; on = i;
     steps.forEach((s, k) => { k === i ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'); s.setAttribute('aria-expanded', k === i); });
@@ -2645,20 +2658,22 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
     segs.forEach((s, k) => k === i ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
     panels.forEach((p, k) => { p.hidden = k !== i; });
     layers.forEach((l, k) => l.classList.toggle('is-on', k === i));
-    if (count) count.textContent = String(i + 1).padStart(2, '0');
+    if (count && i >= 0) count.textContent = String(i + 1).padStart(2, '0');
+    band.classList.toggle('is-idle', i < 0);
     lay();
   };
   const onScroll = () => {
     if (!pinned()) { root.classList.remove('hold-header'); return; }
     const r = pf.getBoundingClientRect(), stick = parseFloat(getComputedStyle(hold).top), run = pf.offsetHeight - hold.offsetHeight;
     const p = Math.min(Math.max((stick - r.top) / run, 0), 0.9999);
-    show(Math.floor(p * 3));
+    pf.style.setProperty('--pf-p', Math.min(Math.max((stick - r.top) / run, 0), 1).toFixed(4));
+    show(Math.floor(p * 4) - 1);   // first quarter: the whole flow, no step
     root.classList.toggle('hold-header', r.top <= stick && r.bottom >= hold.offsetHeight + stick);
   };
   const go = i => {   // jump the page to the middle of step i's scroll range
     if (!pinned()) return show(i);
     const r = pf.getBoundingClientRect(), stick = parseFloat(getComputedStyle(hold).top), run = pf.offsetHeight - hold.offsetHeight;
-    window.scrollTo({ top: scrollY + r.top - stick + run * (i + 0.5) / 3, behavior: 'instant' });
+    window.scrollTo({ top: scrollY + r.top - stick + run * (i + 1.5) / 4, behavior: 'instant' });
   };
   segs.forEach((s, i) => s.addEventListener('click', () => go(i)));
   layers.forEach((l, i) => { l.addEventListener('click', () => go(i)); l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } }); });
@@ -2677,25 +2692,28 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
     const [ex, ey] = at(ENTRY), bus = lx + Math.min(32, (ex - lx) / 2);
     const cy = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
     cy.forEach(y => p += `<path d="M${X(lx)},${Y(y)} H${X(bus)}"/>`);
-    p += `<path d="M${X(bus)},${Y(Math.min(cy[0], ey))} V${Y(Math.max(cy[cy.length - 1], ey))}"/>`;
-    p += `<path d="M${X(bus)},${Y(ey)} H${X(ex)}"/>` + dot(bus, ey) + right(ex, ey);
+    p += `<path d="M${X(bus)},${Y(cy[0])} V${Y(cy[cy.length - 1])}"/>`;
+    // join cleanly: run the arrow along the nearest input row, so that row, the bus and the arrow meet in one straight line;
+    // the arrow then lands on the top layer's left edge (slope 121/210 either side of its corner)
+    const jy = cy.reduce((a, b) => Math.abs(b - ey) < Math.abs(a - ey) ? b : a), jx = ex + Math.abs(jy - ey) * 210 / 121;
+    p += `<path d="M${X(bus)},${Y(jy)} H${X(jx)}"/>` + dot(bus, jy) + right(jx, jy);
     // bottom layer → result
     const [ox, oy] = at(EXIT), rb = result.getBoundingClientRect(), ry = rb.top + rb.height / 2, mx = (ox + rb.left) / 2;
     p += (Math.abs(ry - oy) < 1 ? `<path d="M${X(ox)},${Y(oy)} H${X(rb.left)}"/>` : `<path d="M${X(ox)},${Y(oy)} H${X(mx)} V${Y(ry)} H${X(rb.left)}"/>`) + dot(ox, oy) + right(rb.left, ry);
     // stack → the step rule
     const [bx, by] = at(BASE), T = band.getBoundingClientRect().top;
-    p += dot(bx, by + 6) + `<path d="M${X(bx)},${Y(by + 6)} V${Y(T)}"/>` + down(bx, T);
     svg.innerHTML = p;
   };
   const tallest = () => {   // centre the held view on its tallest step, so it never shifts between steps
     if (!pinned()) return;
+    pf.style.removeProperty('--pf-h');
     const was = panels.map(p => p.hidden), its = items.map(it => it.classList.contains('is-on'));
     let h = 0;
     panels.forEach((p, k) => { panels.forEach((q, m) => { q.hidden = m !== k; }); items.forEach((it, m) => it.classList.toggle('is-on', m === k)); h = Math.max(h, hold.offsetHeight); });
     panels.forEach((p, k) => { p.hidden = was[k]; }); items.forEach((it, k) => it.classList.toggle('is-on', its[k]));
     pf.style.setProperty('--pf-h', h + 'px');
   };
-  show(0); tallest();
+  show(-1); tallest();
   addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
   new ResizeObserver(() => requestAnimationFrame(() => { lay(); onScroll(); })).observe(hold);
   addEventListener('resize', () => requestAnimationFrame(tallest));
