@@ -1471,6 +1471,13 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 /* Version switch (desktop only): two plain text buttons at the top right of the section; the chosen one is violet */
 .how { position: relative; }
 .pig-switch { display: none; }
+/* Scroll version on short screens: once pinned, the intro folds away (the title stays) so all five topic titles fit */
+@media (min-width: 1200px) {
+  .how:not(.pig-tall) .pig-track.is-tight .sec-head .lede { max-height: 12em; overflow: hidden; transition: max-height .45s var(--spring-soft), margin .45s var(--spring-soft), opacity .3s ease; }
+  .how:not(.pig-tall) .pig-track.is-tight.is-pinned .sec-head .lede { max-height: 0; margin-block: 0; opacity: 0; }
+  .how:not(.pig-tall) .pig-track.is-tight .pig-pin { align-items: flex-start; }
+}
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) { .how:not(.pig-tall) .pig-track.is-tight .sec-head .lede { transition: none; } }
 @media (min-width: 1200px) {
   .pig-switch { display: flex; gap: var(--space-close); position: absolute; top: var(--space-item); right: 0; z-index: 3; }
   .how.pig-tall .pig-switch { top: var(--section-y); right: var(--page-x); }   /* no pinned box in this version: placed in the section */
@@ -2772,7 +2779,7 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
       lines0.forEach(([el, v]) => ['d', 'cx', 'cy'].forEach((a, i) => v[i] !== null && el.setAttribute(a, v[i])));
       pig.classList.remove('is-brief'); rows.forEach(r => r.classList.remove('is-current'));
       pig.querySelectorAll('.pig-lead').forEach(g => g.classList.remove('is-current'));
-      document.documentElement.classList.remove('hold-header');
+      document.documentElement.classList.remove('hold-header'); trk.classList.remove('is-tight', 'is-pinned');
     }
     set(null);
     pig.querySelectorAll('.pig-box').forEach(b => {
@@ -2792,10 +2799,21 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
       const cs = getComputedStyle(sec), w = sec.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       hh = 0;   // while pinned the site header stays tucked away (hold-header), so heading + diagram get the whole screen
       trk.style.setProperty('--pig-head', hh + 'px');
-      const ph = pig.clientHeight;   // what is left under the pinned heading
+      // short screens ("tight"): once pinned, the intro paragraph folds away so every topic title still fits under the title
+      trk.classList.remove('is-tight');
+      const list0 = pig.querySelector('.pig-rows'), was0 = rows.map(r => r.classList.contains('is-current'));
+      pig.classList.remove('is-brief');
+      let full = 0; rows.forEach((r, i) => { rows.forEach((o, j) => o.classList.toggle('is-current', i === j)); full = Math.max(full, list0.offsetHeight); });
+      rows.forEach((r, i) => r.classList.toggle('is-current', was0[i]));
+      let ph = pig.clientHeight;   // what is left under the pinned heading
+      if (full > ph) {
+        const lede = sec.querySelector('.sec-head .lede'), ttl = sec.querySelector('.sec-head h2');
+        ph += lede.getBoundingClientRect().bottom - ttl.getBoundingClientRect().bottom;
+        trk.classList.add('is-tight');
+      }
       // frame W wide: text column (420) on the left, diagram on the right, its evidence label (164) at the right edge
       W = Math.min(1240, w);
-      Z = +Math.max(.3, Math.min(1, (W - 624) / 556, (ph - 8) / H)).toFixed(4);
+      Z = +Math.max(.3, Math.min(1, (W - 624) / 556, (ph - 24) / H)).toFixed(4);
       CX = W - 164 - 1076 * Z;
       pig.style.setProperty('--pig-w', W + 'px');
       pig.style.setProperty('--pig-z', Z);
@@ -2807,7 +2825,7 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
       let tall = measure();
       if (tall > ph) { pig.classList.add('is-brief'); tall = measure(); }
       rows.forEach((r, i) => r.classList.toggle('is-current', was[i]));
-      const fh = H * Z, top = (ph - fh) / 2;   // frame's offset inside the space (negative when the frame is taller)
+      const fh = H * Z, top = trk.classList.contains('is-tight') ? 0 : (ph - fh) / 2;   // tight: the frame sits at the top of the space   // frame's offset inside the space (negative when the frame is taller)
       RY = Math.max(-top, Math.min(0, ph - top - tall));
       pig.style.setProperty('--pig-ry', RY + 'px');
     }
@@ -2869,6 +2887,7 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
       const r = trk.getBoundingClientRect(), run = trk.offsetHeight - stick.offsetHeight;
       const p = Math.min(1, Math.max(0, (hh - r.top) / run));
       const pinned = r.top <= 1 && r.bottom >= innerHeight - 1, root = document.documentElement;
+      trk.classList.toggle('is-pinned', pinned);
       if (pinned !== root.classList.contains('hold-header')) {
         root.classList.toggle('hold-header', pinned);
         const hd = document.querySelector('.site-header');
