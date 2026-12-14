@@ -1518,6 +1518,41 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 #how-it-works .sec-head h2 { margin-inline: auto; }
 #how-it-works .sec-head .lede { max-width: 920px; margin-inline: auto; }
 @media (max-width: 767.98px) { #how-it-works .sec-head { text-align: left; } }
+.orb-arrow-run { fill: none; stroke: var(--raapid-violet); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+/* the result is dim until the arc reaches it (desktop hold); lit everywhere else */
+.orb-result > * { transition: opacity .4s ease; }
+.orb.is-pinned .orb-result:not(.is-hit) > * { opacity: .32; }
+.orb-result.is-hit img { animation: orb-hit .5s ease-out; }
+@keyframes orb-hit { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .orb-result.is-hit img { animation: none; } .orb-result > * { transition: none; } }
+/* desktop hold: the ring row and the result stay on screen while the section scrolls */
+.orb.is-pinned .orb-stage { position: sticky; }
+/* no hold (below 1200 or short windows): every step's title then its points, one under another */
+.orb.is-all .orb-rule { display: none; }
+.orb.is-all .orb-panel { cursor: default; }
+@media (max-width: 1199.98px) {
+  .orb.is-all .orb-step, .orb.is-all .orb-list { display: contents; }
+  .orb.is-all .orb-ring { order: 0; }
+  .orb.is-all .orb-head, .orb.is-all .orb-points { width: 100%; max-width: 640px; }
+  .orb.is-all .orb-head { margin-top: var(--space-group); }
+  .orb.is-all .orb-points { margin-top: var(--space-item); }
+  .orb.is-all .orb-head[data-i="0"] { order: 1; } .orb.is-all .orb-points[data-i="0"] { order: 2; }
+  .orb.is-all .orb-head[data-i="1"] { order: 3; } .orb.is-all .orb-points[data-i="1"] { order: 4; }
+  .orb.is-all .orb-head[data-i="2"] { order: 5; } .orb.is-all .orb-points[data-i="2"] { order: 6; }
+}
+@media (min-width: 1200px) {
+  .orb.is-all .orb-head + .orb-head { margin-top: var(--space-group); }
+  .orb.is-all .orb-points + .orb-points { margin-top: var(--space-group); }
+}
+/* each step comes in: title rises in, then its points one by one; the bar under the title grows to the step */
+.orb-rule span { transition: width .6s cubic-bezier(.65,0,.35,1); }
+.orb-head.is-in { animation: orb-in .5s cubic-bezier(.2,.7,.2,1) both; }
+.orb-points.is-in li { animation: orb-in .45s cubic-bezier(.2,.7,.2,1) both; }
+.orb-points.is-in li:nth-child(1) { animation-delay: .15s; } .orb-points.is-in li:nth-child(2) { animation-delay: .23s; }
+.orb-points.is-in li:nth-child(3) { animation-delay: .31s; } .orb-points.is-in li:nth-child(4) { animation-delay: .39s; }
+.orb-points.is-in li:nth-child(5) { animation-delay: .47s; }
+@keyframes orb-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .orb-head.is-in, .orb-points.is-in li { animation: none; } .orb-rule span { transition: none; } }
 /* ORB:CSS END */
 
 </style>
@@ -1853,18 +1888,19 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
       <h2 id="hiw-title" class="t-h1-light split-head"><span class="t-h1-bold">One Connected Workflow,</span> From Targeting to Claim.</h2>
       <p class="lede t-body-s-regular">RAAPID connects pre-visit suspecting, point-of-care assessment and post-visit CDI and coding. Each finding carries its clinical reasoning, helping physicians assess conditions and coding teams validate supported codes before submission.</p>
     </div>
-    <!-- ORB:START How It Works v11 (Figma "infographic-prospective_ 9", 14 Dec 2026): Patient Data (five sources) → the ring with the
-         three layers → Documented, Supported, Ready for Billing. One step at a time: its layer turns green, the arc grows to its marker,
-         its title shows left and its points right. Steps move on by themselves (paused on hover, focus or reduced motion); the layers pick a step. -->
+    <!-- ORB:START How It Works v13 (Figma "infographic-prospective_ 9", 14 Dec 2026): Patient Data (five sources) → the ring with the
+         three layers → Documented, Supported, Ready for Billing. Scroll-stepped: the ring and result hold; each scroll stop plays its step (01, 02, 03)
+         and the last runs down the arrow into the result. Below 1200 or on short windows: all three steps listed, full arc. -->
     <div class="orb">
       <div class="orb-data">
         <svg class="orb-data-art" viewBox="123 0 851 354" aria-hidden="true"><defs><linearGradient id="orb-ell" x1="548.5" y1="0.625" x2="548" y2="255.125" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--grey-550)"/><stop offset="1" style="stop-color:var(--white)"/></linearGradient></defs><ellipse cx="548.5" cy="145.125" rx="425.5" ry="144.5" fill="none" stroke="url(#orb-ell)" stroke-width="1.25"/><path class="orb-curves" d="M804 236C804 261.746 548.367 327.504 548.367 370.625M548.367 370.625C548.367 327.504 668.5 276.838 668.5 236M548.367 370.625C548.367 327.504 545.5 264.98 545.5 239.2M548.367 370.625C548.367 327.504 417 288.157 417 236M548.367 370.625C548.367 327.504 284 261.746 284 236"/><g class="orb-dots"><circle cx="284" cy="236" r="4"/><circle cx="417" cy="236" r="4"/><circle cx="545.5" cy="236" r="4"/><circle cx="668.5" cy="236" r="4"/><circle cx="804" cy="236" r="4"/></g></svg>
         <div class="orb-data-head"><p class="orb-dt t-h4-bold">Patient Data</p><p class="orb-ds t-body-s-regular">Structured and unstructured data</p></div>
         <ul class="orb-src"><li><img src="assets/icon-src-medical-records.png" alt="" width="70" height="70"><span class="t-eyebrow">Medical Records</span></li><li><img src="assets/icon-src-labs.png" alt="" width="70" height="70"><span class="t-eyebrow">Labs</span></li><li><img src="assets/icon-src-ehr.png" alt="" width="70" height="70"><span class="t-eyebrow">EHR and HIE Data</span></li><li><img src="assets/icon-src-medical-claims.png" alt="" width="70" height="70"><span class="t-eyebrow">Claims</span></li><li><img src="assets/icon-src-medications.png" alt="" width="70" height="70"><span class="t-eyebrow">Medications</span></li></ul>
       </div>
+      <div class="orb-scroll"><div class="orb-stage">
       <div class="orb-mid">
         <div class="orb-ring">
-          <svg class="orb-ring-art" viewBox="313.5 354 471 506" aria-hidden="true"><defs><linearGradient id="orb-arc" gradientUnits="userSpaceOnUse" x1="771" y1="589.125" x2="622.5" y2="799"><stop offset="0" style="stop-color:var(--raapid-violet)"/><stop offset=".55" style="stop-color:var(--raapid-violet)"/><stop offset="1" style="stop-color:var(--raapid-violet);stop-opacity:.3"/></linearGradient><path id="orb-text-arc" d="M548.5 764.125A175 175 0 1 1 548.5 414.125A175 175 0 1 1 548.5 764.125"/></defs><circle class="orb-track" cx="548.5" cy="589.125" r="222.5"/><circle class="orb-arc" cx="548.5" cy="589.125" r="222.5" pathLength="360" stroke="url(#orb-arc)" transform="rotate(-90 548.5 589.125)"/><text class="orb-ring-text"><textPath href="#orb-text-arc" startOffset="50%" text-anchor="middle" textLength="382" lengthAdjust="spacing">Clinical reasoning and traceable evidence throughout</textPath></text><circle class="orb-dot" cx="549" cy="367.125" r="6.5"/><circle class="orb-dot" cx="548.5" cy="812.125" r="6.5"/><path class="orb-arrow" d="M548 812.625V859.625M543.5 852.625L548 859.625L552.5 852.625"/><g class="orb-marker" transform="translate(758.5 514.5)"><circle r="12.5"/><text text-anchor="middle" dominant-baseline="central">01</text></g></svg>
+          <svg class="orb-ring-art" viewBox="313.5 354 471 506" aria-hidden="true"><defs><linearGradient id="orb-arc" gradientUnits="userSpaceOnUse" x1="771" y1="589.125" x2="622.5" y2="799"><stop offset="0" style="stop-color:var(--raapid-violet)"/><stop offset=".55" style="stop-color:var(--raapid-violet)"/><stop offset="1" style="stop-color:var(--raapid-violet);stop-opacity:.3"/></linearGradient><path id="orb-text-arc" d="M548.5 764.125A175 175 0 1 1 548.5 414.125A175 175 0 1 1 548.5 764.125"/></defs><circle class="orb-track" cx="548.5" cy="589.125" r="222.5"/><circle class="orb-arc" cx="548.5" cy="589.125" r="222.5" pathLength="360" stroke="url(#orb-arc)" transform="rotate(-90 548.5 589.125)"/><text class="orb-ring-text"><textPath href="#orb-text-arc" startOffset="50%" text-anchor="middle" textLength="382" lengthAdjust="spacing">Clinical reasoning and traceable evidence throughout</textPath></text><circle class="orb-dot" cx="549" cy="367.125" r="6.5"/><circle class="orb-dot" cx="548.5" cy="812.125" r="6.5"/><path class="orb-arrow" d="M548 812.625V859.625M543.5 852.625L548 859.625L552.5 852.625"/><path class="orb-arrow-run" d="M548 812.625V859.625M543.5 852.625L548 859.625L552.5 852.625" pathLength="1"/><g class="orb-marker" transform="translate(758.5 514.5)"><circle r="12.5"/><text text-anchor="middle" dominant-baseline="central">01</text></g></svg>
           <p class="sr-only">Clinical reasoning and traceable evidence throughout</p>
           <div class="orb-panels"><button class="orb-panel" type="button" data-i="2" aria-controls="orb-step-03" aria-label="Show step 03, Post-Visit Concurrent CDI and Coding"><img class="v" src="assets/pra-orb-panel-violet.svg" alt="" width="258" height="148"><img class="g" src="assets/pra-orb-panel-green.svg" alt="" width="258" height="148"><span class="orb-plabel t-eyebrow" aria-hidden="true">Post-Visit</span></button><button class="orb-panel" type="button" data-i="1" aria-controls="orb-step-02" aria-label="Show step 02, Point-of-Care Assessment"><img class="v" src="assets/pra-orb-panel-violet.svg" alt="" width="258" height="148"><img class="g" src="assets/pra-orb-panel-green.svg" alt="" width="258" height="148"><span class="orb-plabel t-eyebrow" aria-hidden="true">Point of Care</span></button><button class="orb-panel" type="button" data-i="0" aria-controls="orb-step-01" aria-label="Show step 01, Pre-Visit Targeting and Suspecting"><img class="v" src="assets/pra-orb-panel-violet.svg" alt="" width="258" height="148"><img class="g" src="assets/pra-orb-panel-green.svg" alt="" width="258" height="148"><span class="orb-plabel t-eyebrow" aria-hidden="true">Pre-Visit</span></button></div>
         </div>
@@ -1876,6 +1912,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
         <p class="orb-rt t-h4-bold">Documented, Supported, Ready for Billing</p>
         <p class="orb-rs t-body-s-regular">Linked to the clinical record</p>
       </div>
+      </div></div>
     </div>
     <!-- ORB:END -->
   </section>
@@ -2622,20 +2659,28 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
 
 <script>
 /* ORB:JS START */
-/* How It Works v11 (the ring): one step at a time. Its glass layer turns green, the violet arc grows from the top dot to the
-   step's marker, its title shows left and its points right. Steps move on by themselves every 8s while the ring is on screen
-   (the short violet bar under the title fills as the time runs); hover or focus pauses. Choosing a layer picks that step and
-   stops the timer. Reduced motion: no timer, no arc motion. */
+/* How It Works v13 (the ring), scroll-stepped. Desktop (1200+): the ring and the result hold on screen while you scroll, and
+   the scroll is split into four stops. Each stop plays its own animation:
+     01 → the arc sweeps from the top dot to marker 01, Pre-Visit turns green, the title and its points come in one by one;
+     02 → the arc sweeps on to 02, Point of Care turns green, its title and points come in;
+     03 → the arc sweeps to the bottom dot, Post-Visit turns green, its title and points come in;
+     end → a violet line runs down the arrow and "Documented, Supported, Ready for Billing" lights up.
+   Scrolling back plays them in reverse. Choosing a layer scrolls to that step. Reduced motion: same stops, no motion.
+   Below 1200 or very short windows: no hold; the full arc, all three steps one under another, and the result lit. */
 (() => {
   const orb = document.querySelector('.orb');
   if (!orb) return;
-  const ANG = [70.6, 125, 180], CX = 548.5, CY = 589.125, R = 222.5, DUR = 8000;
+  const CX = 548.5, CY = 589.125, R = 222.5, ANG = [70.6, 125, 180];
+  const STOPS = [0.27, 0.54, 0.8];             // scroll progress where 02, 03 and the end begin
+  const PICK = [0.12, 0.4, 0.67];              // progress to scroll to when a layer is chosen
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scroller = orb.querySelector('.orb-scroll'), stage = orb.querySelector('.orb-stage');
   const arc = orb.querySelector('.orb-arc'), grad = orb.querySelector('#orb-arc'), marker = orb.querySelector('.orb-marker'),
-        mtext = marker.querySelector('text'), bar = orb.querySelector('.orb-rule span'),
+        mtext = marker.querySelector('text'), bar = orb.querySelector('.orb-rule span'), run = orb.querySelector('.orb-arrow-run'),
+        result = orb.querySelector('.orb-result'),
         panels = [...orb.querySelectorAll('.orb-panel')], heads = [...orb.querySelectorAll('.orb-head')],
         lists = [...orb.querySelectorAll('.orb-points')];
-  let cur = 0, angle = ANG[0], anim = 0, auto = !reduce, inView = false, hover = false, focus = false, elapsed = 0, last = 0;
+  let pinned = false, stop = -1, angle = 0, runV = 0, tw = 0, seq = 0;
 
   const draw = a => {
     const r = a * Math.PI / 180, x = CX + R * Math.sin(r), y = CY - R * Math.cos(r);
@@ -2643,46 +2688,76 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
     grad.setAttribute('x2', (CX - (y - CY)).toFixed(2)); grad.setAttribute('y2', (CY + (x - CX)).toFixed(2));   // the arc circle is turned -90°, so its gradient is set in the turned space
     marker.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
   };
-  const sweep = to => {
-    cancelAnimationFrame(anim);
-    if (reduce) { angle = to; draw(to); return; }
-    const from = angle, t0 = performance.now(), d = 700;
+  const setRun = v => { runV = v; run.style.strokeDashoffset = 1 - v; };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  /* tween one value; resolves when done (or at once with reduced motion) */
+  const tween = (from, to, ms, fn, id) => new Promise(done => {
+    if (reduce || from === to) { fn(to); return done(); }
+    const t0 = performance.now();
     const step = now => {
-      const t = Math.min(1, (now - t0) / d), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      angle = from + (to - from) * e; draw(angle);
-      if (t < 1) anim = requestAnimationFrame(step);
+      if (id !== seq) return done();                       // a newer stop took over
+      const t = Math.min(1, (now - t0) / ms); fn(from + (to - from) * ease(t));
+      if (t < 1) tw = requestAnimationFrame(step); else done();
     };
-    anim = requestAnimationFrame(step);
-  };
-  const show = i => {
-    cur = i;
+    tw = requestAnimationFrame(step);
+  });
+  const showStep = i => {
     panels.forEach(p => { const on = +p.dataset.i === i; p.classList.toggle('is-on', on); p.setAttribute('aria-pressed', on); });
-    heads.forEach(h => h.hidden = +h.dataset.i !== i);
-    lists.forEach(l => l.hidden = +l.dataset.i !== i);
+    heads.forEach(h => { const on = +h.dataset.i === i; if (on && h.hidden) { h.hidden = false; h.classList.remove('is-in'); void h.offsetWidth; h.classList.add('is-in'); } else if (!on) h.hidden = true; });
+    lists.forEach(l => { const on = +l.dataset.i === i; if (on && l.hidden) { l.hidden = false; l.classList.remove('is-in'); void l.offsetWidth; l.classList.add('is-in'); } else if (!on) l.hidden = true; });
     mtext.textContent = String(i + 1).padStart(2, '0');
-    sweep(ANG[i]);
-    elapsed = 0;
-    if (!auto) bar.style.width = ((i + 1) / 3 * 100) + '%';
+    bar.style.width = ((i + 1) / 3 * 100) + '%';
   };
-  const tick = now => {
-    if (!auto) return;
-    const dt = last ? now - last : 0; last = now;
-    if (inView && !hover && !focus && !document.hidden) {
-      elapsed += dt;
-      if (elapsed >= DUR) show((cur + 1) % 3);
+  const go = async s => {
+    if (s === stop) return;
+    const back = s < stop; stop = s; const id = ++seq; cancelAnimationFrame(tw);
+    const step = Math.min(s, 2);
+    if (s < 3) result.classList.remove('is-hit');
+    if (back && runV > 0) await tween(runV, 0, 300, setRun, id);   // going back from the end: pull the line up first
+    if (id !== seq) return;
+    showStep(step);
+    await tween(angle, ANG[step], 750, a => { angle = a; draw(a); }, id);
+    if (id !== seq || s < 3) return;
+    await tween(runV, 1, 450, setRun, id);
+    if (id === seq) result.classList.add('is-hit');
+  };
+  const travel = () => scroller.getBoundingClientRect().height - stage.getBoundingClientRect().height;
+  const progress = () => { const t = travel(); return t > 0 ? Math.min(1, Math.max(0, -scroller.getBoundingClientRect().top / t)) : 0; };
+  const frame = () => { if (!pinned) return; const p = progress(); go(p >= STOPS[2] ? 3 : p >= STOPS[1] ? 2 : p >= STOPS[0] ? 1 : 0); };
+  const layout = () => {
+    const wide = matchMedia('(min-width: 1200px)').matches;
+    orb.classList.remove('is-pinned'); stage.style.zoom = '';
+    const NAV = 80;                                                 // room for the header when it slides back in on scroll up
+    const fit = (innerHeight - NAV - 32) / stage.offsetHeight;      // short laptop windows: shrink the held stage a little to fit
+    pinned = wide && fit >= 0.7;
+    if (pinned && fit < 1) stage.style.zoom = fit.toFixed(3);
+    orb.classList.toggle('is-pinned', pinned);
+    orb.classList.toggle('is-all', !pinned);
+    seq++; cancelAnimationFrame(tw);
+    if (pinned) {
+      const sh = stage.getBoundingClientRect().height;
+      stage.style.top = (NAV + Math.max(16, (innerHeight - NAV - sh) / 2)) / (+stage.style.zoom || 1) + 'px';   // a zoomed element's own lengths are zoomed too
+      scroller.style.height = (sh + innerHeight * 2.4) + 'px';
+      heads.forEach(h => h.hidden = true); lists.forEach(l => l.hidden = true);
+      stop = -1; angle = 0; draw(0); setRun(0); result.classList.remove('is-hit');
+      frame();
+    } else {
+      scroller.style.height = ''; stage.style.top = ''; stage.style.zoom = '';
+      heads.forEach(h => { h.hidden = false; h.classList.remove('is-in'); }); lists.forEach(l => { l.hidden = false; l.classList.remove('is-in'); });
+      panels.forEach(p => { p.classList.remove('is-on'); p.removeAttribute('aria-pressed'); });
+      stop = -1; angle = 180; draw(180); mtext.textContent = '03'; setRun(1); result.classList.add('is-hit');
     }
-    bar.style.width = Math.min(100, elapsed / DUR * 100) + '%';
-    requestAnimationFrame(tick);
   };
-  panels.forEach(p => p.addEventListener('click', () => { auto = false; show(+p.dataset.i); }));
-  orb.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
-  orb.addEventListener('pointerleave', () => { hover = false; });
-  orb.addEventListener('focusin', () => { focus = true; });
-  orb.addEventListener('focusout', e => { if (!orb.contains(e.relatedTarget)) focus = false; });
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; }), { threshold: 0.35 }).observe(orb.querySelector('.orb-mid'));
-  else inView = true;
-  angle = ANG[0]; show(0); draw(ANG[0]);
-  if (auto) requestAnimationFrame(tick);
+  panels.forEach(p => p.addEventListener('click', () => {
+    if (!pinned) return;
+    const y = scrollY + scroller.getBoundingClientRect().top + travel() * PICK[+p.dataset.i];
+    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+  addEventListener('scrollend', frame);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+  if (document.fonts) document.fonts.ready.then(layout);
+  layout();
 })();
 /* ORB:JS END */
 
