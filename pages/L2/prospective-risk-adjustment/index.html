@@ -1425,95 +1425,92 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 .site-footer--form .ff-consent a { color: var(--white); }
 .site-footer--form .ff-consent a:hover, .site-footer--form .ff-consent a:focus-visible { color: var(--violet-300); }
 
-/* PF:CSS START */
-/* ---------- Prospective How It Works: v10 (Figma v6 calm): opens on the whole flow, then steps 01–03 on scroll; plain text points (11 Dec 2026, awaiting approval) ----------
-   Row 1, left to right: Patient Data (five source icons) → the three-layer stack (violet glass, as the Figma art) → the navy
-   result, joined by 1px Grey 950 lines (rulebook 7.5). Row 2 on one rule: the step list (01–03) on the left, the chosen step's
-   points on the right. Desktop: the section holds while you scroll and the step moves 01 → 02 → 03; the chosen step is marked
-   in the list (violet bar, navy title) and its layer turns solid violet. Changes are instant: no motion.
-   Below 1200: inputs, stack, result, then all three steps open one under another (no pin, no lines). */
-.pf { position: relative; margin-top: var(--head-gap); }
-.pf p, .pf h3, .pf ul, .pf ol { margin: 0; }
-.pf ul, .pf ol { padding: 0; list-style: none; }
-.pf .pf-t { color: var(--brand-navy); text-wrap: balance; }
-.pf .pf-note { margin-top: 4px; color: var(--raapid-violet); }
-.pf-row { display: flex; flex-direction: column; gap: var(--space-group); }
-/* inputs */
-.pf ul.pf-src { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px var(--grid-gap); margin-top: var(--space-item); color: var(--brand-navy); }
-.pf-src li { display: flex; align-items: center; gap: 12px; }
-.pf-src img { display: block; flex: none; width: 40px; height: 40px; }
-.pf-src span { white-space: nowrap; }
-/* the stack: violet glass layers; the chosen one is solid violet with a navy edge */
-.pf-stack { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.pf .pf-legend { max-width: 420px; color: var(--brand-navy); text-align: center; text-wrap: balance; }
-.pf-svg { display: block; width: 100%; max-width: 420px; height: auto; overflow: visible; }
-.pf-layer { cursor: pointer; }
-.pf-layer .face { fill: url(#pf-glass); stroke: #ffffff; stroke-width: 1.5; }
-.pf-layer .edge { fill: var(--violet-400); }
-.pf-layer .ticks { stroke: #ffffff; stroke-width: 7; stroke-dasharray: 1 3.5; opacity: .75; fill: none; }
-.pf-layer text { fill: var(--raapid-violet); font-family: var(--raapid-font); font-weight: var(--fw-bold); font-size: 24px; }
-.pf-layer.is-on .face { fill: url(#pf-glass-on); }
-.pf-layer.is-on .edge { fill: var(--brand-navy); }
-.pf-layer.is-on text { fill: #ffffff; }
-.pf-layer:focus-visible .face { stroke: var(--brand-navy); stroke-width: 2; }
-/* result: navy, Signal Green only on navy */
-.pf-result { display: flex; align-items: center; gap: 16px; padding: 24px; background: var(--brand-navy); }
-.pf-result img { display: block; flex: none; width: 56px; height: 56px; }
-.pf-result .pf-t { color: #ffffff; }
-.pf-result .pf-note { color: var(--signal-green); }
-/* steps: the title, then each point as its own tile */
-.pf-band { display: flex; flex-direction: column; gap: var(--space-group); margin-top: var(--space-group); }
-.pf-prog, .pf-preview, .pf-track { display: none; }
-.pf .pf-h { margin: 0; }
-.pf-step { display: flex; gap: 10px; padding: 0; border: 0; background: none; text-align: left; font: inherit; cursor: default; }
-.pf-step .pf-n { color: var(--raapid-violet); }
-.pf-step .pf-t { color: var(--brand-navy); }
-.pf ul.pf-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px var(--grid-gap); margin-top: 20px; color: var(--grey-950); }
-.pf-points li { display: flex; flex-direction: column; gap: 12px; text-wrap: pretty; }   /* plain text, no tile */
-.pf-points li::before { content: ""; display: block; width: 16px; height: 2px; background: var(--raapid-violet); }
-.pf-leads { display: none; }
-@media (max-width: 1199.98px) {
-  .pf-panel[hidden] { display: block; }
-  .pf-layer.is-on .face { fill: url(#pf-glass); } .pf-layer.is-on .edge { fill: var(--violet-400); } .pf-layer.is-on text { fill: var(--raapid-violet); }
-  .pf-layer { cursor: default; }
-}
+/* ORB:CSS START */
+/* ---------- Prospective How It Works v11: the ring (Figma "infographic-prospective_ 9", approved final 14 Dec 2026) ----------
+   Patient Data inside the ellipse, five sources joined by 1px Navy lines to the top of the ring. The ring (Grey 50, 25px) holds
+   the three glass layers (exported from Figma: violet glass with grip lines; the chosen step's layer is the green glass) and the
+   line "Clinical reasoning and traceable evidence throughout". The violet arc grows from the top dot to the step's marker.
+   Desktop (1200+): step title left of the ring, its points right. Below 1200: ring, then title, then points, centred column.
+   Phone: the five sources sit in a plain grid above the ring (no ellipse or lines). Drawn at 1130 x 1076 (Figma), all art in % of it. */
+.orb { container-type: inline-size; position: relative; max-width: 1130px; margin: var(--head-gap) auto 0; color: var(--brand-navy); }
+/* above 1440 the drawing grows with the type (1130 at 1440 → 1507 at 1920), so it keeps the Figma proportions */
+@media (min-width: 1440px) { .orb { max-width: min(1507px, 78.47vw); } }
+.orb p, .orb h3, .orb ul { margin: 0; }
+.orb ul { padding: 0; list-style: none; }
+/* Patient Data: drawn box 851 x 354 (x 123–974 of the Figma frame) */
+.orb-data { position: relative; width: min(851px, 100%); margin-inline: auto; aspect-ratio: 851 / 354; }
+.orb-data-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.orb-curves { fill: none; stroke: var(--brand-navy); stroke-width: 1.25; stroke-linecap: round; }
+.orb-dots circle { fill: var(--brand-navy); }
+.orb-data-head { position: absolute; top: 4.8%; left: 0; right: 0; text-align: center; }
+.orb-ds { margin-top: 4px !important; }
+.orb-src { position: absolute; top: 29.94%; left: 11.87%; width: 75.21%; display: grid; grid-template-columns: repeat(5, 1fr); }
+.orb-src li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.orb-src img { display: block; width: 54.69%; height: auto; }
+.orb-src span { margin-top: 4px; max-width: 100px; color: var(--grey-950); }
+/* the ring row */
+.orb-mid { display: flex; flex-direction: column; align-items: center; }
+.orb-ring { position: relative; width: min(471px, 55.35cqw); aspect-ratio: 471 / 506; }
+.orb-ring-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.orb-track { fill: none; stroke: var(--grey-50); stroke-width: 25; }
+.orb-arc { fill: none; stroke-width: 25; stroke-linecap: round; }
+.orb-ring-text { fill: var(--brand-navy); font-family: var(--raapid-font); font-weight: var(--fw-regular); font-size: 16px; }   /* Body XS at its 1440 size, in drawing units: grows with the ring */
+.orb-dot { fill: var(--brand-navy); }
+.orb-arrow { fill: none; stroke: var(--brand-navy); stroke-width: 1; }
+.orb-marker circle { fill: var(--raapid-violet); }
+.orb-marker text { fill: var(--white); font-family: var(--raapid-font); font-weight: var(--fw-regular); font-size: 14px; }   /* Eyebrow, in drawing units */
+/* the three glass layers: 258 x 148 each, x 420 of the frame; tops 448 / 518 / 592 */
+.orb-panels { position: absolute; inset: 0; }
+.orb-panel { position: absolute; left: 22.61%; width: 54.78%; aspect-ratio: 258 / 148; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: none; -webkit-tap-highlight-color: transparent; }
+.orb-panel[data-i="0"] { top: 18.58%; }
+.orb-panel[data-i="1"] { top: 32.41%; }
+.orb-panel[data-i="2"] { top: 47.04%; }
+.orb-panel::after { content: ""; position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); pointer-events: auto; }
+.orb-panel img { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity .5s ease; }
+.orb-panel .g, .orb-panel.is-on .v { opacity: 0; }
+.orb-panel.is-on .g { opacity: 1; }
+.orb-panel:focus-visible { outline: 2px solid var(--raapid-violet); outline-offset: 2px; }
+.orb-plabel { position: absolute; left: 65.9%; top: 65.5%; transform: translate(-50%, -50%) rotate(-30deg); color: var(--white); white-space: nowrap; pointer-events: none; }
+/* step title (left) and points (right) */
+.orb-step, .orb-list { width: 100%; max-width: 640px; }
+.orb-step { margin-top: var(--space-group); }
+.orb-head { display: flex; flex-direction: column; gap: 8px; }
+.orb-head[hidden], .orb-points[hidden] { display: none; }
+.orb-n { color: var(--raapid-violet); }
+.orb-t { color: var(--brand-navy); text-wrap: balance; }
+.orb-rule { position: relative; width: 265px; max-width: 100%; height: 2px; margin-top: 30px; background: linear-gradient(var(--grey-950), var(--grey-950)) top / 100% 1px no-repeat; }
+.orb-rule span { display: block; width: 20%; height: 2px; background: var(--raapid-violet); }
+.orb-list { margin-top: var(--space-item); }
+.orb-points li { padding: 14px 0; border-top: 1px solid var(--grey-100); color: var(--brand-navy); }
+.orb-points li:last-child { border-bottom: 1px solid var(--grey-100); }
+/* result */
+.orb-result { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 15px; }
+.orb-result img { display: block; width: 80px; height: 80px; }
+.orb-rt { max-width: 420px; margin-top: 16px !important; color: var(--brand-navy); text-wrap: balance; }
+.orb-rs { margin-top: 16px !important; color: var(--grey-950); }
+/* desktop: title | ring | points, all starting 30px under the ring's top edge */
 @media (min-width: 1200px) {
-  /* the pin: the section holds for three steps of scrolling */
-  .pf { height: calc(100vh + 200vh); }   /* four stops: the whole flow, then steps 01, 02, 03 */
-  .pf-hold { position: sticky; top: max(16px, calc((100vh - var(--pf-h, 720px)) / 2)); min-height: var(--pf-h, 0px); }   /* same height for every step, so the scroll stops never move */
-  .pf-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--grid-gap); align-items: center; }
-  .pf-in { grid-column: 1 / 4; }
-  .pf ul.pf-src { display: flex; flex-direction: column; gap: 8px; }
-  .pf-stack { grid-column: 5 / 9; }
-  .pf-svg { max-width: clamp(240px, 38vh, 360px); }   /* shorter screens get a smaller stack so the held view fits */
-  .pf-result { grid-column: 10 / 13; flex-direction: column; align-items: flex-start; padding: 32px; }
-  /* the open step only: a centred counter and three bars (click to jump), its title centred, its points as tiles */
-  .pf-band { gap: 0; align-items: center; margin-top: 32px; text-align: center; }
-  /* progress bar in place of the rule: fills left to right as you scroll through the section, so you see where it starts and ends */
-  .pf-track { display: block; align-self: stretch; height: 2px; margin-bottom: 28px; background: var(--grey-150); }
-  .pf-track span { display: block; width: calc(var(--pf-p, 0) * 100%); height: 100%; background: var(--raapid-violet); }
-  .pf-prog { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .pf-count { margin: 0; color: var(--grey-550); }
-  .pf-count b { color: var(--raapid-violet); font-weight: inherit; }
-  .pf-segs { display: flex; gap: 6px; }
-  .pf-seg { width: 32px; height: 3px; padding: 0; border: 0; background: var(--grey-150); cursor: pointer; }
-  .pf-seg[aria-current="step"] { background: var(--raapid-violet); }
-  .pf-seg:hover { background: var(--violet-400); }
-  .pf-seg:focus-visible { outline: 2px solid var(--raapid-violet); outline-offset: 3px; }
-  .pf-item { width: 100%; margin-top: 16px; }
-  .pf-item:not(.is-on) { display: none; }
-  /* opening: no step chosen yet; the three titles wait in grey */
-  .pf-band.is-idle .pf-count { display: none; }
-  .pf-band.is-idle .pf-preview { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 48px; margin: 20px 0 0; color: var(--grey-550); }
-  .pf-preview b { font-weight: inherit; margin-right: 4px; }
-  .pf-step { margin-inline: auto; cursor: default; }
-  .pf-panel[hidden] { display: none; }
-  /* five tiles across; a step with fewer points keeps the same tile width, centred */
-  .pf ul.pf-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 32px; margin-top: 32px; text-align: left; }
-  .pf-points li { box-sizing: border-box; min-width: 0; flex: 0 0 calc((100% - 128px) / 5 - 0.5px); }   /* five columns; -0.5px stops rounding pushing the fifth down */
-  .pf-leads { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .pf-leads path { fill: none; stroke: var(--grey-950); stroke-width: 1; }
-  .pf-leads circle, .pf-leads path.tip { fill: var(--grey-950); stroke: none; }
+  .orb-data { width: 75.31cqw; }
+  .orb-mid { display: grid; grid-template-columns: 1fr 41.68cqw 1fr; align-items: start; }
+  .orb-ring { grid-column: 2; grid-row: 1; width: 41.68cqw; }
+  .orb-step { grid-column: 1; grid-row: 1; max-width: none; margin-top: 2.65cqw; }
+  .orb-list { grid-column: 3; grid-row: 1; max-width: none; margin-top: 2.65cqw; padding-left: 3.05cqw; box-sizing: border-box; }
+  .orb-result { margin-top: 1.33cqw; }
+  .orb-rule { margin-top: 2.65cqw; width: 23.45cqw; }
+}
+@media (max-width: 1199.98px) {
+  .orb-step { text-align: left; }
+  .orb-result { margin-top: var(--space-group); }
+}
+/* phone: sources as a plain grid, no ellipse or lines */
+@media (max-width: 767.98px) {
+  .orb-data { aspect-ratio: auto; width: 100%; }
+  .orb-data-art { display: none; }
+  .orb-data-head, .orb-src { position: static; width: auto; }
+  .orb-data-head { text-align: left; }
+  .orb-src { grid-template-columns: repeat(3, 1fr); gap: 24px 16px; margin-top: var(--space-item); }
+  .orb-src img { width: 56px; }
+  .orb-ring { width: min(471px, 100%); margin-top: var(--space-group); }
 }
 /* Section head: centred, rulebook pattern P6 "Centred head + diagram" (as the home page platform head):
    head max 1040px, lede max 920px, both centred; phones left-align long centred intros. */
@@ -1521,7 +1518,8 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 #how-it-works .sec-head h2 { margin-inline: auto; }
 #how-it-works .sec-head .lede { max-width: 920px; margin-inline: auto; }
 @media (max-width: 767.98px) { #how-it-works .sec-head { text-align: left; } }
-/* PF:CSS END */
+/* ORB:CSS END */
+
 </style>
 <script type="application/ld+json">
 {
@@ -1855,45 +1853,31 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
       <h2 id="hiw-title" class="t-h1-light split-head"><span class="t-h1-bold">One Connected Workflow,</span> From Targeting to Claim.</h2>
       <p class="lede t-body-s-regular">RAAPID connects pre-visit suspecting, point-of-care assessment and post-visit CDI and coding. Each finding carries its clinical reasoning, helping physicians assess conditions and coding teams validate supported codes before submission.</p>
     </div>
-    <!-- PF:START How It Works v6 (built by pf4_build.py): Patient Data → the three-layer stack → the result, left to right;
-         the three steps as tabs under it, one step's points at a time (its layer turns violet). Lines drawn by the script. -->
-    <div class="pf">
-     <div class="pf-hold">
-      <div class="pf-row">
-        <div class="pf-in">
-          <p class="pf-t t-body-m-bold">Patient Data</p>
-          <p class="pf-note t-body-xs-regular">Structured and unstructured data</p>
-          <ul class="pf-src t-body-s-bold"><li><img src="assets/icon-src-medical-records.png" alt="" width="40" height="40"><span>Medical Records</span></li><li><img src="assets/icon-src-labs.png" alt="" width="40" height="40"><span>Labs</span></li><li><img src="assets/icon-src-medications.png" alt="" width="40" height="40"><span>Medications</span></li><li><img src="assets/icon-src-medical-claims.png" alt="" width="40" height="40"><span>Claims</span></li><li><img src="assets/icon-src-ehr.png" alt="" width="40" height="40"><span>EHR and HIE Data</span></li></ul>
-        </div>
-        <figure class="pf-stack">
-          <figcaption class="pf-legend t-body-s-bold">Clinical reasoning &amp; traceable evidence from pre-visit through post-visit</figcaption>
-          <svg class="pf-svg" viewBox="0 0 444 400" role="group" aria-label="RAAPID platform: three layers, one per step"><defs><linearGradient id="pf-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--violet-100)"/><stop offset="1" style="stop-color:var(--violet-150)"/></linearGradient><linearGradient id="pf-glass-on" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--violet-400)"/><stop offset="1" style="stop-color:var(--raapid-violet)"/></linearGradient><filter id="pf-soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs><ellipse cx="222" cy="392" rx="170" ry="22" style="fill:var(--brand-navy)" opacity=".14" filter="url(#pf-soft)"/><g class="pf-layer" data-i="2" transform="translate(0 32)" role="button" tabindex="-1" aria-label="Show step 03, Post-Visit Concurrent CDI and Coding"><path class="edge" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z" transform="translate(0 8)"/><path class="face" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z"/><path class="ticks" d="M70 236 L170 294"/><text transform="matrix(0.866 0.5 -0.866 0.5 292 286)" text-anchor="middle" dominant-baseline="central">03</text></g><g class="pf-layer" data-i="1" transform="translate(0 -32)" role="button" tabindex="-1" aria-label="Show step 02, Point-of-Care Assessment"><path class="edge" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z" transform="translate(0 8)"/><path class="face" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z"/><path class="ticks" d="M70 236 L170 294"/><text transform="matrix(0.866 0.5 -0.866 0.5 292 286)" text-anchor="middle" dominant-baseline="central">02</text></g><g class="pf-layer" data-i="0" transform="translate(0 -96)" role="button" tabindex="-1" aria-label="Show step 01, Pre-Visit Targeting and Suspecting"><path class="edge" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z" transform="translate(0 8)"/><path class="face" d="M22.0836 237.211C9.88718 230.169 9.88719 218.753 22.0836 211.711L199.738 109.142C211.934 102.101 231.708 102.101 243.905 109.142L421.559 211.711C433.755 218.753 433.755 230.169 421.559 237.211L243.905 339.779C231.708 346.821 211.934 346.821 199.738 339.779L22.0836 237.211Z"/><path class="ticks" d="M70 236 L170 294"/><text transform="matrix(0.866 0.5 -0.866 0.5 292 286)" text-anchor="middle" dominant-baseline="central">01</text></g></svg>
-        </figure>
-        <div class="pf-result">
-          <img src="assets/icon-result-billing-ready-on-dark.png" alt="" width="56" height="56">
-          <div><p class="pf-t t-body-m-bold">Documented, Supported, Ready for Billing</p><p class="pf-note t-body-xs-regular">Linked to the clinical record</p></div>
-        </div>
+    <!-- ORB:START How It Works v11 (Figma "infographic-prospective_ 9", 14 Dec 2026): Patient Data (five sources) → the ring with the
+         three layers → Documented, Supported, Ready for Billing. One step at a time: its layer turns green, the arc grows to its marker,
+         its title shows left and its points right. Steps move on by themselves (paused on hover, focus or reduced motion); the layers pick a step. -->
+    <div class="orb">
+      <div class="orb-data">
+        <svg class="orb-data-art" viewBox="123 0 851 354" aria-hidden="true"><defs><linearGradient id="orb-ell" x1="548.5" y1="0.625" x2="548" y2="255.125" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--grey-550)"/><stop offset="1" style="stop-color:var(--white)"/></linearGradient></defs><ellipse cx="548.5" cy="145.125" rx="425.5" ry="144.5" fill="none" stroke="url(#orb-ell)" stroke-width="1.25"/><path class="orb-curves" d="M804 236C804 261.746 548.367 327.504 548.367 370.625M548.367 370.625C548.367 327.504 668.5 276.838 668.5 236M548.367 370.625C548.367 327.504 545.5 264.98 545.5 239.2M548.367 370.625C548.367 327.504 417 288.157 417 236M548.367 370.625C548.367 327.504 284 261.746 284 236"/><g class="orb-dots"><circle cx="284" cy="236" r="4"/><circle cx="417" cy="236" r="4"/><circle cx="545.5" cy="236" r="4"/><circle cx="668.5" cy="236" r="4"/><circle cx="804" cy="236" r="4"/></g></svg>
+        <div class="orb-data-head"><p class="orb-dt t-h4-bold">Patient Data</p><p class="orb-ds t-body-s-regular">Structured and unstructured data</p></div>
+        <ul class="orb-src"><li><img src="assets/icon-src-medical-records.png" alt="" width="70" height="70"><span class="t-eyebrow">Medical Records</span></li><li><img src="assets/icon-src-labs.png" alt="" width="70" height="70"><span class="t-eyebrow">Labs</span></li><li><img src="assets/icon-src-ehr.png" alt="" width="70" height="70"><span class="t-eyebrow">EHR and HIE Data</span></li><li><img src="assets/icon-src-medical-claims.png" alt="" width="70" height="70"><span class="t-eyebrow">Claims</span></li><li><img src="assets/icon-src-medications.png" alt="" width="70" height="70"><span class="t-eyebrow">Medications</span></li></ul>
       </div>
-      <div class="pf-band" role="group" aria-label="Workflow steps">
-<div class="pf-track" aria-hidden="true"><span></span></div><div class="pf-prog" role="group" aria-label="Workflow steps"><p class="pf-count t-link-xs-bold-upper" aria-hidden="true">Step <b>01</b> / 03</p><div class="pf-segs"><button class="pf-seg" type="button" aria-controls="pf-panel-01" aria-label="Step 01: Pre-Visit Targeting and Suspecting"></button><button class="pf-seg" type="button" aria-controls="pf-panel-02" aria-label="Step 02: Point-of-Care Assessment"></button><button class="pf-seg" type="button" aria-controls="pf-panel-03" aria-label="Step 03: Post-Visit Concurrent CDI and Coding"></button></div></div>
-        <p class="pf-preview t-body-s-bold" aria-hidden="true"><span><b>01</b> Pre-Visit Targeting and Suspecting</span><span><b>02</b> Point-of-Care Assessment</span><span><b>03</b> Post-Visit Concurrent CDI and Coding</span></p>
-        <div class="pf-item">
-          <h3 class="pf-h"><button class="pf-step" type="button" aria-controls="pf-panel-01"><span class="pf-n t-body-m-bold">01</span><span class="pf-t t-body-m-bold">Pre-Visit Targeting and Suspecting</span></button></h3>
-          <div class="pf-panel" id="pf-panel-01" hidden><ul class="pf-points t-body-xs-regular"><li>Prioritize patients for suspecting and recapture review</li><li>Surface potential conditions supported by clinical indicators but not yet documented</li><li>Identify prior-year conditions not yet addressed during the current year</li><li>Each suspect is linked to its evidence and prioritized, and conditions already addressed are suppressed</li><li>Your pre-care team validates the list before the visit</li></ul></div>
+      <div class="orb-mid">
+        <div class="orb-ring">
+          <svg class="orb-ring-art" viewBox="313.5 354 471 506" aria-hidden="true"><defs><linearGradient id="orb-arc" gradientUnits="userSpaceOnUse" x1="771" y1="589.125" x2="622.5" y2="799"><stop offset="0" style="stop-color:var(--raapid-violet)"/><stop offset=".55" style="stop-color:var(--raapid-violet)"/><stop offset="1" style="stop-color:var(--raapid-violet);stop-opacity:.3"/></linearGradient><path id="orb-text-arc" d="M548.5 764.125A175 175 0 1 1 548.5 414.125A175 175 0 1 1 548.5 764.125"/></defs><circle class="orb-track" cx="548.5" cy="589.125" r="222.5"/><circle class="orb-arc" cx="548.5" cy="589.125" r="222.5" pathLength="360" stroke="url(#orb-arc)" transform="rotate(-90 548.5 589.125)"/><text class="orb-ring-text"><textPath href="#orb-text-arc" startOffset="50%" text-anchor="middle" textLength="382" lengthAdjust="spacing">Clinical reasoning and traceable evidence throughout</textPath></text><circle class="orb-dot" cx="549" cy="367.125" r="6.5"/><circle class="orb-dot" cx="548.5" cy="812.125" r="6.5"/><path class="orb-arrow" d="M548 812.625V859.625M543.5 852.625L548 859.625L552.5 852.625"/><g class="orb-marker" transform="translate(758.5 514.5)"><circle r="12.5"/><text text-anchor="middle" dominant-baseline="central">01</text></g></svg>
+          <p class="sr-only">Clinical reasoning and traceable evidence throughout</p>
+          <div class="orb-panels"><button class="orb-panel" type="button" data-i="2" aria-controls="orb-step-03" aria-label="Show step 03, Post-Visit Concurrent CDI and Coding"><img class="v" src="assets/pra-orb-panel-violet.svg" alt="" width="258" height="148"><img class="g" src="assets/pra-orb-panel-green.svg" alt="" width="258" height="148"><span class="orb-plabel t-eyebrow" aria-hidden="true">Post-Visit</span></button><button class="orb-panel" type="button" data-i="1" aria-controls="orb-step-02" aria-label="Show step 02, Point-of-Care Assessment"><img class="v" src="assets/pra-orb-panel-violet.svg" alt="" width="258" height="148"><img class="g" src="assets/pra-orb-panel-green.svg" alt="" width="258" height="148"><span class="orb-plabel t-eyebrow" aria-hidden="true">Point of Care</span></button><button class="orb-panel" type="button" data-i="0" aria-controls="orb-step-01" aria-label="Show step 01, Pre-Visit Targeting and Suspecting"><img class="v" src="assets/pra-orb-panel-violet.svg" alt="" width="258" height="148"><img class="g" src="assets/pra-orb-panel-green.svg" alt="" width="258" height="148"><span class="orb-plabel t-eyebrow" aria-hidden="true">Pre-Visit</span></button></div>
         </div>
-        <div class="pf-item">
-          <h3 class="pf-h"><button class="pf-step" type="button" aria-controls="pf-panel-02"><span class="pf-n t-body-m-bold">02</span><span class="pf-t t-body-m-bold">Point-of-Care Assessment</span></button></h3>
-          <div class="pf-panel" id="pf-panel-02" hidden><ul class="pf-points t-body-xs-regular"><li>Deliver validated pre-visit insights within the EHR, with concise clinical justification and links to supporting evidence</li><li>Physicians assess potential conditions within their existing workflow</li><li>Generate draft notes for physician review and use in the EHR</li></ul></div>
-        </div>
-        <div class="pf-item">
-          <h3 class="pf-h"><button class="pf-step" type="button" aria-controls="pf-panel-03"><span class="pf-n t-body-m-bold">03</span><span class="pf-t t-body-m-bold">Post-Visit Concurrent CDI and Coding</span></button></h3>
-          <div class="pf-panel" id="pf-panel-03" hidden><ul class="pf-points t-body-xs-regular"><li>Checks whether findings are reflected in documentation and proposed codes</li><li>Flags conditions documented but missing from the claim</li><li>Flags codes without chart support or gaps in Monitor, Evaluate, Assess, Treat (MEAT) documentation</li><li>Auto-adjudicates codes already fully supported, so reviewers focus on edge cases that need human judgment.</li><li>Surfaces documentation gaps for CDI review and physician clarification before coding is finalized</li></ul></div>
-        </div>
+        <div class="orb-step"><div class="orb-head" data-i="0"><p class="orb-n t-h4-bold">01</p><h3 class="orb-t t-h4-bold">Pre-Visit Targeting and Suspecting</h3></div><div class="orb-head" data-i="1" hidden><p class="orb-n t-h4-bold">02</p><h3 class="orb-t t-h4-bold">Point-of-Care Assessment</h3></div><div class="orb-head" data-i="2" hidden><p class="orb-n t-h4-bold">03</p><h3 class="orb-t t-h4-bold">Post-Visit Concurrent CDI and Coding</h3></div><div class="orb-rule" aria-hidden="true"><span></span></div></div>
+        <div class="orb-list"><ul class="orb-points t-body-xs-regular" id="orb-step-01" data-i="0" aria-label="Step 01: Pre-Visit Targeting and Suspecting"><li>Prioritize patients for suspecting and recapture review</li><li>Surface potential conditions supported by clinical indicators but not yet documented</li><li>Identify prior-year conditions not yet addressed during the current year</li><li>Each suspect is linked to its evidence and prioritized, and conditions already addressed are suppressed</li><li>Your pre-care team validates the list before the visit</li></ul><ul class="orb-points t-body-xs-regular" id="orb-step-02" data-i="1" aria-label="Step 02: Point-of-Care Assessment" hidden><li>Deliver validated pre-visit insights within the EHR, with concise clinical justification and links to supporting evidence</li><li>Physicians assess potential conditions within their existing workflow</li><li>Generate draft notes for physician review and use in the EHR</li></ul><ul class="orb-points t-body-xs-regular" id="orb-step-03" data-i="2" aria-label="Step 03: Post-Visit Concurrent CDI and Coding" hidden><li>Checks whether findings are reflected in documentation and proposed codes</li><li>Flags conditions documented but missing from the claim</li><li>Flags codes without chart support or gaps in Monitor, Evaluate, Assess, Treat (MEAT) documentation</li><li>Auto-adjudicates codes already fully supported, so reviewers focus on edge cases that need human judgment.</li><li>Surfaces documentation gaps for CDI review and physician clarification before coding is finalized</li></ul></div>
       </div>
-      <svg class="pf-leads" aria-hidden="true"></svg>
-     </div>
+      <div class="orb-result">
+        <img src="assets/icon-result-billing-ready-on-dark.png" alt="" width="80" height="80">
+        <p class="orb-rt t-h4-bold">Documented, Supported, Ready for Billing</p>
+        <p class="orb-rs t-body-s-regular">Linked to the clinical record</p>
+      </div>
     </div>
-    <!-- PF:END -->
+    <!-- ORB:END -->
   </section>
 
   <!-- ---------- Section 3: The RAAPID Difference (rows, as on T2) ---------- -->
@@ -2452,7 +2436,7 @@ textarea.ff-input { min-height: 80px; resize: vertical; }
 (function () {
   const main = document.querySelector('main');
   if (!main || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const SKIP = '.rb, section[aria-label="RAAPID by the numbers"], .ticker-wrap, .ig, .pf, .split-head'
+  const SKIP = '.rb, section[aria-label="RAAPID by the numbers"], .ticker-wrap, .ig, .orb, .split-head'
     + (matchMedia('(max-width: 767.98px)').matches ? ', .news-grid' : '');   // phone carousel: cards swiped in already show their text
   const all = [...main.querySelectorAll('p, h3, h4, li, blockquote, figcaption')]
     .filter(el => !el.closest(SKIP) && el.textContent.trim());
@@ -2637,90 +2621,71 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
 </script>
 
 <script>
-/* PF:JS START */
-/* How It Works v7: holds the section and moves 01 → 02 → 03 as you scroll; the step list and layers also pick a step
-   (by jumping the scroll to it). Draws the 1px lines from the real positions. Instant changes, no motion. */
+/* ORB:JS START */
+/* How It Works v11 (the ring): one step at a time. Its glass layer turns green, the violet arc grows from the top dot to the
+   step's marker, its title shows left and its points right. Steps move on by themselves every 8s while the ring is on screen
+   (the short violet bar under the title fills as the time runs); hover or focus pauses. Choosing a layer picks that step and
+   stops the timer. Reduced motion: no timer, no arc motion. */
 (() => {
-  const pf = document.querySelector('.pf');
-  if (!pf) return;
-  const hold = pf.querySelector('.pf-hold'), svg = pf.querySelector('.pf-leads'), art = pf.querySelector('.pf-svg');
-  const steps = [...pf.querySelectorAll('.pf-step')], panels = [...pf.querySelectorAll('.pf-panel')], items = [...pf.querySelectorAll('.pf-item')], segs = [...pf.querySelectorAll('.pf-seg')];
-  const layers = [...pf.querySelectorAll('.pf-layer')].sort((a, b) => a.dataset.i - b.dataset.i);
-  const rows = [...pf.querySelectorAll('.pf-src li')], result = pf.querySelector('.pf-result'), band = pf.querySelector('.pf-band');
-  const count = pf.querySelector('.pf-count b'), root = document.documentElement;
-  const VB = [444, 400], ENTRY = [12, 128.5], EXIT = [432, 256.5], BASE = [222, 385];
-  const pinned = () => getComputedStyle(svg).display !== 'none';
-  let on = null;
-  const show = i => {
-    if (i === on) return; on = i;
-    steps.forEach((s, k) => { k === i ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'); s.setAttribute('aria-expanded', k === i); });
-    items.forEach((it, k) => it.classList.toggle('is-on', k === i));
-    segs.forEach((s, k) => k === i ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current'));
-    panels.forEach((p, k) => { p.hidden = k !== i; });
-    layers.forEach((l, k) => l.classList.toggle('is-on', k === i));
-    if (count && i >= 0) count.textContent = String(i + 1).padStart(2, '0');
-    band.classList.toggle('is-idle', i < 0);
-    lay();
-  };
-  const onScroll = () => {
-    if (!pinned()) { root.classList.remove('hold-header'); return; }
-    const r = pf.getBoundingClientRect(), stick = parseFloat(getComputedStyle(hold).top), run = pf.offsetHeight - hold.offsetHeight;
-    const p = Math.min(Math.max((stick - r.top) / run, 0), 0.9999);
-    pf.style.setProperty('--pf-p', Math.min(Math.max((stick - r.top) / run, 0), 1).toFixed(4));
-    show(Math.floor(p * 4) - 1);   // first quarter: the whole flow, no step
-    root.classList.toggle('hold-header', r.top <= stick && r.bottom >= hold.offsetHeight + stick);
-  };
-  const go = i => {   // jump the page to the middle of step i's scroll range
-    if (!pinned()) return show(i);
-    const r = pf.getBoundingClientRect(), stick = parseFloat(getComputedStyle(hold).top), run = pf.offsetHeight - hold.offsetHeight;
-    window.scrollTo({ top: scrollY + r.top - stick + run * (i + 1.5) / 4, behavior: 'instant' });
-  };
-  segs.forEach((s, i) => s.addEventListener('click', () => go(i)));
-  layers.forEach((l, i) => { l.addEventListener('click', () => go(i)); l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i); } }); });
-  const lay = () => {
-    if (!pinned()) { svg.innerHTML = ''; return; }
+  const orb = document.querySelector('.orb');
+  if (!orb) return;
+  const ANG = [70.6, 125, 180], CX = 548.5, CY = 589.125, R = 222.5, DUR = 8000;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const arc = orb.querySelector('.orb-arc'), grad = orb.querySelector('#orb-arc'), marker = orb.querySelector('.orb-marker'),
+        mtext = marker.querySelector('text'), bar = orb.querySelector('.orb-rule span'),
+        panels = [...orb.querySelectorAll('.orb-panel')], heads = [...orb.querySelectorAll('.orb-head')],
+        lists = [...orb.querySelectorAll('.orb-points')];
+  let cur = 0, angle = ANG[0], anim = 0, auto = !reduce, inView = false, hover = false, focus = false, elapsed = 0, last = 0;
 
-    const R = hold.getBoundingClientRect(), S = art.getBoundingClientRect(), k = S.width / VB[0];
-    const X = v => v - R.left, Y = v => v - R.top, at = ([x, y]) => [S.left + x * k, S.top + y * k];
-    const dot = (x, y) => `<circle cx="${X(x)}" cy="${Y(y)}" r="3"/>`;
-    // small arrowheads: where the flow goes in (the stack), where it ends (the result), and down to the steps
-    const right = (x, y) => `<path class="tip" d="M${X(x)},${Y(y)} l-7,-4 v8 z"/>`;
-    const down = (x, y) => `<path class="tip" d="M${X(x)},${Y(y)} l-4,-7 h8 z"/>`;
-    let p = '';
-    // inputs → bus → top layer
-    const lx = Math.max(...rows.map(r => r.querySelector('span').getBoundingClientRect().right)) + 16;
-    const [ex, ey] = at(ENTRY), bus = lx + Math.min(32, (ex - lx) / 2);
-    const cy = rows.map(r => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
-    cy.forEach(y => p += `<path d="M${X(lx)},${Y(y)} H${X(bus)}"/>`);
-    p += `<path d="M${X(bus)},${Y(cy[0])} V${Y(cy[cy.length - 1])}"/>`;
-    // join cleanly: run the arrow along the nearest input row, so that row, the bus and the arrow meet in one straight line;
-    // the arrow then lands on the top layer's left edge (slope 121/210 either side of its corner)
-    const jy = cy.reduce((a, b) => Math.abs(b - ey) < Math.abs(a - ey) ? b : a), jx = ex + Math.abs(jy - ey) * 210 / 121;
-    p += `<path d="M${X(bus)},${Y(jy)} H${X(jx)}"/>` + dot(bus, jy) + right(jx, jy);
-    // bottom layer → result
-    const [ox, oy] = at(EXIT), rb = result.getBoundingClientRect(), ry = rb.top + rb.height / 2, mx = (ox + rb.left) / 2;
-    p += (Math.abs(ry - oy) < 1 ? `<path d="M${X(ox)},${Y(oy)} H${X(rb.left)}"/>` : `<path d="M${X(ox)},${Y(oy)} H${X(mx)} V${Y(ry)} H${X(rb.left)}"/>`) + dot(ox, oy) + right(rb.left, ry);
-    // stack → the step rule
-    const [bx, by] = at(BASE), T = band.getBoundingClientRect().top;
-    svg.innerHTML = p;
+  const draw = a => {
+    const r = a * Math.PI / 180, x = CX + R * Math.sin(r), y = CY - R * Math.cos(r);
+    arc.setAttribute('stroke-dasharray', a.toFixed(2) + ' 360');
+    grad.setAttribute('x2', (CX - (y - CY)).toFixed(2)); grad.setAttribute('y2', (CY + (x - CX)).toFixed(2));   // the arc circle is turned -90°, so its gradient is set in the turned space
+    marker.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
   };
-  const tallest = () => {   // centre the held view on its tallest step, so it never shifts between steps
-    if (!pinned()) return;
-    pf.style.removeProperty('--pf-h');
-    const was = panels.map(p => p.hidden), its = items.map(it => it.classList.contains('is-on'));
-    let h = 0;
-    panels.forEach((p, k) => { panels.forEach((q, m) => { q.hidden = m !== k; }); items.forEach((it, m) => it.classList.toggle('is-on', m === k)); h = Math.max(h, hold.offsetHeight); });
-    panels.forEach((p, k) => { p.hidden = was[k]; }); items.forEach((it, k) => it.classList.toggle('is-on', its[k]));
-    pf.style.setProperty('--pf-h', h + 'px');
+  const sweep = to => {
+    cancelAnimationFrame(anim);
+    if (reduce) { angle = to; draw(to); return; }
+    const from = angle, t0 = performance.now(), d = 700;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / d), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      angle = from + (to - from) * e; draw(angle);
+      if (t < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
   };
-  show(-1); tallest();
-  addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
-  new ResizeObserver(() => requestAnimationFrame(() => { lay(); onScroll(); })).observe(hold);
-  addEventListener('resize', () => requestAnimationFrame(tallest));
-  if (document.fonts) document.fonts.ready.then(() => { tallest(); lay(); });
-  onScroll();
+  const show = i => {
+    cur = i;
+    panels.forEach(p => { const on = +p.dataset.i === i; p.classList.toggle('is-on', on); p.setAttribute('aria-pressed', on); });
+    heads.forEach(h => h.hidden = +h.dataset.i !== i);
+    lists.forEach(l => l.hidden = +l.dataset.i !== i);
+    mtext.textContent = String(i + 1).padStart(2, '0');
+    sweep(ANG[i]);
+    elapsed = 0;
+    if (!auto) bar.style.width = ((i + 1) / 3 * 100) + '%';
+  };
+  const tick = now => {
+    if (!auto) return;
+    const dt = last ? now - last : 0; last = now;
+    if (inView && !hover && !focus && !document.hidden) {
+      elapsed += dt;
+      if (elapsed >= DUR) show((cur + 1) % 3);
+    }
+    bar.style.width = Math.min(100, elapsed / DUR * 100) + '%';
+    requestAnimationFrame(tick);
+  };
+  panels.forEach(p => p.addEventListener('click', () => { auto = false; show(+p.dataset.i); }));
+  orb.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  orb.addEventListener('pointerleave', () => { hover = false; });
+  orb.addEventListener('focusin', () => { focus = true; });
+  orb.addEventListener('focusout', e => { if (!orb.contains(e.relatedTarget)) focus = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; }), { threshold: 0.35 }).observe(orb.querySelector('.orb-mid'));
+  else inView = true;
+  angle = ANG[0]; show(0); draw(ANG[0]);
+  if (auto) requestAnimationFrame(tick);
 })();
-/* PF:JS END */
+/* ORB:JS END */
+
 </script>
 </body>
 </html>
