@@ -701,7 +701,7 @@ var IMG_OPTS = {
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.opt===String(n)); });
     try { var u=new URL(location.href); if(String(n)==='1') u.searchParams.delete('img'); else u.searchParams.set('img',n); history.replaceState(null,'',u); } catch(e){} }
   btns.forEach(function(b){ b.addEventListener('click',function(){ pick(b.dataset.opt); }); });
-  var start=new URLSearchParams(location.search).get('img'); pick(start && IMG_OPTS[start] ? start : '1');   /* opens on Opt 1 = the four-column layout */
+  var start=new URLSearchParams(location.search).get('img'); pick(start && start!=='3' && IMG_OPTS[start] ? start : '1');   /* Opt 3 (line art) tab removed 16 Dec 2026; its images stay as the fallback set */   /* opens on Opt 1 = the four-column layout */
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ nav.classList.toggle('is-in', es[0].isIntersecting); },{threshold:.12}).observe(sec); } else nav.classList.add('is-in'); })();
 
 ;
