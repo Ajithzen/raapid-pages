@@ -712,3 +712,16 @@ var IMG_OPTS = {
   function restart(img){ var s=img.getAttribute('src'); if(!/\.svg(\?|$)/.test(s)) return; s=s.replace(/([?&])play=\d+&?/,'$1').replace(/[?&]$/,''); img.src=s+(s.indexOf('?')<0?'?':'&')+'play='+Date.now(); }
   [].forEach.call(sec.querySelectorAll('.b8-hero img, .b8-pic img'),function(img){
     var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ restart(img); io.disconnect(); } },{threshold:.35}); io.observe(img); }); })();
+
+;
+
+/* Layout switch (preview only, 16 Dec 2026): L1 = bento cards (.b8-wrap), L2 = four-column band (.q6-wrap). ?lay=2 opens L2. */
+(function(){ var sec=document.querySelector('.pf-nsai'); if(!sec) return;
+  var w1=sec.querySelector('.b8-wrap'), w2=sec.querySelector('.q6-wrap'), bs=[].slice.call(sec.querySelectorAll('.img-opts button[data-lay]'));
+  if(!w1||!w2||!bs.length) return;
+  function lay(n){ n=String(n); sec.setAttribute('data-layout', n); w1.hidden=n!=='1'; w2.hidden=n!=='2';
+    if(n==='2'){ w2.classList.add('is-on'); w2.classList.add('is-rolled'); }
+    bs.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lay===n); });
+    try { var u=new URL(location.href); if(n==='1') u.searchParams.delete('lay'); else u.searchParams.set('lay',n); history.replaceState(null,'',u); } catch(e){} }
+  bs.forEach(function(b){ b.addEventListener('click',function(){ lay(b.dataset.lay); }); });
+  lay(new URLSearchParams(location.search).get('lay')==='2' ? '2' : '1'); })();
