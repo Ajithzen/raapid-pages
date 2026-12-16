@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none">
+<!-- Generative AI: rings grow out of one prompt point; the outer, dashed ring is output that goes beyond its support. -->
+<rect width="900" height="900" fill="#f4f4f6"/>
+<circle cx="450.0" cy="713.0" r="32.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="679.0" r="66.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="645.0" r="100.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="611.0" r="134.0" stroke="#8e8ae9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="577.0" r="168.0" stroke="#8e8ae9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="543.0" r="202.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="509.0" r="236.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="475.0" r="270.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="441.0" r="304.0" stroke="#5e58e0" stroke-width="2" stroke-dasharray="10 9" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="713.0" r="14" fill="#21154a"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none">
+<!-- Rule-Based NLP: rules read straight along fixed rows and catch every term on them; the rows between (the context) stay unread. -->
+<rect width="900" height="900" fill="#e7e4f7"/>
+<line x1="150.0" y1="225.0" x2="750.0" y2="225.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<circle cx="150.0" cy="225.0" r="10" fill="#21154a"/>
+<circle cx="250.0" cy="225.0" r="7" fill="#5e58e0"/>
+<circle cx="350.0" cy="225.0" r="7" fill="#5e58e0"/>
+<circle cx="450.0" cy="225.0" r="7" fill="#5e58e0"/>
+<circle cx="550.0" cy="225.0" r="7" fill="#5e58e0"/>
+<circle cx="650.0" cy="225.0" r="7" fill="#5e58e0"/>
+<circle cx="750.0" cy="225.0" r="7" fill="#5e58e0"/>
+<circle cx="150.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="250.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="350.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="550.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="650.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="750.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="405.0" x2="750.0" y2="405.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<circle cx="150.0" cy="405.0" r="10" fill="#21154a"/>
+<circle cx="250.0" cy="405.0" r="7" fill="#5e58e0"/>
+<circle cx="350.0" cy="405.0" r="7" fill="#5e58e0"/>
+<circle cx="450.0" cy="405.0" r="7" fill="#5e58e0"/>
+<circle cx="550.0" cy="405.0" r="7" fill="#5e58e0"/>
+<circle cx="650.0" cy="405.0" r="7" fill="#5e58e0"/>
+<circle cx="750.0" cy="405.0" r="7" fill="#5e58e0"/>
+<circle cx="150.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="250.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="350.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="550.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="650.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="750.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="585.0" x2="750.0" y2="585.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<circle cx="150.0" cy="585.0" r="10" fill="#21154a"/>
+<circle cx="250.0" cy="585.0" r="7" fill="#5e58e0"/>
+<circle cx="350.0" cy="585.0" r="7" fill="#5e58e0"/>
+<circle cx="450.0" cy="585.0" r="7" fill="#5e58e0"/>
+<circle cx="550.0" cy="585.0" r="7" fill="#5e58e0"/>
+<circle cx="650.0" cy="585.0" r="7" fill="#5e58e0"/>
+<circle cx="750.0" cy="585.0" r="7" fill="#5e58e0"/>
+<circle cx="150.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="250.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="350.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="450.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="550.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="650.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<circle cx="750.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+</svg>

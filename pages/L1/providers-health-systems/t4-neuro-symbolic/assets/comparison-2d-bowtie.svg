@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none">
+<!-- RAAPID Neuro-Symbolic AI: evidence (violet) meets at one validated point, then fans out as explained outputs (white), each traceable back. Animated. -->
+<rect width="900" height="900" fill="#21154a"/>
+<style>
+  .l { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw .7s cubic-bezier(.2,.8,.2,1) forwards; }
+  .p { stroke-dasharray: .1 1.2; stroke-dashoffset: .1; opacity: 0; animation: run 4.8s linear infinite; }
+  .d { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop .5s cubic-bezier(.3,1.6,.5,1) 1.05s forwards; }
+  .h { transform-box: fill-box; transform-origin: center; opacity: 0; animation: halo 4.8s ease-out infinite; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { to { transform: scale(1); } }
+  @keyframes run { 0% { stroke-dashoffset: .1; opacity: 1; } 24% { stroke-dashoffset: -1.1; opacity: 1; } 25%, 100% { stroke-dashoffset: -1.1; opacity: 0; } }
+  @keyframes halo { 0%, 24% { opacity: 0; transform: scale(1); } 25% { opacity: .9; transform: scale(1); } 45%, 100% { opacity: 0; transform: scale(3.2); } }
+  @media (prefers-reduced-motion: reduce) { .l, .d { animation: none; stroke-dashoffset: 0; transform: none; } .p, .h { animation: none; display: none; } }
+</style>
+<line class="l" pathLength="1" x1="150.0" y1="450.0" x2="438.0" y2="450.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.00s"/>
+<line class="l" pathLength="1" x1="462.0" y1="450.0" x2="750.0" y2="450.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.30s"/>
+<line class="l" pathLength="1" x1="150.0" y1="380.0" x2="438.0" y2="447.2" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.08s"/>
+<line class="l" pathLength="1" x1="462.0" y1="447.2" x2="750.0" y2="380.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.38s"/>
+<line class="l" pathLength="1" x1="150.0" y1="520.0" x2="438.0" y2="452.8" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.16s"/>
+<line class="l" pathLength="1" x1="462.0" y1="452.8" x2="750.0" y2="520.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.46s"/>
+<line class="l" pathLength="1" x1="150.0" y1="310.0" x2="438.0" y2="444.4" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.24s"/>
+<line class="l" pathLength="1" x1="462.0" y1="444.4" x2="750.0" y2="310.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.54s"/>
+<line class="l" pathLength="1" x1="150.0" y1="590.0" x2="438.0" y2="455.6" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.32s"/>
+<line class="l" pathLength="1" x1="462.0" y1="455.6" x2="750.0" y2="590.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.62s"/>
+<line class="l" pathLength="1" x1="150.0" y1="240.0" x2="438.0" y2="441.6" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.40s"/>
+<line class="l" pathLength="1" x1="462.0" y1="441.6" x2="750.0" y2="240.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.70s"/>
+<line class="l" pathLength="1" x1="150.0" y1="660.0" x2="438.0" y2="458.4" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.48s"/>
+<line class="l" pathLength="1" x1="462.0" y1="458.4" x2="750.0" y2="660.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.78s"/>
+<line class="p" pathLength="1" x1="150.0" y1="450.0" x2="438.0" y2="450.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:2.60s;animation-duration:4.8s"/>
+<line class="p" pathLength="1" x1="462.0" y1="450.0" x2="750.0" y2="450.0" stroke="#cede00" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:3.75s"/>
+<line class="p" pathLength="1" x1="150.0" y1="380.0" x2="438.0" y2="447.2" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:2.72s;animation-duration:4.8s"/>
+<line class="p" pathLength="1" x1="462.0" y1="447.2" x2="750.0" y2="380.0" stroke="#cede00" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:3.87s"/>
+<line class="p" pathLength="1" x1="150.0" y1="520.0" x2="438.0" y2="452.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:2.84s;animation-duration:4.8s"/>
+<line class="p" pathLength="1" x1="462.0" y1="452.8" x2="750.0" y2="520.0" stroke="#cede00" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:3.99s"/>
+<line class="p" pathLength="1" x1="150.0" y1="310.0" x2="438.0" y2="444.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:2.96s;animation-duration:4.8s"/>
+<line class="p" pathLength="1" x1="462.0" y1="444.4" x2="750.0" y2="310.0" stroke="#cede00" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:4.11s"/>
+<line class="p" pathLength="1" x1="150.0" y1="590.0" x2="438.0" y2="455.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:3.08s;animation-duration:4.8s"/>
+<line class="p" pathLength="1" x1="462.0" y1="455.6" x2="750.0" y2="590.0" stroke="#cede00" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:4.23s"/>
+<line class="p" pathLength="1" x1="150.0" y1="240.0" x2="438.0" y2="441.6" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:3.20s;animation-duration:4.8s"/>
+<line class="p" pathLength="1" x1="462.0" y1="441.6" x2="750.0" y2="240.0" stroke="#cede00" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:4.35s"/>
+<line class="p" pathLength="1" x1="150.0" y1="660.0" x2="438.0" y2="458.4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:3.32s;animation-duration:4.8s"/>
+<line class="p" pathLength="1" x1="462.0" y1="458.4" x2="750.0" y2="660.0" stroke="#cede00" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:4.47s"/>
+<circle class="h" cx="450" cy="450" r="8" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:2.6s"/>
+<circle class="d" cx="450" cy="450" r="8" fill="#ab9cff"/>
+</svg>

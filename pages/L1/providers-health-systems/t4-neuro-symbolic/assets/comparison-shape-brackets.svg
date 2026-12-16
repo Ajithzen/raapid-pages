@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+<!-- Rule-Based NLP: bracket pairs = rules. One holds the term it matched (violet bar); the rest are empty: the context is missed. -->
+<rect width="900" height="900" fill="#21154a"/>
+<polygon points="124.0,252.0 198.0,161.0 229.0,186.0 175.0,252.0 229.0,320.0 198.0,344.0" fill="#4d446e"/>
+<polygon points="433.0,252.0 359.0,161.0 328.0,186.0 382.0,252.0 328.0,320.0 359.0,344.0" fill="#4d446e"/>
+<polygon points="124.0,510.0 198.0,419.0 229.0,444.0 175.0,510.0 229.0,578.0 198.0,602.0" fill="#4d446e"/>
+<polygon points="433.0,510.0 359.0,419.0 328.0,444.0 382.0,510.0 328.0,578.0 359.0,602.0" fill="#4d446e"/>
+<polygon points="465.0,382.0 539.0,291.0 570.0,316.0 516.0,382.0 570.0,450.0 539.0,474.0" fill="#4d446e"/>
+<polygon points="774.0,382.0 700.0,291.0 669.0,316.0 723.0,382.0 669.0,450.0 700.0,474.0" fill="#4d446e"/>
+<polygon points="465.0,640.0 539.0,549.0 570.0,574.0 516.0,640.0 570.0,708.0 539.0,732.0" fill="#4d446e"/>
+<polygon points="774.0,640.0 700.0,549.0 669.0,574.0 723.0,640.0 669.0,708.0 700.0,732.0" fill="#4d446e"/>
+<rect x="-48.0" y="-15.0" width="96.0" height="30.0" fill="#ab9cff" transform="translate(278.0 252.0) rotate(0.0)"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+<!-- Agentic AI: the agent breaks a goal into sub-tasks, tasks and actions; one sub-task is planned wrong and every action under it inherits the error. -->
+<rect width="900" height="900" fill="#d6d1f1"/>
+<rect x="-48.0" y="-48.0" width="96.0" height="96.0" fill="#21154a" transform="translate(450.0 150.0) rotate(0.0)"/>
+<rect x="-38.0" y="-38.0" width="76.0" height="76.0" fill="#5e58e0" transform="translate(250.0 345.0) rotate(0.0)"/>
+<rect x="-38.0" y="-38.0" width="76.0" height="76.0" fill="#ab9cff" transform="translate(650.0 345.0) rotate(0.0)"/>
+<rect x="-29.0" y="-29.0" width="58.0" height="58.0" fill="#5e58e0" transform="translate(150.0 535.0) rotate(0.0)"/>
+<rect x="-29.0" y="-29.0" width="58.0" height="58.0" fill="#5e58e0" transform="translate(350.0 535.0) rotate(0.0)"/>
+<rect x="-29.0" y="-29.0" width="58.0" height="58.0" fill="#ab9cff" transform="translate(550.0 535.0) rotate(0.0)"/>
+<rect x="-29.0" y="-29.0" width="58.0" height="58.0" fill="#ab9cff" transform="translate(750.0 535.0) rotate(0.0)"/>
+<rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#5e58e0" transform="translate(100.0 720.0) rotate(0.0)"/>
+<rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#5e58e0" transform="translate(200.0 720.0) rotate(0.0)"/>
+<rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#5e58e0" transform="translate(300.0 720.0) rotate(0.0)"/>
+<rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#5e58e0" transform="translate(400.0 720.0) rotate(0.0)"/>
+<rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#ab9cff" transform="translate(500.0 720.0) rotate(0.0)"/>
+<rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#ab9cff" transform="translate(600.0 720.0) rotate(0.0)"/>
+<rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#ab9cff" transform="translate(700.0 720.0) rotate(0.0)"/>
+<rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#ab9cff" transform="translate(800.0 720.0) rotate(0.0)"/>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none">
+<!-- Agentic AI: the plan (violet, large nodes) is copied across every later step (white): one decision, good or bad, repeated at scale. -->
+<rect width="900" height="900" fill="#21154a"/>
+<line x1="150.0" y1="230.0" x2="300.0" y2="274.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="318.0" x2="300.0" y2="274.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="318.0" x2="300.0" y2="362.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="406.0" x2="300.0" y2="362.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="406.0" x2="300.0" y2="450.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="494.0" x2="300.0" y2="450.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="494.0" x2="300.0" y2="538.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="582.0" x2="300.0" y2="538.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="582.0" x2="300.0" y2="626.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="150.0" y1="670.0" x2="300.0" y2="626.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="274.0" x2="450.0" y2="230.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="274.0" x2="450.0" y2="318.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="362.0" x2="450.0" y2="318.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="362.0" x2="450.0" y2="406.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="450.0" x2="450.0" y2="406.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="450.0" x2="450.0" y2="494.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="538.0" x2="450.0" y2="494.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="538.0" x2="450.0" y2="582.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="626.0" x2="450.0" y2="582.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="300.0" y1="626.0" x2="450.0" y2="670.0" stroke="#ab9cff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="230.0" x2="600.0" y2="274.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="318.0" x2="600.0" y2="274.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="318.0" x2="600.0" y2="362.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="406.0" x2="600.0" y2="362.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="406.0" x2="600.0" y2="450.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="494.0" x2="600.0" y2="450.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="494.0" x2="600.0" y2="538.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="582.0" x2="600.0" y2="538.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="582.0" x2="600.0" y2="626.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="450.0" y1="670.0" x2="600.0" y2="626.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="274.0" x2="750.0" y2="230.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="274.0" x2="750.0" y2="318.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="362.0" x2="750.0" y2="318.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="362.0" x2="750.0" y2="406.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="450.0" x2="750.0" y2="406.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="450.0" x2="750.0" y2="494.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="538.0" x2="750.0" y2="494.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="538.0" x2="750.0" y2="582.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="626.0" x2="750.0" y2="582.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<line x1="600.0" y1="626.0" x2="750.0" y2="670.0" stroke="#ffffff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<circle cx="150.0" cy="230.0" r="8" fill="#ab9cff"/>
+<circle cx="150.0" cy="318.0" r="8" fill="#ab9cff"/>
+<circle cx="150.0" cy="406.0" r="8" fill="#ab9cff"/>
+<circle cx="150.0" cy="494.0" r="8" fill="#ab9cff"/>
+<circle cx="150.0" cy="582.0" r="8" fill="#ab9cff"/>
+<circle cx="150.0" cy="670.0" r="8" fill="#ab9cff"/>
+<circle cx="300.0" cy="274.0" r="14" fill="#ab9cff"/>
+<circle cx="300.0" cy="362.0" r="14" fill="#ab9cff"/>
+<circle cx="300.0" cy="450.0" r="14" fill="#ab9cff"/>
+<circle cx="300.0" cy="538.0" r="14" fill="#ab9cff"/>
+<circle cx="300.0" cy="626.0" r="14" fill="#ab9cff"/>
+<circle cx="450.0" cy="230.0" r="8" fill="#ffffff"/>
+<circle cx="450.0" cy="318.0" r="8" fill="#ffffff"/>
+<circle cx="450.0" cy="406.0" r="8" fill="#ffffff"/>
+<circle cx="450.0" cy="494.0" r="8" fill="#ffffff"/>
+<circle cx="450.0" cy="582.0" r="8" fill="#ffffff"/>
+<circle cx="450.0" cy="670.0" r="8" fill="#ffffff"/>
+<circle cx="600.0" cy="274.0" r="8" fill="#ffffff"/>
+<circle cx="600.0" cy="362.0" r="8" fill="#ffffff"/>
+<circle cx="600.0" cy="450.0" r="8" fill="#ffffff"/>
+<circle cx="600.0" cy="538.0" r="8" fill="#ffffff"/>
+<circle cx="600.0" cy="626.0" r="8" fill="#ffffff"/>
+<circle cx="750.0" cy="230.0" r="8" fill="#ffffff"/>
+<circle cx="750.0" cy="318.0" r="8" fill="#ffffff"/>
+<circle cx="750.0" cy="406.0" r="8" fill="#ffffff"/>
+<circle cx="750.0" cy="494.0" r="8" fill="#ffffff"/>
+<circle cx="750.0" cy="582.0" r="8" fill="#ffffff"/>
+<circle cx="750.0" cy="670.0" r="8" fill="#ffffff"/>
+</svg>

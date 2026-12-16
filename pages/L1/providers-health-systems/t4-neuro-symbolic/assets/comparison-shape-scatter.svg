@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+<!-- Generative AI: bars arranged like one form but none touch: it reads as complete, yet nothing supports it. -->
+<rect width="900" height="900" fill="#e7e4f7"/>
+<rect x="-84.0" y="-31.5" width="168.0" height="63.0" fill="#ab9cff" transform="translate(233.7 325.4) rotate(90.0)"/>
+<rect x="-84.0" y="-31.5" width="168.0" height="63.0" fill="#ab9cff" transform="translate(350.6 298.8) rotate(-35.0)"/>
+<rect x="-84.0" y="-31.5" width="168.0" height="63.0" fill="#ab9cff" transform="translate(573.9 233.7) rotate(0.0)"/>
+<rect x="-84.0" y="-31.5" width="168.0" height="63.0" fill="#ab9cff" transform="translate(600.5 350.6) rotate(55.0)"/>
+<rect x="-84.0" y="-31.5" width="168.0" height="63.0" fill="#ab9cff" transform="translate(666.3 573.2) rotate(90.0)"/>
+<rect x="-84.0" y="-31.5" width="168.0" height="63.0" fill="#ab9cff" transform="translate(549.4 600.5) rotate(-35.0)"/>
+<rect x="-84.0" y="-31.5" width="168.0" height="63.0" fill="#ab9cff" transform="translate(326.1 665.6) rotate(0.0)"/>
+<rect x="-84.0" y="-31.5" width="168.0" height="63.0" fill="#ab9cff" transform="translate(299.5 548.7) rotate(55.0)"/>
+</svg>

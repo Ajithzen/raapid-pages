@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+<!-- RAAPID Neuro-Symbolic AI: separate checks turning round one centre; the green square is the validated result they all align on. -->
+<rect width="900" height="900" fill="#21154a"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(450.0 205.0) rotate(24.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(594.0 251.8) rotate(60.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(683.0 374.3) rotate(96.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(683.0 525.7) rotate(132.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(594.0 648.2) rotate(168.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(450.0 695.0) rotate(204.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(306.0 648.2) rotate(240.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(217.0 525.7) rotate(276.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(217.0 374.3) rotate(312.0)"/>
+<rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(306.0 251.8) rotate(348.0)"/>
+<rect x="-17.0" y="-17.0" width="34.0" height="34.0" fill="#cede00" transform="translate(450.0 450.0) rotate(0.0)"/>
+</svg>

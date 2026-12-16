@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical Intelligence Platform — RAAPID</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/t4-clinical-intelligence-platform.css?v=20261217c">
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What Is a Clinical Intelligence Platform?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A clinical intelligence platform reads clinical data, such as charts, notes, labs and claims, and turns it into evidence-backed recommendations for teams to review. RAAPID's clinical intelligence platform runs risk adjustment, revenue cycle coding, clinical documentation integrity and payment integrity workflows for health plans and providers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What Is Neuro-Symbolic AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Neuro-Symbolic AI combines neural models, which understand language and context, with symbolic reasoning, which applies explicit knowledge and rules. RAAPID uses neural models to read the chart, then applies deterministic checks against a clinical knowledge graph, coding rules and your policies."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How Is Neuro-Symbolic AI Different From NLP, Generative AI and Agentic AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Each method has limits on its own. Rule-based NLP matches terms but can miss context. Generative AI reads context but can produce unsupported answers. Agentic AI automates steps but can repeat errors at scale. RAAPID's Neuro-Symbolic AI uses agents and language models to find candidates, then checks each one against explicit rules, so recommendations do not rely on model probability alone and are traceable to their evidence."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What Does Document AI Do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Clinical data arrives in many formats, from scanned or skewed pages to structured feeds. RAAPID's Document AI normalizes and harmonizes this data and extracts usable text from medical records, so the Neuro-Symbolic AI works from clean, consistent inputs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Workflows Does RAAPID's Platform Support?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For health plans: prospective risk adjustment with provider networks, retrospective risk adjustment, RADV audit readiness and payment integrity. For providers: prospective risk adjustment, from pre-visit suspecting to concurrent CDI and coding, plus medical coding and clinical documentation integrity. Coding services, delivered by onshore, offshore or hybrid teams, are available for both."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can We Use RAAPID's AI Inside Our Own Applications?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. RAAPID's platform is built API-first, so you can embed its clinical intelligence in your own applications and workflows as AI as a service. Your teams can also work directly in RAAPID's workflows, or RAAPID's experts can deliver the work on the platform."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can RAAPID's Platform Follow Our Own Guidelines?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Your organization's policies and guidelines are configured into the platform's checks and updated as they change."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How Accurate Is RAAPID's AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In retrospective risk adjustment, RAAPID's AI reaches 92% accuracy before human review, and final coding accuracy after coder and quality review is 98%+. Accuracy for other workflows is measured against your baseline during the program."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where Is RAAPID's Platform Deployed, and How Is Data Protected?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can use RAAPID's hosted application or deploy the platform in your own Microsoft Azure, AWS or Google Cloud environment, where protected health information stays within your security perimeter. RAAPID is HITRUST r2 certified, SOC 2 Type II and HIPAA compliant."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Our Data Used to Train RAAPID's Models?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Your data is not used to train RAAPID's models."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body class="rb-white">
+
+<header class="site-header">
+  <div class="container">
+    <!-- Row 1: utility links -->
+    <div class="header-top">
+      <div class="utility">
+        <form class="util-search" role="search" action="#">   <!-- search opens inside the indigo strip -->
+          <label class="sr-only" for="site-search">Search RAAPID</label>
+          <input id="site-search" class="util-search-input t-link-xs-regular" type="search" name="q" placeholder="Search RAAPID" autocomplete="off" tabindex="-1">
+          <button type="button" class="search-link search-toggle" aria-label="Open search" aria-expanded="false" aria-controls="site-search">
+            <svg class="icon-search" viewBox="0 0 33.2308 33.2308" fill="none" aria-hidden="true"><path d="M13.9145 23.0533C18.9616 23.0533 23.053 18.9619 23.053 13.9148C23.053 8.86779 18.9616 4.77637 13.9145 4.77637C8.86749 4.77637 4.77607 8.86779 4.77607 13.9148C4.77607 18.9619 8.86749 23.0533 13.9145 23.0533Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20.7688 20.7691L29.0765 29.0768" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </form>
+        <a href="#" class="text-link t-link-xs-regular">Customer Login</a>
+        <a href="#" class="text-link t-link-xs-regular">Contact</a>
+      </div>
+    </div>
+
+    <!-- Row 2: logo · primary menu · search + demo -->
+    <div class="header-nav">
+      <a href="#" class="brand" aria-label="RAAPID home"><img class="logo" src="assets/raapid-logo.svg" alt="RAAPID"></a>
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+
+        <!-- HEALTH PLANS -->
+        <div class="nav-item">
+          <button class="nav-trigger t-link-s-regular" type="button" aria-expanded="false" aria-controls="mega-hp">Health Plans<i class="chev" aria-hidden="true"></i></button>
+          <div class="mega" id="mega-hp" hidden>
+            <div class="mega-intro">
+              <p class="mega-title t-link-xs-bold-upper">Health Plans</p>
+              <p class="mega-desc t-body-s-regular">Protect revenue and reimbursement with clinically defensible decisions.</p>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Risk Adjustment</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon-health-plan-Risk-Adjustment.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Retrospective Risk Adjustment <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Find missed and unsupported conditions across member charts.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon--health-plan-RADV-Audit-Readiness.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">RADV &amp; Audit Readiness <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Support submitted diagnoses with traceable clinical evidence and prepare for audit.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Pre-Payment Validation</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon--health-plan-Payment-Integrity.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Payment Integrity <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Validate claims against clinical evidence before payment.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Coding Services</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon--health-plan-Coding-Services.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding Services <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Expert coding services supporting risk adjustment workflows.</span></span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROVIDERS & HEALTH SYSTEMS -->
+        <div class="nav-item">
+          <button class="nav-trigger t-link-s-regular" type="button" aria-expanded="false" aria-controls="mega-pr">Providers &amp; Health Systems<i class="chev" aria-hidden="true"></i></button>
+          <div class="mega" id="mega-pr" hidden>
+            <div class="mega-intro">
+              <p class="mega-title t-link-xs-bold-upper">Providers &amp; Health Systems</p>
+              <p class="mega-desc t-body-s-regular">Improve documentation, coding and reimbursement across the clinical workflow.</p>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Risk Adjustment</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon-providers-health-systems-Risk-Adjustment.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Prospective Risk Adjustment <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Surface clinically supported conditions before and around the patient encounter.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Mid Revenue Cycle</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon-providers-health-systems-Clinical-Documentation-Improvement.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Clinical Documentation Improvement <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Identify and resolve documentation gaps while the patient is still in care.</span></span></a></li>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon-providers-health-systems-medical-coding.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">AI-assisted coding your coders can review and verify.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Coding Services</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon-providers-health-systems-Coding-Services.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Medical Coding Services <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Expert coding services supporting mid-revenue-cycle coding workflows.</span></span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- PLATFORM -->
+        <div class="nav-item">
+          <button class="nav-trigger t-link-s-regular" type="button" aria-expanded="false" aria-controls="mega-pl">Platform<i class="chev" aria-hidden="true"></i></button>
+          <div class="mega" id="mega-pl" hidden>
+            <div class="mega-intro">
+              <p class="mega-title t-link-xs-bold-upper">Platform</p>
+              <p class="mega-desc t-body-s-regular">One clinical intelligence platform across specialized revenue and reimbursement workflows.</p>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Platform</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon-platform-Raapid-AIDE.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">RAAPID Platform <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">The AI-native decision engine powered by Neuro-Symbolic AI.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Build on RAAPID</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon-platform-Build-on-RAAPID.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">AI-as-a-Service <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">Embed RAAPID’s clinical intelligence into your own workflows and solutions.</span></span></a></li>
+              </ul>
+            </div>
+            <div class="mega-group">
+              <p class="mega-label t-eyebrow">Secure on RAAPID</p>
+              <ul>
+                <li><a href="#" class="mega-link"><img class="mega-icon" src="assets/icons-893745/icon-platform-security-and-trust.png" alt="" width="44" height="44"><span><span class="mega-link-title t-link-s-medium">Security &amp; Trust <img src="assets/arrow-right.svg" alt=""></span><span class="mega-link-desc t-body-xs-regular">State-of-the-art security measures for patient data protection &amp; confidentiality.</span></span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSIGHTS / RAAPID LABS (plain links) -->
+        <div class="nav-item"><a href="#" class="nav-trigger t-link-s-regular">Insights</a></div>
+        <div class="nav-item"><a href="#labs-title" class="nav-trigger t-link-s-regular">RAAPID Labs</a></div>
+
+        <!-- ABOUT -->
+        <div class="nav-item">
+          <button class="nav-trigger t-link-s-regular" type="button" aria-expanded="false" aria-controls="mega-ab">About<i class="chev" aria-hidden="true"></i></button>
+          <div class="mega mega-about" id="mega-ab" hidden>
+            <div class="mega-intro">
+              <p class="mega-title t-link-xs-bold-upper">About</p>
+              <p class="mega-desc t-body-s-regular">The people, partners and purpose behind RAAPID.</p>
+            </div>
+            <div class="mega-group mega-about-list">
+              <ul>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="assets/icons-893745/icon-about-us-Our-Story.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Our Story</span><img src="assets/arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="assets/icons-893745/icon-about-us-Leadership.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Leadership</span><img src="assets/arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="assets/icons-893745/icon-about-us-Our-Partners-and-Sponsors.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Our Partners</span><img src="assets/arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="assets/icons-893745/icon-about-us-Careers.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Careers</span><img src="assets/arrow-right.svg" alt=""></a></li>
+                <li><a href="#" class="mega-link mega-link-row"><img class="mega-icon" src="assets/icons-893745/icon-about-us-Schedule-a-demo.png" alt="" width="44" height="44"><span class="mega-link-title t-link-s-medium">Request a Demo</span><img src="assets/arrow-right.svg" alt=""></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="nav-demo">
+          <a href="#" class="rb rb-primary">
+            <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
+            <span class="t-link-s-medium">Request a Demo</span>
+          </a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a href="#" class="rb rb-primary rb-compact" aria-label="Request a Demo">
+          <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
+          <span class="label t-link-s-medium">Request a Demo</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<main class="t3 t4">
+
+  <!-- ---------- 3 · Neuro-Symbolic AI (comparison graphic + animation: grey placeholder until approved) ---------- -->
+  <section class="container hiw pf-nsai is-v rb-white x-done" data-l="8" data-img-opt="1" aria-labelledby="nsai-title">
+    <header class="platform-head">
+      <h2 id="nsai-title" class="t-h1-light split-head">Why RAAPID's <span class="t-h1-bold">Neuro-Symbolic AI</span> Delivers Defensible Decisions.</h2>
+    </header>
+    <!-- Option 3 = D (pricing-plan reference, 15 Dec 2026): Midnight panel, outline cards, RAAPID filled -->
+    <div class="nd-wrap nd-dark">
+      <div class="row nd-cards">
+        <article class="nd-card col-12 col-md-6 col-xl-3">
+          <h3 class="nd-name t-link-xs-bold-upper">Rule-Based NLP</h3>
+          <p class="nd-val t-h1-light">60–65%<sup>*</sup></p>
+          <p class="nd-lab t-body-xs-regular">AI accuracy before human validation</p>
+          <div class="nd-low">
+            <h4 class="nd-t t-link-s-medium">Finds Terms and Patterns</h4>
+            <p class="nd-d t-body-xs-regular">Matches defined terms and patterns in clinical documentation.</p>
+            <p class="nd-limit t-body-xs-regular">Misses Context</p>
+          </div>
+        </article>
+        <article class="nd-card col-12 col-md-6 col-xl-3">
+          <h3 class="nd-name t-link-xs-bold-upper">Generative AI</h3>
+          <p class="nd-val t-h1-light">70–72%<sup>*</sup></p>
+          <p class="nd-lab t-body-xs-regular">AI accuracy before human validation</p>
+          <div class="nd-low">
+            <h4 class="nd-t t-link-s-medium">Interprets Clinical Language</h4>
+            <p class="nd-d t-body-xs-regular">Reads and generates clinical text using learned patterns.</p>
+            <p class="nd-limit t-body-xs-regular">Can Produce Unsupported Outputs</p>
+          </div>
+        </article>
+        <article class="nd-card col-12 col-md-6 col-xl-3">
+          <h3 class="nd-name t-link-xs-bold-upper">Agentic AI</h3>
+          <p class="nd-val t-h1-light">77–82%<sup>*</sup></p>
+          <p class="nd-lab t-body-xs-regular">AI accuracy before human validation</p>
+          <div class="nd-low">
+            <h4 class="nd-t t-link-s-medium">Coordinates Tasks and Tools</h4>
+            <p class="nd-d t-body-xs-regular">Plans and executes workflow steps using models and tools.</p>
+            <p class="nd-limit t-body-xs-regular">Can Repeat Errors at Scale</p>
+          </div>
+        </article>
+        <article class="nd-card nd-card--r col-12 col-md-6 col-xl-3">
+          <h3 class="nd-name t-link-xs-bold-upper">RAAPID's Neuro-Symbolic&nbsp;AI</h3>
+          <p class="nd-val t-h1-light">92%<sup>*</sup></p>
+          <p class="nd-lab t-body-xs-regular">AI accuracy before human review in retrospective risk adjustment</p>
+          <div class="nd-low">
+            <h4 class="nd-t t-link-s-medium">Reasons, Validates and Explains</h4>
+            <p class="nd-d t-body-xs-regular">Neural reading of clinical context, checked deterministically against a knowledge graph, coding rules and your policies.</p>
+            <h4 class="nd-t t-link-s-medium">Traceable to Evidence</h4>
+            <p class="nd-d t-body-xs-regular">Every recommendation traced to its evidence.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <!-- Option 2 = G (15 Dec 2026, v2): option E exactly (grey band kept, description + limitation combined) without images; RAAPID card in RAAPID Violet with a Signal Green 92%: Midnight panel, framed white cards, grey band, image at the bottom (images are placeholders from assets) -->
+    <div class="ne-wrap ne-g">
+      <div class="row ne-cards">
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Rule-Based NLP</h3>
+            <p class="ne-val"><span class="t-h2-light">60–65%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Finds Terms and Patterns</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Matches defined terms and patterns in clinical documentation.</p><p class="ne-limit t-body-xs-regular">Misses Context</p></div>
+        </div></article>
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Generative AI</h3>
+            <p class="ne-val"><span class="t-h2-light">70–72%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Interprets Clinical Language</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Reads and generates clinical text using learned patterns.</p><p class="ne-limit t-body-xs-regular">Can Produce Unsupported Outputs</p></div>
+        </div></article>
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Agentic AI</h3>
+            <p class="ne-val"><span class="t-h2-light">77–82%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Coordinates Tasks and Tools</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Plans and executes workflow steps using models and tools.</p><p class="ne-limit t-body-xs-regular">Can Repeat Errors at Scale</p></div>
+        </div></article>
+        <article class="ne-card ne-card--r col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">RAAPID's Neuro-Symbolic&nbsp;AI</h3>
+            <p class="ne-val"><span class="t-h2-light">92%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human review in retrospective risk adjustment</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Reasons, Validates and Explains</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Neural reading of clinical context, checked deterministically against a knowledge graph, coding rules and your policies.</p><p class="ne-limit t-body-xs-regular"><strong>Traceable to Evidence.</strong> Every recommendation traced to its evidence.</p></div>
+        </div></article>
+      </div>
+    </div>
+    <!-- Option 1 = H (15 Dec 2026): option G with the 4 images at the bottom; RAAPID card white, 92% in RAAPID Violet. Based on G v2: option E exactly (grey band kept, description + limitation combined) without images; RAAPID card in RAAPID Violet with a Signal Green 92%: Midnight panel, framed white cards, grey band, image at the bottom (images are placeholders from assets) -->
+    <div class="ne-wrap ne-h">
+      <div class="row ne-cards">
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Rule-Based NLP</h3>
+            <p class="ne-val"><span class="t-h2-light">60–65%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Finds Terms and Patterns</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Matches defined terms and patterns in clinical documentation.</p><p class="ne-limit t-body-xs-regular">Misses Context</p></div>
+          <div class="ne-img" style="background-image:url('assets/img-sol-medical-coding-services-v4.webp')" aria-hidden="true"></div>
+        </div></article>
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Generative AI</h3>
+            <p class="ne-val"><span class="t-h2-light">70–72%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Interprets Clinical Language</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Reads and generates clinical text using learned patterns.</p><p class="ne-limit t-body-xs-regular">Can Produce Unsupported Outputs</p></div>
+          <div class="ne-img" style="background-image:url('assets/img-sol-cdi-v4.webp')" aria-hidden="true"></div>
+        </div></article>
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Agentic AI</h3>
+            <p class="ne-val"><span class="t-h2-light">77–82%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Coordinates Tasks and Tools</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Plans and executes workflow steps using models and tools.</p><p class="ne-limit t-body-xs-regular">Can Repeat Errors at Scale</p></div>
+          <div class="ne-img" style="background-image:url('assets/img-sol-prospective-risk-adjustment-v4.webp')" aria-hidden="true"></div>
+        </div></article>
+        <article class="ne-card ne-card--r col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">RAAPID's Neuro-Symbolic&nbsp;AI</h3>
+            <p class="ne-val"><span class="t-h2-light">92%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human review in retrospective risk adjustment</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Reasons, Validates and Explains</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Neural reading of clinical context, checked deterministically against a knowledge graph, coding rules and your policies.</p><p class="ne-limit t-body-xs-regular"><strong>Traceable to Evidence.</strong> Every recommendation traced to its evidence.</p></div>
+          <div class="ne-img" style="background-image:url('assets/img-sol-medical-coding-v3.webp')" aria-hidden="true"></div>
+        </div></article>
+      </div>
+    </div>
+    <!-- Option 4 = option 1 with the full animation brief (15 Dec 2026): ~4.6 s, one card at a time left to right, then the band and footnote. Copy of H: option G with the 4 images at the bottom; RAAPID card white, 92% in RAAPID Violet. Based on G v2: option E exactly (grey band kept, description + limitation combined) without images; RAAPID card in RAAPID Violet with a Signal Green 92%: Midnight panel, framed white cards, grey band, image at the bottom (images are placeholders from assets) -->
+    <div class="ne-wrap ne-h ne-x">
+      <div class="ne-x-rail" aria-hidden="true"><span></span></div>
+      <div class="row ne-cards">
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Rule-Based NLP</h3>
+            <p class="ne-val"><span class="t-h2-light">60–65%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Finds Terms and Patterns</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Matches defined terms and patterns in clinical documentation.</p><p class="ne-limit t-body-xs-regular">Misses Context</p></div>
+          <div class="ne-img" style="background-image:url('assets/img-sol-medical-coding-services-v4.webp')" aria-hidden="true"></div>
+        </div></article>
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Generative AI</h3>
+            <p class="ne-val"><span class="t-h2-light">70–72%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Interprets Clinical Language</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Reads and generates clinical text using learned patterns.</p><p class="ne-limit t-body-xs-regular">Can Produce Unsupported Outputs</p></div>
+          <div class="ne-img" style="background-image:url('assets/img-sol-cdi-v4.webp')" aria-hidden="true"></div>
+        </div></article>
+        <article class="ne-card col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">Agentic AI</h3>
+            <p class="ne-val"><span class="t-h2-light">77–82%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human validation</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Coordinates Tasks and Tools</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Plans and executes workflow steps using models and tools.</p><p class="ne-limit t-body-xs-regular">Can Repeat Errors at Scale</p></div>
+          <div class="ne-img" style="background-image:url('assets/img-sol-prospective-risk-adjustment-v4.webp')" aria-hidden="true"></div>
+        </div></article>
+        <article class="ne-card ne-card--r col-12 col-md-6 col-xl-3"><div class="ne-in">
+          <div class="ne-head">
+            <h3 class="ne-name t-body-m-bold">RAAPID's Neuro-Symbolic&nbsp;AI</h3>
+            <p class="ne-val"><span class="t-h2-light">92%<sup>*</sup></span></p>
+            <p class="ne-lab t-body-xs-regular">AI accuracy before human review in retrospective risk adjustment</p>
+          </div>
+          <p class="ne-band t-link-s-medium">Reasons, Validates and Explains</p>
+          <div class="ne-list"><p class="ne-d t-body-xs-regular">Neural reading of clinical context, checked deterministically against a knowledge graph, coding rules and your policies.</p><p class="ne-limit t-body-xs-regular"><strong>Traceable to Evidence.</strong> Every recommendation traced to its evidence.</p></div>
+          <div class="ne-img" style="background-image:url('assets/img-sol-medical-coding-v3.webp')" aria-hidden="true"></div>
+        </div></article>
+      </div>
+    </div>
+    <!-- Option 5 = option 4 with simple vector art instead of the photos (15 Dec 2026); labels are words from each card text. Option 4 (15 Dec 2026): ~4.6 s, one card at a time left to right, then the band and footnote. Copy of H: option G with the 4 images at the bottom; RAAPID card white, 92% in RAAPID Violet. Based on G v2: option E exactly (grey band kept, description + limitation combined) without images; RAAPID card in RAAPID Violet with a Signal Green 92%: Midnight panel, framed white cards, grey band, image at the bottom (images are placeholders from assets) -->
+        <!-- Option B, layout 8 (15 Dec 2026, base: Stripe bento grid): three small cards on top, RAAPID as the wide card below with a turning dot globe
+         (a knowledge graph on a sphere, verified nodes in Signal Green). Each card: title + one line, a dot-field visual, the figure and the catch at the foot.
+         16 Dec 2026: the three small cards now carry an isometric illustration at the bottom (in place of the dot fields). -->
+    <div class="b8-wrap">
+      <!-- Preview only (not part of the design): imagery options for this section; sets are listed in the T4 script (IMG_OPTS) -->
+      <nav class="img-opts" aria-label="Imagery options (preview only)"><button type="button" data-opt="1" aria-label="Imagery option 1" aria-pressed="true">Opt 1</button><button type="button" data-opt="2" aria-label="Imagery option 2" aria-pressed="false">Opt 2</button><button type="button" data-opt="3" aria-label="Imagery option 3" aria-pressed="false">Opt 3</button><button type="button" data-opt="4" aria-label="Imagery option 4" aria-pressed="false">Opt 4</button></nav>
+      <div class="b8-grid">
+        <article class="b8-card" style="--i:0">
+          <div class="b8-top"><h3 class="b8-name t-h3-light">Rule&#8209;Based NLP</h3><div class="b8-fig"><p class="b8-val t-h2-light">60–65%<sup>*</sup></p><p class="b8-lab t-body-xs-regular">AI accuracy before human validation</p></div></div>
+          <canvas class="b8-art" data-art="nlp" aria-hidden="true"></canvas>
+          <p class="b8-t b8-t--below t-body-xs-regular"><strong>Finds Terms and Patterns.</strong> Matches defined terms and patterns in clinical documentation.</p>
+          <div class="b8-foot"><p class="b8-lim t-body-xs-regular"><svg class="b8-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 5.5v5.5M10 13.6v.9"/></svg><span>Misses Context</span></p></div>
+          <div class="b8-pic" aria-hidden="true"><img data-img="nlp" src="assets/img-t4-card-nlp.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="b8-card" style="--i:1">
+          <div class="b8-top"><h3 class="b8-name t-h3-light">Generative AI</h3><div class="b8-fig"><p class="b8-val t-h2-light">70–72%<sup>*</sup></p><p class="b8-lab t-body-xs-regular">AI accuracy before human validation</p></div></div>
+          <canvas class="b8-art" data-art="gen" aria-hidden="true"></canvas>
+          <p class="b8-t b8-t--below t-body-xs-regular"><strong>Interprets Clinical Language.</strong> Reads and generates clinical text using learned patterns.</p>
+          <div class="b8-foot"><p class="b8-lim t-body-xs-regular"><svg class="b8-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 5.5v5.5M10 13.6v.9"/></svg><span>Can Produce Unsupported Outputs</span></p></div>
+          <div class="b8-pic b8-pic--pad" aria-hidden="true"><img data-img="gen" src="assets/img-t4-card-gen.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="b8-card" style="--i:2">
+          <div class="b8-top"><h3 class="b8-name t-h3-light">Agentic AI</h3><div class="b8-fig"><p class="b8-val t-h2-light">77–82%<sup>*</sup></p><p class="b8-lab t-body-xs-regular">AI accuracy before human validation</p></div></div>
+          <canvas class="b8-art" data-art="agt" aria-hidden="true"></canvas>
+          <p class="b8-t b8-t--below t-body-xs-regular"><strong>Coordinates Tasks and Tools.</strong> Plans and executes workflow steps using models and tools.</p>
+          <div class="b8-foot"><p class="b8-lim t-body-xs-regular"><svg class="b8-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 5.5v5.5M10 13.6v.9"/></svg><span>Can Repeat Errors at Scale</span></p></div>
+          <div class="b8-pic" aria-hidden="true"><img data-img="agt" src="assets/img-t4-card-agt.jpg?v=2" alt="" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="b8-card b8-card--r" style="--i:3">
+          <div class="b8-copy">
+            <h3 class="b8-name t-h3-light">RAAPID's Neuro-Symbolic&nbsp;AI</h3>
+            <div class="b8-foot"><div><p class="b8-val t-display-m">92%<sup>*</sup></p><p class="b8-lab t-body-xs-regular">AI accuracy before human review in retrospective risk adjustment</p></div></div>
+            <p class="b8-t t-body-s-regular"><strong>Reasons, Validates and Explains.</strong> Neural reading of clinical context, checked deterministically against a knowledge graph, coding rules and your policies.</p>
+            <p class="b8-lim t-body-s-regular"><svg class="b8-ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10.2l2.6 2.6 5-5.4"/></svg><span><strong>Traceable to Evidence.</strong> Every recommendation traced to its evidence.</span></p>
+          </div>
+          <canvas class="b8-art b8-globe" data-art="rap3" aria-hidden="true"></canvas>
+          <div class="b8-hero" aria-hidden="true"><img data-img="raapid" src="assets/img-t4-card-raapid.webp?v=4" alt="" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+    <p class="pf-note t-body-xs-regular">* AI coding accuracy before human validation. Figures are from RAAPID's benchmarking analysis.</p>
+  </section>
+
+</main>
+
+
+<!-- ---------- Footer (navy + violet glow) ---------- -->
+<footer class="site-footer site-footer--form rb-navy">
+<div class="container">
+  <div class="footer-top">
+    <!-- Footer 2 (inner pages): copy left, form right, in place of the Footer 1 headline + CTA -->
+    <div class="footer-form row" id="request-demo">
+      <div class="df-tubes" aria-hidden="true"></div>
+      <div class="df-copy col-12 col-lg-6">
+        <h2 id="demo-title" class="t-h1-light split-head">See RAAPID in <span class="t-h1-bold">Action.</span></h2>
+        <p class="df-lede t-body-s-regular">Tell us about your goals, and we'll show you how RAAPID's clinical intelligence platform can help.</p>
+      </div>
+      <form class="demo-form df-form col-12 col-lg-5 offset-lg-7" aria-labelledby="demo-title" action="#" method="post">
+        <div class="ff-grid">
+          <div class="ff"><label for="ff-first" class="t-link-xs-medium">First name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-first" name="first_name" class="ff-input t-body-s-regular" placeholder=" " type="text" autocomplete="given-name" required></div>
+          <div class="ff"><label for="ff-last" class="t-link-xs-medium">Last name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-last" name="last_name" class="ff-input t-body-s-regular" placeholder=" " type="text" autocomplete="family-name" required></div>
+          <div class="ff"><label for="ff-email" class="t-link-xs-medium">Business email<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-email" name="email" class="ff-input t-body-s-regular" placeholder=" " type="email" autocomplete="work email" required></div>
+          <div class="ff"><label for="ff-org" class="t-link-xs-medium">Organization name<span class="ff-req" aria-hidden="true">*</span></label><input id="ff-org" name="organization" class="ff-input t-body-s-regular" placeholder=" " type="text" autocomplete="organization" required></div>
+          <div class="ff ff--full"><label for="ff-phone" class="t-link-xs-medium">Phone (optional)</label><input id="ff-phone" name="phone" class="ff-input t-body-s-regular" placeholder=" " type="tel" autocomplete="tel"></div>
+          <div class="ff ff--full"><label for="ff-help" class="t-link-xs-medium">How can we help you?</label><textarea id="ff-help" name="message" class="ff-input t-body-s-regular" placeholder=" " rows="3"></textarea></div>
+        </div>
+        <!-- Privacy Policy URL to be supplied -->
+        <p class="ff-consent t-body-xs-regular">By submitting this form, you agree that RAAPID may contact you about your request and process your information as described in our <a href="#">Privacy Policy</a>.</p>
+        <button type="submit" class="rb rb-primary">
+          <svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg>
+          <span class="t-link-s-medium">Request a Demo</span>
+        </button>
+      </form>
+    </div>
+    <div class="footer-links row">
+      <nav class="col-12 col-md-4 col-xl-2 footer-col is-acc" aria-label="Health Plans">
+        <p class="footer-head t-link-s-medium"><button class="footer-toggle" type="button">Health Plans<i class="chev" aria-hidden="true"></i></button></p>
+        <ul>
+          <li><a href="#" class="t-link-xs-medium">Retrospective Risk Adjustment</a></li>
+          <li><a href="#" class="t-link-xs-medium">RADV &amp; Audit Readiness</a></li>
+          <li><a href="#" class="t-link-xs-medium">Payment Integrity</a></li>
+          <li><a href="#" class="t-link-xs-medium">Medical Coding Services</a></li>
+        </ul>
+      </nav>
+      <nav class="col-12 col-md-4 col-xl-2 footer-col is-acc" aria-label="Providers and Health Systems">
+        <p class="footer-head t-link-s-medium"><button class="footer-toggle" type="button">Providers &amp; Health Systems<i class="chev" aria-hidden="true"></i></button></p>
+        <ul>
+          <li><a href="#" class="t-link-xs-medium">Prospective Risk Adjustment</a></li>
+          <li><a href="#" class="t-link-xs-medium">Clinical Documentation Improvement</a></li>
+          <li><a href="#" class="t-link-xs-medium">Medical Coding</a></li>
+          <li><a href="#" class="t-link-xs-medium">Medical Coding Services</a></li>
+        </ul>
+      </nav>
+      <nav class="col-12 col-md-4 col-xl-2 footer-col is-acc" aria-label="Platform">
+        <p class="footer-head t-link-s-medium"><button class="footer-toggle" type="button">Platform<i class="chev" aria-hidden="true"></i></button></p>
+        <ul>
+          <li><a href="#" class="t-link-xs-medium">RAAPID Platform</a></li>
+          <li><a href="#" class="t-link-xs-medium">AI-as-a-Service</a></li>
+          <li><a href="#" class="t-link-xs-medium">Security &amp; Trust</a></li>
+        </ul>
+      </nav>
+      <nav class="col-12 col-md-4 col-xl-2 footer-col footer-col-pages" aria-label="Company pages">
+        <ul>
+          <li><a href="#" class="t-link-s-medium">Insights</a></li>
+          <li><a href="#" class="t-link-s-medium">RAAPID Labs</a></li>
+          <li><a href="#" class="t-link-s-medium">Customer Login</a></li>
+          <li><a href="#" class="t-link-s-medium">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="col-12 col-md-4 col-xl-2 footer-col is-acc" aria-label="About">
+        <p class="footer-head t-link-s-medium"><button class="footer-toggle" type="button">About<i class="chev" aria-hidden="true"></i></button></p>
+        <ul>
+          <li><a href="#" class="t-link-xs-medium">Our Story</a></li>
+          <li><a href="#" class="t-link-xs-medium">Leadership</a></li>
+          <li><a href="#" class="t-link-xs-medium">Our Partners</a></li>
+          <li><a href="#" class="t-link-xs-medium">Careers</a></li>
+          <li><a href="#" class="t-link-xs-medium">Request a Demo</a></li>
+        </ul>
+      </nav>
+      <div class="col-12 col-md-4 col-xl-2 footer-col footer-contact">
+        <p class="footer-head t-link-s-medium">Contact Us</p>
+        <ul>
+          <li><a href="tel:+15026653104" class="t-link-xs-medium">(US): (502) 665-3104</a></li>
+          <li><a href="mailto:info@raapidinc.com" class="t-link-xs-medium">info@raapidinc.com</a></li>
+          <li><a href="mailto:careers@raapidinc.com" class="t-link-xs-medium">careers@raapidinc.com</a></li>
+        </ul>
+        <ul class="social-list" aria-label="RAAPID on social media">
+          <li><a href="#" class="social-btn" aria-label="RAAPID on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3A1.96 1.96 0 1 0 5.25 6.92 1.96 1.96 0 0 0 5.25 3zM20.44 13.4c0-3.1-1.66-4.54-3.87-4.54-1.79 0-2.59.98-3.03 1.67V8.5h-3.38c.04.95 0 11.5 0 11.5h3.38v-6.42c0-.34.02-.69.13-.93.27-.69.9-1.4 1.95-1.4 1.38 0 1.93 1.05 1.93 2.59V20h3.38l-.49-6.6z" fill="currentColor"/></svg></a></li>
+          <li><a href="#" class="social-btn" aria-label="RAAPID on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.55V4.64A20.8 20.8 0 0 0 14.25 4.5c-2.25 0-3.79 1.37-3.79 3.89v2.17H7.93v2.94h2.53V21h3.04z" fill="currentColor"/></svg></a></li>
+          <li><a href="#" class="social-btn" aria-label="RAAPID on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.9" cy="7.1" r="1.1" fill="currentColor"/></svg></a></li>
+          <li><a href="#" class="social-btn" aria-label="RAAPID on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 8.2a2.5 2.5 0 0 0-1.76-1.77C17.88 6 12 6 12 6s-5.88 0-7.44.43A2.5 2.5 0 0 0 2.8 8.2 26 26 0 0 0 2.4 12a26 26 0 0 0 .4 3.8 2.5 2.5 0 0 0 1.76 1.77C6.12 18 12 18 12 18s5.88 0 7.44-.43a2.5 2.5 0 0 0 1.76-1.77 26 26 0 0 0 .4-3.8 26 26 0 0 0-.4-3.8zM10.1 14.6V9.4l4.6 2.6-4.6 2.6z" fill="currentColor"/></svg></a></li>
+          <li><a href="#" class="social-btn" aria-label="RAAPID on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.2 4h2.9l-6.34 7.25L21.2 20h-5.84l-4.57-5.98L5.56 20H2.65l6.78-7.75L2.3 4h5.99l4.13 5.46L17.2 4zm-1.02 14.26h1.6L7.4 5.66H5.68l10.5 12.6z" fill="currentColor"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="t-body-xs-regular">© 2026 RAAPID. All rights reserved.</p>
+    <ul class="footer-badges" aria-label="Security and compliance certifications">
+      <li class="badge-tall"><img src="assets/security-badges/badge-aicpa-soc.webp" alt="AICPA SOC" width="54" height="50" loading="lazy"></li>
+      <li class="badge-hipaa"><img src="assets/security-badges/badge-hipaa.webp" alt="HIPAA compliant" width="89" height="46" loading="lazy"></li>
+      <li class="badge-hitrust"><img src="assets/security-badges/badge-hitrust-r2.webp" alt="HITRUST r2 certified" width="121" height="38" loading="lazy"></li>
+      <li class="badge-tall"><img src="assets/security-badges/badge-soc2-type2.webp" alt="SOC 2 Type 2" width="43" height="50" loading="lazy"></li>
+    </ul>
+    <p class="footer-legal"><a href="#" class="t-link-xs-medium">Privacy Policy</a><a href="#" class="t-link-xs-medium">Terms of Service</a></p>
+  </div>
+</div>
+</footer>
+
+<!-- goals-preview-switch: TEMP preview, click the Buyer Goals image to cycle options 1-6 -->
+<script src="js/t4-clinical-intelligence-platform.js?v=20261217c"></script>
+</body>
+</html>
