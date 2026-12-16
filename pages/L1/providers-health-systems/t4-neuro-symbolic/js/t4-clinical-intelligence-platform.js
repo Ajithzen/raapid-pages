@@ -699,9 +699,9 @@ var IMG_OPTS = {
     if(set.mode!=='canvas') Object.keys(imgs).forEach(function(k){ var src=set[k]||base[k]; if(src && imgs[k].getAttribute('src')!==src) imgs[k].src=src; });
     sec.setAttribute('data-img-opt', n);
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.opt===String(n)); });
-    try { var u=new URL(location.href); if(String(n)==='1') u.searchParams.delete('img'); else u.searchParams.set('img',n); history.replaceState(null,'',u); } catch(e){} }
+    try { var u=new URL(location.href); if(String(n)==='2') u.searchParams.delete('img'); else u.searchParams.set('img',n); history.replaceState(null,'',u); } catch(e){} }
   btns.forEach(function(b){ b.addEventListener('click',function(){ pick(b.dataset.opt); }); });
-  var start=new URLSearchParams(location.search).get('img'); if(start && IMG_OPTS[start]) pick(start);
+  var start=new URLSearchParams(location.search).get('img'); pick(start && start!=='1' && IMG_OPTS[start] ? start : '2');   /* Opt 1 (dot visuals) dropped 16 Dec 2026: the section opens on Opt 2 */
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ nav.classList.toggle('is-in', es[0].isIntersecting); },{threshold:.12}).observe(sec); } else nav.classList.add('is-in'); })();
 
 ;
