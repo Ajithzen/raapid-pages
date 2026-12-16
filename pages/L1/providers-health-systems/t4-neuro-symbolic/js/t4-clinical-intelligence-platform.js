@@ -684,18 +684,18 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
 
 /* Preview only: imagery options for the L4 section. Add each new set here, keyed by card:
    nlp = Rule-Based NLP, gen = Generative AI, agt = Agentic AI, raapid = the dark RAAPID card.
-   A card left out of a set keeps its Option 1 image; a set with no images shows as "empty". */
+   A card left out of a set keeps its Option 3 (line art) image; a set with no images shows as "empty". */
 var IMG_OPTS = {
-  1: { nlp: 'assets/img-t4-card-nlp.jpg?v=2', gen: 'assets/img-t4-card-gen.jpg?v=2', agt: 'assets/img-t4-card-agt.jpg?v=2', raapid: 'assets/img-t4-card-raapid.webp?v=4' },
-  2: { nlp: 'assets/comparison-2d-rules.svg?v=5', gen: 'assets/comparison-2d-rings.svg?v=4', agt: 'assets/comparison-2d-lattice.svg?v=4', raapid: 'assets/comparison-2d-bowtie.svg?v=5' }, /* 2D line style v2, from the 4 references (16 Dec 2026) */
-  3: { mode: 'canvas' }, /* the original L4 dot visuals (canvas), white cards: see the Option 3 CSS */
-  4: { nlp: 'assets/comparison-shape-brackets.svg?v=1', gen: 'assets/comparison-shape-scatter.svg?v=1', agt: 'assets/comparison-shape-rows.svg?v=6', raapid: 'assets/comparison-shape-ring.svg?v=1' } /* flat sharp shapes, from the 4 references (16 Dec 2026) */
+  3: { nlp: 'assets/img-t4-card-nlp.jpg?v=2', gen: 'assets/img-t4-card-gen.jpg?v=2', agt: 'assets/img-t4-card-agt.jpg?v=2', raapid: 'assets/img-t4-card-raapid.webp?v=4' },
+  2: { nlp: 'assets/comparison-2d-rules.svg?v=6', gen: 'assets/comparison-2d-rings.svg?v=5', agt: 'assets/comparison-2d-lattice.svg?v=5', raapid: 'assets/comparison-2d-bowtie.svg?v=5' }, /* 2D line style v2, from the 4 references (16 Dec 2026) */
+  1: { mode: 'canvas' }, /* the original L4 dot visuals (canvas): see the Option 1 CSS. Was Option 3 until 16 Dec 2026 (user swapped 1 and 3) */
+  4: { nlp: 'assets/comparison-shape-brackets.svg?v=2', gen: 'assets/comparison-shape-scatter.svg?v=2', agt: 'assets/comparison-shape-rows.svg?v=7', raapid: 'assets/comparison-shape-ring.svg?v=2' } /* flat sharp shapes, from the 4 references (16 Dec 2026) */
 };
 (function(){ var nav=document.querySelector('.img-opts'), sec=document.querySelector('.pf-nsai'); if(!nav||!sec) return;
   var imgs={}; [].forEach.call(sec.querySelectorAll('img[data-img]'),function(i){ imgs[i.dataset.img]=i; });
   var btns=[].slice.call(nav.querySelectorAll('button[data-opt]'));
   btns.forEach(function(b){ var set=IMG_OPTS[b.dataset.opt]||{}; if(!Object.keys(set).length){ b.classList.add('is-empty'); b.title='No images yet'; } });
-  function pick(n){ var base=IMG_OPTS[1], set=IMG_OPTS[n]||{};
+  function pick(n){ var base=IMG_OPTS[3], set=IMG_OPTS[n]||{};
     if(set.mode!=='canvas') Object.keys(imgs).forEach(function(k){ var src=set[k]||base[k]; if(src && imgs[k].getAttribute('src')!==src) imgs[k].src=src; });
     sec.setAttribute('data-img-opt', n);
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.opt===String(n)); });
@@ -710,5 +710,5 @@ var IMG_OPTS = {
    Restart an animated SVG the first time its card comes into view, and again whenever it is switched to. */
 (function(){ if(!('IntersectionObserver' in window)) return; var sec=document.querySelector('.pf-nsai'); if(!sec) return;
   function restart(img){ var s=img.getAttribute('src'); if(!/\.svg(\?|$)/.test(s)) return; s=s.replace(/([?&])play=\d+&?/,'$1').replace(/[?&]$/,''); img.src=s+(s.indexOf('?')<0?'?':'&')+'play='+Date.now(); }
-  [].forEach.call(sec.querySelectorAll('.b8-hero img'),function(img){
+  [].forEach.call(sec.querySelectorAll('.b8-hero img, .b8-pic img'),function(img){
     var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ restart(img); io.disconnect(); } },{threshold:.35}); io.observe(img); }); })();

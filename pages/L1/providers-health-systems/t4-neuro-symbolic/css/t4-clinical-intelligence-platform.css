@@ -3282,18 +3282,18 @@ main .ob-ent .ob-dt { margin: 0; color: var(--white); }
 
 /* Imagery Option 3 = the original L4 look (15 Dec 2026): white cards with the animated dot canvases, the stepping chart on the RAAPID card.
    The canvases stay in the page but only show for Option 3; the images hide for it. */
-.pf-nsai:not([data-img-opt="3"]) .b8-art { display: none !important; }
-.pf-nsai[data-img-opt="3"] .b8-pic, .pf-nsai[data-img-opt="3"] .b8-hero { display: none !important; }
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) { background: var(--white); border-color: var(--grey-150); }
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-name,
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-t strong { color: var(--brand-navy) !important; }
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-val,
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-val sup { color: var(--raapid-violet) !important; }
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-lab { color: var(--grey-550) !important; }
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-t,
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-lim { color: var(--grey-700) !important; }
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-lim { border-top-color: var(--grey-150) !important; }
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) .b8-ic { stroke: var(--grey-550); }
+.pf-nsai:not([data-img-opt="1"]) .b8-art { display: none !important; }
+.pf-nsai[data-img-opt="1"] .b8-pic, .pf-nsai[data-img-opt="1"] .b8-hero { display: none !important; }
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) { background: var(--white); border-color: var(--grey-150); }
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-name,
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-t strong { color: var(--brand-navy) !important; }
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-val,
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-val sup { color: var(--raapid-violet) !important; }
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-lab { color: var(--grey-550) !important; }
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-t,
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-lim { color: var(--grey-700) !important; }
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-lim { border-top-color: var(--grey-150) !important; }
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) .b8-ic { stroke: var(--grey-550); }
 
 /* Imagery Option 4 (flat sharp shapes): like Option 2, the SVGs carry their own ground, so no extra padding */
 .pf-nsai[data-img-opt="4"] .b8-pic--pad img { padding: 0; }
@@ -3314,7 +3314,7 @@ main .ob-ent .ob-dt { margin: 0; color: var(--white); }
 .pf-nsai .b8-grid .b8-card:not(.b8-card--r) .b8-lim { border-top-color: var(--grey-150) !important; }
 .pf-nsai .b8-grid .b8-card:not(.b8-card--r) .b8-ic { stroke: var(--grey-550); }
 .pf-nsai .b8-grid .b8-card:not(.b8-card--r) .b8-pic { background: var(--white); }
-.pf-nsai[data-img-opt="3"] .b8-grid .b8-card:not(.b8-card--r) { background: var(--grey-50); border-color: var(--grey-50); }
+.pf-nsai[data-img-opt="1"] .b8-grid .b8-card:not(.b8-card--r) { background: var(--grey-50); border-color: var(--grey-50); }
 
 /* Section feedback (16 Dec 2026): a shorter section, for every imagery option.
    1. Card image panels go from 1:1 to 3:2; images stay whole (contain), and for the SVG sets the panel takes each image's own ground,

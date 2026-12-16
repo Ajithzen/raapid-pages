@@ -1,19 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
-<!-- Agentic AI: the agent breaks a goal into sub-tasks, tasks and actions; one sub-task is planned wrong and every action under it inherits the error. -->
+<!-- Agentic AI: the agent breaks a goal into sub-tasks, tasks and actions; one sub-task is planned wrong and every action under it inherits the error. Animated. -->
 <rect width="900" height="900" fill="#d6d1f1"/>
+<style>
+  .in { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); animation: enter .7s cubic-bezier(.2,.8,.2,1) forwards; }
+  .pp { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  .cl { animation: clamp 4.8s ease-in-out infinite; }
+  .dr { animation: drift 4.8s ease-in-out infinite; }
+  .f { transform-box: fill-box; transform-origin: center; animation: flash 4.8s ease-in-out infinite; }
+  @keyframes enter { to { opacity: 1; transform: translate(0, 0); } }
+  @keyframes pop { to { transform: scale(1); } }
+  @keyframes clamp { 0%, 10%, 100% { transform: translate(0, 0); } 5% { transform: translate(var(--c), 0); } }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(var(--ox), var(--oy)); } }
+  @keyframes flash { 0%, 12%, 100% { transform: scale(1); } 6% { transform: scale(1.3); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .in { opacity: 1; transform: none; } .pp { transform: none; } }
+</style>
+<g class="pp" style="animation-delay:0.15s">
+<g class="f" style="animation-delay:2.40s">
 <rect x="-48.0" y="-48.0" width="96.0" height="96.0" fill="#21154a" transform="translate(450.0 150.0) rotate(0.0)"/>
+</g>
+</g>
+<g class="pp" style="animation-delay:0.45s">
+<g class="f" style="animation-delay:2.75s">
 <rect x="-38.0" y="-38.0" width="76.0" height="76.0" fill="#5e58e0" transform="translate(250.0 345.0) rotate(0.0)"/>
+</g>
+</g>
+<g class="pp" style="animation-delay:0.49s">
 <rect x="-38.0" y="-38.0" width="76.0" height="76.0" fill="#ab9cff" transform="translate(650.0 345.0) rotate(0.0)"/>
+</g>
+<g class="pp" style="animation-delay:0.75s">
+<g class="f" style="animation-delay:3.10s">
 <rect x="-29.0" y="-29.0" width="58.0" height="58.0" fill="#5e58e0" transform="translate(150.0 535.0) rotate(0.0)"/>
+</g>
+</g>
+<g class="pp" style="animation-delay:0.79s">
+<g class="f" style="animation-delay:3.10s">
 <rect x="-29.0" y="-29.0" width="58.0" height="58.0" fill="#5e58e0" transform="translate(350.0 535.0) rotate(0.0)"/>
+</g>
+</g>
+<g class="pp" style="animation-delay:0.83s">
 <rect x="-29.0" y="-29.0" width="58.0" height="58.0" fill="#ab9cff" transform="translate(550.0 535.0) rotate(0.0)"/>
+</g>
+<g class="pp" style="animation-delay:0.87s">
 <rect x="-29.0" y="-29.0" width="58.0" height="58.0" fill="#ab9cff" transform="translate(750.0 535.0) rotate(0.0)"/>
+</g>
+<g class="pp" style="animation-delay:1.05s">
+<g class="f" style="animation-delay:3.45s">
 <rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#5e58e0" transform="translate(100.0 720.0) rotate(0.0)"/>
+</g>
+</g>
+<g class="pp" style="animation-delay:1.09s">
+<g class="f" style="animation-delay:3.45s">
 <rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#5e58e0" transform="translate(200.0 720.0) rotate(0.0)"/>
+</g>
+</g>
+<g class="pp" style="animation-delay:1.13s">
+<g class="f" style="animation-delay:3.45s">
 <rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#5e58e0" transform="translate(300.0 720.0) rotate(0.0)"/>
+</g>
+</g>
+<g class="pp" style="animation-delay:1.17s">
+<g class="f" style="animation-delay:3.45s">
 <rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#5e58e0" transform="translate(400.0 720.0) rotate(0.0)"/>
+</g>
+</g>
+<g class="pp" style="animation-delay:1.21s">
 <rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#ab9cff" transform="translate(500.0 720.0) rotate(0.0)"/>
+</g>
+<g class="pp" style="animation-delay:1.25s">
 <rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#ab9cff" transform="translate(600.0 720.0) rotate(0.0)"/>
+</g>
+<g class="pp" style="animation-delay:1.29s">
 <rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#ab9cff" transform="translate(700.0 720.0) rotate(0.0)"/>
+</g>
+<g class="pp" style="animation-delay:1.33s">
 <rect x="-21.0" y="-21.0" width="42.0" height="42.0" fill="#ab9cff" transform="translate(800.0 720.0) rotate(0.0)"/>
+</g>
 </svg>

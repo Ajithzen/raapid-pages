@@ -1,49 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none">
-<!-- Rule-Based NLP: rules read straight along fixed rows and catch every term on them; the rows between (the context) stay unread. -->
+<!-- Rule-Based NLP: rules read straight along fixed rows and catch every term on them; the rows between (the context) stay unread. Animated. -->
 <rect width="900" height="900" fill="#e7e4f7"/>
-<line x1="150.0" y1="225.0" x2="750.0" y2="225.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-<circle cx="150.0" cy="225.0" r="10" fill="#21154a"/>
-<circle cx="250.0" cy="225.0" r="7" fill="#5e58e0"/>
-<circle cx="350.0" cy="225.0" r="7" fill="#5e58e0"/>
-<circle cx="450.0" cy="225.0" r="7" fill="#5e58e0"/>
-<circle cx="550.0" cy="225.0" r="7" fill="#5e58e0"/>
-<circle cx="650.0" cy="225.0" r="7" fill="#5e58e0"/>
-<circle cx="750.0" cy="225.0" r="7" fill="#5e58e0"/>
-<circle cx="150.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="250.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="350.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="550.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="650.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="750.0" cy="315.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<line x1="150.0" y1="405.0" x2="750.0" y2="405.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-<circle cx="150.0" cy="405.0" r="10" fill="#21154a"/>
-<circle cx="250.0" cy="405.0" r="7" fill="#5e58e0"/>
-<circle cx="350.0" cy="405.0" r="7" fill="#5e58e0"/>
-<circle cx="450.0" cy="405.0" r="7" fill="#5e58e0"/>
-<circle cx="550.0" cy="405.0" r="7" fill="#5e58e0"/>
-<circle cx="650.0" cy="405.0" r="7" fill="#5e58e0"/>
-<circle cx="750.0" cy="405.0" r="7" fill="#5e58e0"/>
-<circle cx="150.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="250.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="350.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="550.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="650.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="750.0" cy="495.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<line x1="150.0" y1="585.0" x2="750.0" y2="585.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-<circle cx="150.0" cy="585.0" r="10" fill="#21154a"/>
-<circle cx="250.0" cy="585.0" r="7" fill="#5e58e0"/>
-<circle cx="350.0" cy="585.0" r="7" fill="#5e58e0"/>
-<circle cx="450.0" cy="585.0" r="7" fill="#5e58e0"/>
-<circle cx="550.0" cy="585.0" r="7" fill="#5e58e0"/>
-<circle cx="650.0" cy="585.0" r="7" fill="#5e58e0"/>
-<circle cx="750.0" cy="585.0" r="7" fill="#5e58e0"/>
-<circle cx="150.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="250.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="350.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="550.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="650.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="750.0" cy="675.0" r="7.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<style>
+  .l { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw .8s cubic-bezier(.2,.8,.2,1) forwards; }
+  .o { opacity: 0; animation: fade .5s ease-out forwards; }
+  .pp { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  .p { stroke-dasharray: .08 1.2; stroke-dashoffset: .08; opacity: 0; animation: run 4.8s linear infinite; }
+  .f { transform-box: fill-box; transform-origin: center; animation: flash 4.8s ease-in-out infinite; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes pop { to { transform: scale(1); } }
+  @keyframes run { 0% { stroke-dashoffset: .08; opacity: 1; } 24% { stroke-dashoffset: -1.1; opacity: 1; } 25%, 100% { stroke-dashoffset: -1.1; opacity: 0; } }
+  @keyframes flash { 0%, 14%, 100% { transform: scale(1); } 6% { transform: scale(1.7); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .l { stroke-dashoffset: 0; } .o { opacity: 1; } .pp, .gr { transform: none; } .p { display: none; } }
+</style>
+<circle class="o" cx="150" cy="315" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.04s"/>
+<circle class="o" cx="250" cy="315" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.09s"/>
+<circle class="o" cx="350" cy="315" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.14s"/>
+<circle class="o" cx="450" cy="315" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.19s"/>
+<circle class="o" cx="550" cy="315" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.24s"/>
+<circle class="o" cx="650" cy="315" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.29s"/>
+<circle class="o" cx="750" cy="315" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.34s"/>
+<circle class="o" cx="150" cy="495" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.12s"/>
+<circle class="o" cx="250" cy="495" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.17s"/>
+<circle class="o" cx="350" cy="495" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.22s"/>
+<circle class="o" cx="450" cy="495" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.27s"/>
+<circle class="o" cx="550" cy="495" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.32s"/>
+<circle class="o" cx="650" cy="495" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.37s"/>
+<circle class="o" cx="750" cy="495" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.42s"/>
+<circle class="o" cx="150" cy="675" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.20s"/>
+<circle class="o" cx="250" cy="675" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.25s"/>
+<circle class="o" cx="350" cy="675" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.30s"/>
+<circle class="o" cx="450" cy="675" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.35s"/>
+<circle class="o" cx="550" cy="675" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.40s"/>
+<circle class="o" cx="650" cy="675" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.45s"/>
+<circle class="o" cx="750" cy="675" r="7" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:0.50s"/>
+<line class="l" pathLength="1" x1="150.0" y1="225.0" x2="750.0" y2="225.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.50s"/>
+<circle class="pp" cx="150.0" cy="225.0" r="10" fill="#21154a" style="animation-delay:0.25s"/>
+<circle class="pp" cx="250.0" cy="225.0" r="7" fill="#5e58e0" style="animation-delay:0.58s"/>
+<circle class="pp" cx="350.0" cy="225.0" r="7" fill="#5e58e0" style="animation-delay:0.66s"/>
+<circle class="pp" cx="450.0" cy="225.0" r="7" fill="#5e58e0" style="animation-delay:0.74s"/>
+<circle class="pp" cx="550.0" cy="225.0" r="7" fill="#5e58e0" style="animation-delay:0.82s"/>
+<circle class="pp" cx="650.0" cy="225.0" r="7" fill="#5e58e0" style="animation-delay:0.90s"/>
+<circle class="pp" cx="750.0" cy="225.0" r="7" fill="#5e58e0" style="animation-delay:0.98s"/>
+<line class="p" pathLength="1" x1="150.0" y1="225.0" x2="750.0" y2="225.0" stroke="#21154a" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:2.60s"/>
+<line class="l" pathLength="1" x1="150.0" y1="405.0" x2="750.0" y2="405.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:0.85s"/>
+<circle class="pp" cx="150.0" cy="405.0" r="10" fill="#21154a" style="animation-delay:0.60s"/>
+<circle class="pp" cx="250.0" cy="405.0" r="7" fill="#5e58e0" style="animation-delay:0.93s"/>
+<circle class="pp" cx="350.0" cy="405.0" r="7" fill="#5e58e0" style="animation-delay:1.01s"/>
+<circle class="pp" cx="450.0" cy="405.0" r="7" fill="#5e58e0" style="animation-delay:1.09s"/>
+<circle class="pp" cx="550.0" cy="405.0" r="7" fill="#5e58e0" style="animation-delay:1.17s"/>
+<circle class="pp" cx="650.0" cy="405.0" r="7" fill="#5e58e0" style="animation-delay:1.25s"/>
+<circle class="pp" cx="750.0" cy="405.0" r="7" fill="#5e58e0" style="animation-delay:1.33s"/>
+<line class="p" pathLength="1" x1="150.0" y1="405.0" x2="750.0" y2="405.0" stroke="#21154a" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:3.10s"/>
+<line class="l" pathLength="1" x1="150.0" y1="585.0" x2="750.0" y2="585.0" stroke="#5e58e0" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:1.20s"/>
+<circle class="pp" cx="150.0" cy="585.0" r="10" fill="#21154a" style="animation-delay:0.95s"/>
+<circle class="pp" cx="250.0" cy="585.0" r="7" fill="#5e58e0" style="animation-delay:1.28s"/>
+<circle class="pp" cx="350.0" cy="585.0" r="7" fill="#5e58e0" style="animation-delay:1.36s"/>
+<circle class="pp" cx="450.0" cy="585.0" r="7" fill="#5e58e0" style="animation-delay:1.44s"/>
+<circle class="pp" cx="550.0" cy="585.0" r="7" fill="#5e58e0" style="animation-delay:1.52s"/>
+<circle class="pp" cx="650.0" cy="585.0" r="7" fill="#5e58e0" style="animation-delay:1.60s"/>
+<circle class="pp" cx="750.0" cy="585.0" r="7" fill="#5e58e0" style="animation-delay:1.68s"/>
+<line class="p" pathLength="1" x1="150.0" y1="585.0" x2="750.0" y2="585.0" stroke="#21154a" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="animation-delay:3.60s"/>
 </svg>

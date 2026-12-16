@@ -1,14 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" fill="none">
-<!-- Generative AI: rings grow out of one prompt point; the outer, dashed ring is output that goes beyond its support. -->
+<!-- Generative AI: rings grow out of one prompt point; the outer, dashed ring is output that goes beyond its support. Animated. -->
 <rect width="900" height="900" fill="#f4f4f6"/>
-<circle cx="450.0" cy="713.0" r="32.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="679.0" r="66.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="645.0" r="100.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="611.0" r="134.0" stroke="#8e8ae9" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="577.0" r="168.0" stroke="#8e8ae9" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="543.0" r="202.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="509.0" r="236.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="475.0" r="270.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="441.0" r="304.0" stroke="#5e58e0" stroke-width="2" stroke-dasharray="10 9" vector-effect="non-scaling-stroke"/>
-<circle cx="450.0" cy="713.0" r="14" fill="#21154a"/>
+<style>
+  .l { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw .8s cubic-bezier(.2,.8,.2,1) forwards; }
+  .o { opacity: 0; animation: fade .5s ease-out forwards; }
+  .pp { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  .p { stroke-dasharray: .08 1.2; stroke-dashoffset: .08; opacity: 0; animation: run 4.8s linear infinite; }
+  .f { transform-box: fill-box; transform-origin: center; animation: flash 4.8s ease-in-out infinite; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes pop { to { transform: scale(1); } }
+  @keyframes run { 0% { stroke-dashoffset: .08; opacity: 1; } 24% { stroke-dashoffset: -1.1; opacity: 1; } 25%, 100% { stroke-dashoffset: -1.1; opacity: 0; } }
+  @keyframes flash { 0%, 14%, 100% { transform: scale(1); } 6% { transform: scale(1.7); } }
+
+  .gr { transform-box: view-box; transform-origin: 450px 745px; transform: scale(0); animation: pop .7s cubic-bezier(.2,.9,.3,1) forwards; }
+  .w { animation: wave 4.8s ease-in-out infinite; }
+  .m { animation: march 3s linear infinite; }
+  @keyframes wave { 0%, 18%, 100% { stroke-opacity: 1; } 6% { stroke-opacity: .25; } }
+  @keyframes march { to { stroke-dashoffset: -38; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .l { stroke-dashoffset: 0; } .o { opacity: 1; } .pp, .gr { transform: none; } .p { display: none; } }
+</style>
+<g class="gr" style="animation-delay:0.30s"><circle class="w" cx="450" cy="713.0" r="32.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:2.40s"/></g>
+<g class="gr" style="animation-delay:0.42s"><circle class="w" cx="450" cy="679.0" r="66.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:2.50s"/></g>
+<g class="gr" style="animation-delay:0.54s"><circle class="w" cx="450" cy="645.0" r="100.0" stroke="#ab9cff" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:2.60s"/></g>
+<g class="gr" style="animation-delay:0.66s"><circle class="w" cx="450" cy="611.0" r="134.0" stroke="#8e8ae9" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:2.70s"/></g>
+<g class="gr" style="animation-delay:0.78s"><circle class="w" cx="450" cy="577.0" r="168.0" stroke="#8e8ae9" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:2.80s"/></g>
+<g class="gr" style="animation-delay:0.90s"><circle class="w" cx="450" cy="543.0" r="202.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:2.90s"/></g>
+<g class="gr" style="animation-delay:1.02s"><circle class="w" cx="450" cy="509.0" r="236.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:3.00s"/></g>
+<g class="gr" style="animation-delay:1.14s"><circle class="w" cx="450" cy="475.0" r="270.0" stroke="#5e58e0" stroke-width="2" vector-effect="non-scaling-stroke" style="animation-delay:3.10s"/></g>
+<g class="gr" style="animation-delay:1.26s"><circle class="m" cx="450" cy="441.0" r="304.0" stroke="#5e58e0" stroke-width="2" stroke-dasharray="10 9" vector-effect="non-scaling-stroke" style="animation-delay:3.20s"/></g>
+<circle class="pp" cx="450.0" cy="713.0" r="14" fill="#21154a" style="animation-delay:0.00s"/>
 </svg>

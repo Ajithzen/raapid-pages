@@ -1,15 +1,80 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
-<!-- RAAPID Neuro-Symbolic AI: separate checks turning round one centre; the green square is the validated result they all align on. -->
+<!-- RAAPID Neuro-Symbolic AI: separate checks turning round one centre; the green square is the validated result they all align on. Animated. -->
 <rect width="900" height="900" fill="#21154a"/>
+<style>
+  .in { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 0px)); animation: enter .7s cubic-bezier(.2,.8,.2,1) forwards; }
+  .pp { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: pop .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  .cl { animation: clamp 4.8s ease-in-out infinite; }
+  .dr { animation: drift 4.8s ease-in-out infinite; }
+  .f { transform-box: fill-box; transform-origin: center; animation: flash 4.8s ease-in-out infinite; }
+  @keyframes enter { to { opacity: 1; transform: translate(0, 0); } }
+  @keyframes pop { to { transform: scale(1); } }
+  @keyframes clamp { 0%, 10%, 100% { transform: translate(0, 0); } 5% { transform: translate(var(--c), 0); } }
+  @keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(var(--ox), var(--oy)); } }
+  @keyframes flash { 0%, 12%, 100% { transform: scale(1); } 6% { transform: scale(1.3); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .in { opacity: 1; transform: none; } .pp { transform: none; } }
+  .spin { transform-box: view-box; transform-origin: 450px 450px; animation: spin 40s linear 1.6s infinite; }
+  .tw { transform-box: fill-box; transform-origin: center; }
+  .in.tw { transform: translate(var(--dx), var(--dy)) rotate(-70deg); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes enter { to { opacity: 1; transform: translate(0, 0) rotate(0deg); } }
+  @media (prefers-reduced-motion: reduce) { .in.tw { transform: none; } }
+</style>
+<g class="spin" style="">
+<g class="in tw" style="--dx:0.0px;--dy:-160.0px;animation-delay:0.10s">
+<g class="dr" style="--ox:-0.0px;--oy:22.0px;animation-delay:2.20s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(450.0 205.0) rotate(24.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:94.0px;--dy:-129.4px;animation-delay:0.18s">
+<g class="dr" style="--ox:-12.9px;--oy:17.8px;animation-delay:2.34s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(594.0 251.8) rotate(60.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:152.2px;--dy:-49.4px;animation-delay:0.26s">
+<g class="dr" style="--ox:-20.9px;--oy:6.8px;animation-delay:2.48s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(683.0 374.3) rotate(96.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:152.2px;--dy:49.4px;animation-delay:0.34s">
+<g class="dr" style="--ox:-20.9px;--oy:-6.8px;animation-delay:2.62s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(683.0 525.7) rotate(132.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:94.0px;--dy:129.4px;animation-delay:0.42s">
+<g class="dr" style="--ox:-12.9px;--oy:-17.8px;animation-delay:2.76s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(594.0 648.2) rotate(168.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:0.0px;--dy:160.0px;animation-delay:0.50s">
+<g class="dr" style="--ox:-0.0px;--oy:-22.0px;animation-delay:2.90s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(450.0 695.0) rotate(204.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:-94.0px;--dy:129.4px;animation-delay:0.58s">
+<g class="dr" style="--ox:12.9px;--oy:-17.8px;animation-delay:3.04s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(306.0 648.2) rotate(240.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:-152.2px;--dy:49.4px;animation-delay:0.66s">
+<g class="dr" style="--ox:20.9px;--oy:-6.8px;animation-delay:3.18s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(217.0 525.7) rotate(276.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:-152.2px;--dy:-49.4px;animation-delay:0.74s">
+<g class="dr" style="--ox:20.9px;--oy:6.8px;animation-delay:3.32s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(217.0 374.3) rotate(312.0)"/>
+</g>
+</g>
+<g class="in tw" style="--dx:-94.0px;--dy:-129.4px;animation-delay:0.82s">
+<g class="dr" style="--ox:12.9px;--oy:17.8px;animation-delay:3.46s;animation-duration:4.8s">
 <rect x="-62.0" y="-29.0" width="124.0" height="58.0" fill="#ab9cff" transform="translate(306.0 251.8) rotate(348.0)"/>
+</g>
+</g>
+</g>
+<g class="pp" style="animation-delay:1.2s">
+<g class="f" style="animation-delay:3.75s">
 <rect x="-17.0" y="-17.0" width="34.0" height="34.0" fill="#cede00" transform="translate(450.0 450.0) rotate(0.0)"/>
+</g>
+</g>
 </svg>
