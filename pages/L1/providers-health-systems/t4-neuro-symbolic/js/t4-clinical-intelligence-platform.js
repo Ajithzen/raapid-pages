@@ -688,7 +688,7 @@ document.querySelectorAll('.ins-card').forEach(c => c.addEventListener('click', 
 var IMG_OPTS = {
   3: { nlp: 'assets/img-t4-card-nlp.jpg?v=2', gen: 'assets/img-t4-card-gen.jpg?v=2', agt: 'assets/img-t4-card-agt.jpg?v=2', raapid: 'assets/img-t4-card-raapid.webp?v=4' },
   2: { nlp: 'assets/comparison-2d-rules.svg?v=6', gen: 'assets/comparison-2d-rings.svg?v=5', agt: 'assets/comparison-2d-lattice.svg?v=5', raapid: 'assets/comparison-2d-bowtie.svg?v=5' }, /* 2D line style v2, from the 4 references (16 Dec 2026) */
-  1: { mode: 'canvas' }, /* the original L4 dot visuals (canvas): see the Option 1 CSS. Was Option 3 until 16 Dec 2026 (user swapped 1 and 3) */
+  1: { mode: 'canvas' }, /* 16 Dec 2026: Opt 1 = the four-column layout (.q6-wrap) with dot visuals, shown in place of the cards */  /* the original L4 dot visuals (canvas): see the Option 1 CSS. Was Option 3 until 16 Dec 2026 (user swapped 1 and 3) */
   4: { nlp: 'assets/comparison-shape-brackets.svg?v=2', gen: 'assets/comparison-shape-scatter.svg?v=2', agt: 'assets/comparison-shape-rows.svg?v=7', raapid: 'assets/comparison-shape-ring.svg?v=2' } /* flat sharp shapes, from the 4 references (16 Dec 2026) */
 };
 (function(){ var nav=document.querySelector('.img-opts'), sec=document.querySelector('.pf-nsai'); if(!nav||!sec) return;
@@ -699,9 +699,9 @@ var IMG_OPTS = {
     if(set.mode!=='canvas') Object.keys(imgs).forEach(function(k){ var src=set[k]||base[k]; if(src && imgs[k].getAttribute('src')!==src) imgs[k].src=src; });
     sec.setAttribute('data-img-opt', n);
     btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.opt===String(n)); });
-    try { var u=new URL(location.href); if(String(n)==='2') u.searchParams.delete('img'); else u.searchParams.set('img',n); history.replaceState(null,'',u); } catch(e){} }
+    try { var u=new URL(location.href); if(String(n)==='1') u.searchParams.delete('img'); else u.searchParams.set('img',n); history.replaceState(null,'',u); } catch(e){} }
   btns.forEach(function(b){ b.addEventListener('click',function(){ pick(b.dataset.opt); }); });
-  var start=new URLSearchParams(location.search).get('img'); pick(start && start!=='1' && IMG_OPTS[start] ? start : '2');   /* Opt 1 (dot visuals) dropped 16 Dec 2026: the section opens on Opt 2 */
+  var start=new URLSearchParams(location.search).get('img'); pick(start && IMG_OPTS[start] ? start : '1');   /* opens on Opt 1 = the four-column layout */
   if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ nav.classList.toggle('is-in', es[0].isIntersecting); },{threshold:.12}).observe(sec); } else nav.classList.add('is-in'); })();
 
 ;

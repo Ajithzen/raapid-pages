@@ -3357,3 +3357,7 @@ main .ob-ent .ob-dt { margin: 0; color: var(--white); }
 .pf-nsai .q6-col .q6-lim { align-self: end; background: none !important; border: 0; border-top: 1px solid var(--grey-150) !important; padding: var(--space-item) 0 0; margin-top: var(--space-group) !important; color: var(--brand-navy); }
 .pf-nsai .q6-col--r .q6-lim { border-top-color: var(--indigo-700) !important; color: var(--white) !important; }
 @media (max-width: 1199.98px) { .pf-nsai .q6-col { background: var(--grey-50); } .pf-nsai .q6-col--r { background: var(--brand-navy); } .pf-nsai .q6-col::before { display: none; } }
+
+/* Opt 1 (16 Dec 2026) = the four-column layout with dot visuals, in place of the cards; Opt 2-4 = the cards with their imagery. */
+.pf-nsai[data-img-opt="1"] .b8-wrap { display: none !important; }
+.pf-nsai:not([data-img-opt="1"]) .q6-wrap { display: none !important; }
