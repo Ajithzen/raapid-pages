@@ -4,12 +4,13 @@ Design builds of RAAPID website pages, plus the design rules they follow.
 
 ```
 raapid-pages/
-├── RAAPID-Design-Starter/        Main rule reference (kept exactly as provided)
-│   ├── START-HERE.md / CLAUDE.md   how to work on a template
+├── RAAPID-Design-Starter/        Main rule reference: starter kit v005 (17 Dec 2026), kept exactly as provided
+│   ├── START-HERE.md / CLAUDE.md   how to work on a template (what's new in each version)
 │   ├── RAAPID-DESIGN-RULEBOOK.md   the design rulebook (Swiss style, grid, type, colour, lines)
-│   ├── RAAPID-UI-KIT.html          type, colour and buttons
+│   ├── RAAPID-UI-KIT.html          type, colour, buttons and components
 │   ├── RAAPID-Website-HomePage-V006.html   T1 master: header, footer, grid, look and feel
-│   ├── RAAPID-Website-T2-ProvidersHealthSystems-V001.html   working file for the T2 page
+│   ├── RAAPID-Website-T2-…, T3-… (4), T12-… (2), T15-… (2)   reference templates
+│   ├── _tools/audit-breaks.js      line-break checker
 │   └── assets/
 ├── downloads/                    One zip per page: only that page's index.html + the assets it uses
 └── pages/

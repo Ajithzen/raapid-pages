@@ -23,36 +23,97 @@
   --fw-bold: 700;
 }
 
-/* Display */
-.t-display-l        { font: var(--fw-light)    140px/110px var(--raapid-font); letter-spacing: -0.05em; }
-.t-display-m        { font: var(--fw-light)     96px/96px  var(--raapid-font); letter-spacing: -0.03em; }
-/* Headings */
-.t-h1-light         { font: var(--fw-light)     64px/64px  var(--raapid-font); letter-spacing: -0.05em; }
-.t-h1-bold          { font: var(--fw-bold)      64px/64px  var(--raapid-font); letter-spacing: -0.05em; }
-.t-h2-light         { font: var(--fw-light)     48px/52px  var(--raapid-font); letter-spacing: -0.05em; }
-.t-h2-regular       { font: var(--fw-regular)   48px/52px  var(--raapid-font); letter-spacing: -0.05em; }
-.t-h2-bold          { font: var(--fw-bold)      48px/52px  var(--raapid-font); letter-spacing: -0.05em; }
-.t-h3-semibold      { font: var(--fw-semibold)  36px/36px  var(--raapid-font); letter-spacing: -0.03em; }
-.t-h3-light         { font: var(--fw-light)     36px/36px  var(--raapid-font); letter-spacing: -0.03em; }
-.t-h4-bold-upper    { font: var(--fw-bold)      32px/32px  var(--raapid-font); letter-spacing: 0; text-transform: uppercase; }
-/* Body */
-.t-body-l-light     { font: var(--fw-light)     24px/34px  var(--raapid-font); letter-spacing: -0.03em; }
-.t-body-l-regular   { font: var(--fw-regular)   24px/34px  var(--raapid-font); letter-spacing: 0; }
-.t-body-l-bold      { font: var(--fw-bold)      24px/34px  var(--raapid-font); letter-spacing: 0; }
-.t-body-l-bold-upper{ font: var(--fw-bold)      24px/34px  var(--raapid-font); letter-spacing: 0; text-transform: uppercase; }
-.t-body-m-bold      { font: var(--fw-bold)      20px/28px  var(--raapid-font); letter-spacing: 0; }
-.t-body-s-regular   { font: var(--fw-regular)   18px/28px  var(--raapid-font); letter-spacing: 0; }
-.t-body-s-bold      { font: var(--fw-bold)      18px/28px  var(--raapid-font); letter-spacing: 0; }
-.t-body-xs-regular  { font: var(--fw-regular)   16px/20px  var(--raapid-font); letter-spacing: 0; }
-/* Links */
-.t-link-s-regular   { font: var(--fw-regular)   18px/23px  var(--raapid-font); letter-spacing: 0; }
-.t-link-s-medium    { font: var(--fw-medium)    18px/23px  var(--raapid-font); letter-spacing: 0; }
-.t-link-s-bold      { font: var(--fw-bold)      18px/23px  var(--raapid-font); letter-spacing: 0; }
-.t-link-xs-regular  { font: var(--fw-regular)   16px/21px  var(--raapid-font); letter-spacing: 0; }
-.t-link-xs-medium   { font: var(--fw-medium)    16px/21px  var(--raapid-font); letter-spacing: 0; }
-.t-link-xs-bold-upper{ font: var(--fw-bold)     16px/21px  var(--raapid-font); letter-spacing: 0.02em; text-transform: uppercase; }
-/* Eyebrow */
-.t-eyebrow          { font: var(--fw-regular)   14px/20px  var(--raapid-font); letter-spacing: 0; text-transform: uppercase; }
+/* Fluid type scale (approved 3 Dec 2026): each style has a size at 390 (phone), 768 (tablet) and 1440 (desktop)
+   and grows smoothly between them; above 1440 it keeps growing in proportion up to 1920, then stops. */
+.t-display-l          { font-family: var(--raapid-font); font-weight: var(--fw-light); letter-spacing: -0.05em; font-size: clamp(64px, 30.9841px + 8.4656vw, 96px); line-height: clamp(56px, 31.2381px + 6.3492vw, 80px); }
+.t-display-m          { font-family: var(--raapid-font); font-weight: var(--fw-light); letter-spacing: -0.03em; font-size: clamp(56px, 39.4921px + 4.2328vw, 72px); line-height: clamp(56px, 39.4921px + 4.2328vw, 72px); }
+.t-h1-light           { font-family: var(--raapid-font); font-weight: var(--fw-light); letter-spacing: -0.05em; font-size: clamp(40px, 27.619px + 3.1746vw, 52px); line-height: clamp(44px, 35.746px + 2.1164vw, 52px); }
+.t-h1-bold            { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: -0.05em; font-size: clamp(40px, 27.619px + 3.1746vw, 52px); line-height: clamp(44px, 35.746px + 2.1164vw, 52px); }
+.t-h2-light           { font-family: var(--raapid-font); font-weight: var(--fw-light); letter-spacing: -0.05em; font-size: clamp(32px, 23.746px + 2.1164vw, 40px); line-height: clamp(36px, 27.746px + 2.1164vw, 44px); }
+.t-h2-regular         { font-family: var(--raapid-font); font-weight: var(--fw-regular); letter-spacing: -0.05em; font-size: clamp(32px, 23.746px + 2.1164vw, 40px); line-height: clamp(36px, 27.746px + 2.1164vw, 44px); }
+.t-h2-bold            { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: -0.05em; font-size: clamp(32px, 23.746px + 2.1164vw, 40px); line-height: clamp(36px, 27.746px + 2.1164vw, 44px); }
+.t-h3-semibold        { font-family: var(--raapid-font); font-weight: var(--fw-semibold); letter-spacing: -0.03em; font-size: clamp(28px, 23.873px + 1.0582vw, 32px); line-height: clamp(32px, 27.873px + 1.0582vw, 36px); }
+.t-h3-light           { font-family: var(--raapid-font); font-weight: var(--fw-light); letter-spacing: -0.03em; font-size: clamp(28px, 23.873px + 1.0582vw, 32px); line-height: clamp(32px, 27.873px + 1.0582vw, 36px); }
+.t-h4-bold-upper      { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: 0; text-transform: uppercase; font-size: clamp(24px, 19.873px + 1.0582vw, 28px); line-height: clamp(24px, 19.873px + 1.0582vw, 28px); }
+.t-h4-bold            { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: 0; font-size: clamp(24px, 19.873px + 1.0582vw, 28px); line-height: clamp(24px, 19.873px + 1.0582vw, 28px); }
+.t-body-l-light       { font-family: var(--raapid-font); font-weight: var(--fw-light); letter-spacing: -0.03em; font-size: clamp(20px, 17.9365px + 0.5291vw, 22px); line-height: clamp(28px, 23.873px + 1.0582vw, 32px); }
+.t-body-l-regular     { font-family: var(--raapid-font); font-weight: var(--fw-regular); letter-spacing: 0; font-size: clamp(20px, 17.9365px + 0.5291vw, 22px); line-height: clamp(28px, 23.873px + 1.0582vw, 32px); }
+.t-body-l-bold        { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: 0; font-size: clamp(20px, 17.9365px + 0.5291vw, 22px); line-height: clamp(28px, 23.873px + 1.0582vw, 32px); }
+.t-body-l-bold-upper  { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: 0; text-transform: uppercase; font-size: clamp(20px, 17.9365px + 0.5291vw, 22px); line-height: clamp(28px, 23.873px + 1.0582vw, 32px); }
+.t-body-m-bold        { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: 0; font-size: clamp(18px, 15.9365px + 0.5291vw, 20px); line-height: clamp(26px, 23.9365px + 0.5291vw, 28px); }  .t-body-m-regular     { font-family: var(--raapid-font); font-weight: var(--fw-regular); letter-spacing: 0; font-size: clamp(18px, 15.9365px + 0.5291vw, 20px); line-height: clamp(26px, 23.9365px + 0.5291vw, 28px); }
+.t-body-s-regular     { font-family: var(--raapid-font); font-weight: var(--fw-regular); letter-spacing: 0; font-size: clamp(16px, 13.9365px + 0.5291vw, 18px); line-height: clamp(24px, 19.873px + 1.0582vw, 28px); }
+.t-body-s-bold        { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: 0; font-size: clamp(16px, 13.9365px + 0.5291vw, 18px); line-height: clamp(24px, 19.873px + 1.0582vw, 28px); }
+.t-body-xs-regular    { font-family: var(--raapid-font); font-weight: var(--fw-regular); letter-spacing: 0; font-size: clamp(14px, 11.9365px + 0.5291vw, 16px); line-height: 20px; }
+.t-link-s-regular     { font-family: var(--raapid-font); font-weight: var(--fw-regular); letter-spacing: 0; font-size: clamp(16px, 13.9365px + 0.5291vw, 18px); line-height: clamp(21px, 18.9365px + 0.5291vw, 23px); }
+.t-link-s-medium      { font-family: var(--raapid-font); font-weight: var(--fw-medium); letter-spacing: 0; font-size: clamp(16px, 13.9365px + 0.5291vw, 18px); line-height: clamp(21px, 18.9365px + 0.5291vw, 23px); }
+.t-link-s-bold        { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: 0; font-size: clamp(16px, 13.9365px + 0.5291vw, 18px); line-height: clamp(21px, 18.9365px + 0.5291vw, 23px); }
+.t-link-xs-regular    { font-family: var(--raapid-font); font-weight: var(--fw-regular); letter-spacing: 0; font-size: 16px; line-height: 21px; }
+.t-link-xs-medium     { font-family: var(--raapid-font); font-weight: var(--fw-medium); letter-spacing: 0; font-size: 16px; line-height: 21px; }
+.t-link-xs-bold-upper { font-family: var(--raapid-font); font-weight: var(--fw-bold); letter-spacing: 0.02em; text-transform: uppercase; font-size: 16px; line-height: 21px; }
+.t-eyebrow            { font-family: var(--raapid-font); font-weight: var(--fw-regular); letter-spacing: 0; text-transform: uppercase; font-size: 14px; line-height: 20px; }
+@media (min-width: 768px) {
+  .t-display-l          { font-size: clamp(96px, 45.7143px + 6.5476vw, 140px); line-height: clamp(80px, 45.7143px + 4.4643vw, 110px); }
+  .t-display-m          { font-size: clamp(72px, 44.5714px + 3.5714vw, 96px); line-height: clamp(72px, 44.5714px + 3.5714vw, 96px); }
+  .t-h1-light           { font-size: clamp(52px, 38.2857px + 1.7857vw, 64px); line-height: clamp(52px, 38.2857px + 1.7857vw, 64px); }
+  .t-h1-bold            { font-size: clamp(52px, 38.2857px + 1.7857vw, 64px); line-height: clamp(52px, 38.2857px + 1.7857vw, 64px); }
+  .t-h2-light           { font-size: clamp(40px, 30.8571px + 1.1905vw, 48px); line-height: clamp(44px, 34.8571px + 1.1905vw, 52px); }
+  .t-h2-regular         { font-size: clamp(40px, 30.8571px + 1.1905vw, 48px); line-height: clamp(44px, 34.8571px + 1.1905vw, 52px); }
+  .t-h2-bold            { font-size: clamp(40px, 30.8571px + 1.1905vw, 48px); line-height: clamp(44px, 34.8571px + 1.1905vw, 52px); }
+  .t-h3-semibold        { font-size: clamp(32px, 27.4286px + 0.5952vw, 36px); line-height: 36px; }
+  .t-h3-light           { font-size: clamp(32px, 27.4286px + 0.5952vw, 36px); line-height: 36px; }
+  .t-h4-bold-upper      { font-size: clamp(28px, 23.4286px + 0.5952vw, 32px); line-height: clamp(28px, 23.4286px + 0.5952vw, 32px); }
+  .t-h4-bold            { font-size: clamp(28px, 23.4286px + 0.5952vw, 32px); line-height: clamp(28px, 23.4286px + 0.5952vw, 32px); }
+  .t-body-l-light       { font-size: clamp(22px, 19.7143px + 0.2976vw, 24px); line-height: clamp(32px, 29.7143px + 0.2976vw, 34px); }
+  .t-body-l-regular     { font-size: clamp(22px, 19.7143px + 0.2976vw, 24px); line-height: clamp(32px, 29.7143px + 0.2976vw, 34px); }
+  .t-body-l-bold        { font-size: clamp(22px, 19.7143px + 0.2976vw, 24px); line-height: clamp(32px, 29.7143px + 0.2976vw, 34px); }
+  .t-body-l-bold-upper  { font-size: clamp(22px, 19.7143px + 0.2976vw, 24px); line-height: clamp(32px, 29.7143px + 0.2976vw, 34px); }
+  .t-body-m-bold, .t-body-m-regular { font-size: 20px; line-height: 28px; }
+  .t-body-s-regular     { font-size: 18px; line-height: 28px; }
+  .t-body-s-bold        { font-size: 18px; line-height: 28px; }
+  .t-body-xs-regular    { font-size: 16px; line-height: 20px; }
+  .t-link-s-regular     { font-size: 18px; line-height: 23px; }
+  .t-link-s-medium      { font-size: 18px; line-height: 23px; }
+  .t-link-s-bold        { font-size: 18px; line-height: 23px; }
+  .t-link-xs-regular    { font-size: 16px; line-height: 21px; }
+  .t-link-xs-medium     { font-size: 16px; line-height: 21px; }
+  .t-link-xs-bold-upper { font-size: 16px; line-height: 21px; }
+  .t-eyebrow            { font-size: 14px; line-height: 20px; }
+}
+@media (min-width: 1440px) {
+  .t-display-l          { font-size: clamp(140px, 9.7222vw, 186.6667px); line-height: clamp(110px, 7.6389vw, 146.6667px); }
+  .t-display-m          { font-size: clamp(96px, 6.6667vw, 128px); line-height: clamp(96px, 6.6667vw, 128px); }
+  .t-h1-light           { font-size: clamp(64px, 4.4444vw, 85.3333px); line-height: clamp(64px, 4.4444vw, 85.3333px); }
+  .t-h1-bold            { font-size: clamp(64px, 4.4444vw, 85.3333px); line-height: clamp(64px, 4.4444vw, 85.3333px); }
+  .t-h2-light           { font-size: clamp(48px, 3.3333vw, 64px); line-height: clamp(52px, 3.6111vw, 69.3333px); }
+  .t-h2-regular         { font-size: clamp(48px, 3.3333vw, 64px); line-height: clamp(52px, 3.6111vw, 69.3333px); }
+  .t-h2-bold            { font-size: clamp(48px, 3.3333vw, 64px); line-height: clamp(52px, 3.6111vw, 69.3333px); }
+  .t-h3-semibold        { font-size: clamp(36px, 2.5vw, 48px); line-height: clamp(36px, 2.5vw, 48px); }
+  .t-h3-light           { font-size: clamp(36px, 2.5vw, 48px); line-height: clamp(36px, 2.5vw, 48px); }
+  .t-h4-bold-upper      { font-size: clamp(32px, 2.2222vw, 42.6667px); line-height: clamp(32px, 2.2222vw, 42.6667px); }
+  .t-h4-bold            { font-size: clamp(32px, 2.2222vw, 42.6667px); line-height: clamp(32px, 2.2222vw, 42.6667px); }
+  .t-body-l-light       { font-size: clamp(24px, 1.6667vw, 32px); line-height: clamp(34px, 2.3611vw, 45.3333px); }
+  .t-body-l-regular     { font-size: clamp(24px, 1.6667vw, 32px); line-height: clamp(34px, 2.3611vw, 45.3333px); }
+  .t-body-l-bold        { font-size: clamp(24px, 1.6667vw, 32px); line-height: clamp(34px, 2.3611vw, 45.3333px); }
+  .t-body-l-bold-upper  { font-size: clamp(24px, 1.6667vw, 32px); line-height: clamp(34px, 2.3611vw, 45.3333px); }
+  .t-body-m-bold, .t-body-m-regular { font-size: clamp(20px, 1.3889vw, 26.6667px); line-height: clamp(28px, 1.9444vw, 37.3333px); }
+  .t-body-s-regular     { font-size: clamp(18px, 1.25vw, 24px); line-height: clamp(28px, 1.9444vw, 37.3333px); }
+  .t-body-s-bold        { font-size: clamp(18px, 1.25vw, 24px); line-height: clamp(28px, 1.9444vw, 37.3333px); }
+  .t-body-xs-regular    { font-size: clamp(16px, 1.1111vw, 21.3333px); line-height: clamp(20px, 1.3889vw, 26.6667px); }
+  .t-link-s-regular     { font-size: clamp(18px, 1.25vw, 24px); line-height: clamp(23px, 1.5972vw, 30.6667px); }
+  .t-link-s-medium      { font-size: clamp(18px, 1.25vw, 24px); line-height: clamp(23px, 1.5972vw, 30.6667px); }
+  .t-link-s-bold        { font-size: clamp(18px, 1.25vw, 24px); line-height: clamp(23px, 1.5972vw, 30.6667px); }
+  .t-link-xs-regular    { font-size: clamp(16px, 1.1111vw, 21.3333px); line-height: clamp(21px, 1.4583vw, 28px); }
+  .t-link-xs-medium     { font-size: clamp(16px, 1.1111vw, 21.3333px); line-height: clamp(21px, 1.4583vw, 28px); }
+  .t-link-xs-bold-upper { font-size: clamp(16px, 1.1111vw, 21.3333px); line-height: clamp(21px, 1.4583vw, 28px); }
+  .t-eyebrow            { font-size: clamp(14px, 0.9722vw, 18.6667px); line-height: clamp(20px, 1.3889vw, 26.6667px); }
+}
+/* Diagram exception: the platform infographic is drawn on a fixed 1090px canvas, so its text stops at the 1440 size */
+@media (min-width: 1440px) {
+  .ig .t-h4-bold-upper { font-size: 32px; line-height: 32px; }
+  .ig .t-h4-bold { font-size: 32px; line-height: 32px; }
+  .ig .t-body-m-bold    { font-size: 20px; line-height: 28px; }
+  .ig .t-body-xs-regular{ font-size: 16px; line-height: 20px; }
+}
 
 /* =========================================================
    KIT PAGE CHROME (not part of the tokens)
@@ -221,6 +282,12 @@ footer { margin-top: 96px; font: 400 12px/16px var(--mono); color: var(--ink-3);
 .rb-link { background: none; color: var(--rb-link-fg); padding: 0; gap: 12px; border: 0; }
 .rb-link:hover .rb-arrow, .rb-link.is-hover .rb-arrow { transform: translateX(4px); }
 .rb-link:hover span, .rb-link.is-hover span { text-decoration: underline; text-underline-offset: 4px; }
+/* Tap targets (tablet and phone, rulebook 4.1 rule 11): a standalone text link gets an invisible 44px hit area, so the look doesn't change.
+   A link inside a sentence (in a <p>) keeps its own size (WCAG 2.5.8 inline exception), so it never covers the lines above and below. */
+@media (max-width: 1199.98px) {
+  .rb-link:not(p .rb-link) { position: relative; }
+  .rb-link:not(p .rb-link)::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(44px, 100%); transform: translateY(-50%); }
+}
 
 .rb-compact { padding: 12px 16px; gap: 8px; }
 .rb-compact svg { width: 20px; height: 20px; }
@@ -236,6 +303,167 @@ footer { margin-top: 96px; font: 400 12px/16px var(--mono); color: var(--ink-3);
 .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); }
 [role="tabpanel"][hidden] { display: none !important; }
 body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
+
+/* ---------- Kit page: device switch (Desktop 1440 · Tablet 768 · Mobile 390) ---------- */
+.devices { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--rule); border-radius: 10px; }
+.devices button { font: 500 13px/18px var(--raapid-font); color: var(--ink-2); background: none; border: 0; padding: 6px 12px; border-radius: 7px; cursor: pointer; white-space: nowrap; }
+.devices button span { font: 400 11px/16px var(--mono); color: var(--ink-3); margin-left: 6px; }
+.devices button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.devices button[aria-pressed="true"] span { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+.spec .on { color: var(--ink); font-weight: 700; }
+.spec .off { color: var(--ink-3); }
+body[data-device="desktop"] [data-dev]:not([data-dev~="desktop"]),
+body[data-device="tablet"] [data-dev]:not([data-dev~="tablet"]),
+body[data-device="mobile"] [data-dev]:not([data-dev~="mobile"]) { display: none !important; }
+
+/* ---------- Kit page: components tab ---------- */
+.cmp { margin-top: 72px; }
+.cmp-note { margin: 16px 0 0; color: var(--ink-2); max-width: 760px; }
+.cmp-rules { margin: 16px 0 0; padding-left: 20px; color: var(--ink-2); max-width: 820px; }
+.cmp-rules li { margin: 6px 0; }
+.cmp-rules b { color: var(--ink); }
+.frame { margin-top: 24px; border: 1px solid var(--rule); border-radius: 12px; padding: 24px; background: var(--surface); overflow: hidden; }
+.frame-label { font: 400 11px/16px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin-bottom: 16px; }
+.screen { background: #fff; color: #111; margin: 0 auto; width: 100%; font-family: var(--raapid-font); }
+body[data-device="desktop"] .screen { max-width: 1040px; }
+body[data-device="tablet"] .screen { max-width: 768px; }
+body[data-device="mobile"] .screen { max-width: 390px; }
+.tok { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+.tok th, .tok td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); }
+.tok th { font: 400 11px/16px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); }
+.tok td:last-child { color: var(--ink-2); }
+.tok code { font-family: var(--mono); font-size: 12px; }
+.gridviz { display: grid; grid-template-columns: repeat(12, 1fr); height: 64px; }
+.gridviz i { background: rgba(94, 88, 224, .14); border-inline: 1px solid rgba(94, 88, 224, .35); }
+/* mock parts (RAAPID colours only) */
+.mk-ph { background: #d9d9d9; }
+.mk-line { height: 10px; background: #111; margin-top: 8px; }
+.mk-line.s { width: 60%; background: #6b6b6b; height: 8px; }
+.mk-link { width: 40%; height: 8px; background: #5e58e0; margin-top: 12px; }
+.mk-hdr { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-bottom: 1px solid #d9d9d9; }
+.mk-logo { width: 96px; height: 18px; background: #21154a; }
+.mk-menu { display: flex; gap: 14px; flex: 1; justify-content: center; }
+.mk-menu i { width: 56px; height: 8px; background: #111; }
+.mk-demo { padding: 8px 12px; background: #5e58e0; color: #fff; font: 500 12px/16px var(--raapid-font); white-space: nowrap; }
+.mk-burger { width: 22px; height: 14px; border-block: 2px solid #21154a; position: relative; }
+.mk-burger::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; background: #21154a; }
+.mk-cards { display: grid; gap: 24px; padding: 24px 16px; }
+body[data-device="desktop"] .mk-cards { grid-template-columns: repeat(3, 1fr); padding: 32px; }
+body[data-device="tablet"] .mk-cards { grid-template-columns: repeat(2, 1fr); padding: 32px; }
+body[data-device="mobile"] .mk-cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 24px 16px 0; scroll-padding-inline: 16px; }
+body[data-device="mobile"] .mk-cards > div { flex: 0 0 85%; scroll-snap-align: start; }
+.mk-card .mk-ph { aspect-ratio: 16 / 10; }
+body[data-device="mobile"] .mk-card .mk-ph { aspect-ratio: 4 / 3; }
+.mk-card .mk-line:first-of-type { margin-top: 24px; }
+.mk-nav { display: flex; align-items: center; gap: 24px; padding: 40px 16px 24px; }
+.mk-prog { position: relative; flex: 1; height: 2px; }
+.mk-prog::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #d9d9d9; }
+.mk-prog span { position: absolute; left: 0; top: 0; height: 2px; width: 40%; background: #111; transition: width .3s ease; }
+.mk-btns { display: flex; gap: 8px; }
+.mk-btn { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #d9d9d9; background: #fff; color: #21154a; cursor: pointer; padding: 0; }
+.mk-btn svg { width: 16px; height: 14px; }
+.mk-btn.prev svg { transform: scaleX(-1); }
+.mk-btn.next { background: #5e58e0; border-color: #5e58e0; color: #fff; }
+.mk-btn:disabled { background: #fff; border-color: #d9d9d9; color: #d9d9d9; cursor: default; }
+.mk-panel { position: relative; background: #ececec; overflow: hidden; }
+body[data-device="desktop"] .mk-panel { aspect-ratio: 1026 / 521; }
+body[data-device="tablet"] .mk-panel { aspect-ratio: 3 / 1; }
+body[data-device="mobile"] .mk-panel { padding: 24px; }
+.mk-panel .art { position: absolute; right: 0; top: 0; height: 100%; aspect-ratio: 716 / 440; background: radial-gradient(circle at 80% 20%, #5e58e0 0, rgba(94,88,224,.35) 30%, transparent 60%); }
+.mk-panel .txt { position: relative; z-index: 1; }
+body[data-device="desktop"] .mk-panel .txt, body[data-device="tablet"] .mk-panel .txt { position: absolute; inset: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+.mk-eyebrow { display: flex; align-items: center; gap: 8px; font: 400 12px/16px var(--raapid-font); text-transform: uppercase; color: #21154a; }
+.mk-eyebrow::before { content: ""; width: 10px; height: 10px; background: #5e58e0; clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); }
+.mk-h3 { font: 600 24px/28px var(--raapid-font); letter-spacing: -.03em; color: #21154a; max-width: 84%; }
+body[data-device="mobile"] .mk-h3 { margin-top: 40px; }
+.mk-foot { background: #21154a; color: #d0cdf5; padding: 24px 16px; }
+.mk-foot .acc { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #4d446e; font: 500 14px/20px var(--raapid-font); }
+.mk-foot .acc::after { content: "⌄"; color: #a29fec; }
+.mk-foot .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 24px; font: 500 14px/20px var(--raapid-font); }
+.mk-foot .cols { display: grid; gap: 24px; font: 500 13px/18px var(--raapid-font); }
+body[data-device="desktop"] .mk-foot .cols { grid-template-columns: repeat(6, 1fr); }
+body[data-device="tablet"] .mk-foot .cols { grid-template-columns: repeat(3, 1fr); }
+.mk-foot .cols b { display: block; color: #a29fec; font-weight: 500; margin-bottom: 8px; }
+/* T2 elements (8 Dec 2026) */
+.mk-bc { display: flex; align-items: center; gap: 12px; padding: 24px 16px; font: 400 14px/20px var(--raapid-font); color: #6b6b6b; }
+.mk-bc svg { width: 16px; height: 16px; }
+.mk-bc .cur { color: #111; }
+.mk-photo { position: relative; aspect-ratio: 16 / 9; background: radial-gradient(circle at 70% 60%, #5e58e0 0, rgba(94,88,224,.3) 35%, #ececec 70%); }
+.mk-tag { position: absolute; top: 24px; left: 24px; display: flex; align-items: center; height: 32px; padding: 0 12px; background: #fff; color: #6b6b6b; font: 400 12px/16px var(--raapid-font); text-transform: uppercase; letter-spacing: .04em; }
+.mk-tag b { font-weight: 400; color: #5e58e0; }
+.mk-check { list-style: none; margin: 0; padding: 24px 16px; }
+.mk-check li { display: grid; grid-template-columns: 12px 1fr; column-gap: 16px; padding: 16px 0; border-top: 1px solid #d9d9d9; }
+.mk-check li:last-child { border-bottom: 1px solid #d9d9d9; }
+.mk-check li::before { content: ""; width: 12px; height: 2px; margin-top: 12px; background: #5e58e0; }
+.mk-check .mk-line { margin-top: 4px; }
+.mk-check .mk-line:first-child { margin-top: 4px; width: 50%; background: #21154a; }
+.mk-check .after { height: 2px; background: #111; margin: 24px 0 0; }
+.mk-quote { position: relative; background: #f4f4f6; padding: 48px 64px; min-height: 200px; }
+body[data-device="tablet"] .mk-quote { padding: 40px 40px 160px; }
+body[data-device="mobile"] .mk-quote { padding: 16px 16px 128px; }
+.mk-quote .art { position: absolute; right: 24px; bottom: 24px; width: 120px; height: 120px; background: radial-gradient(circle, #5e58e0 0, rgba(94,88,224,.3) 45%, transparent 70%); }
+body[data-device="desktop"] .mk-quote .art { top: 50%; bottom: auto; transform: translateY(-50%); width: 200px; height: 160px; }
+.mk-quote .txt { position: relative; max-width: 58%; }
+body[data-device="tablet"] .mk-quote .txt, body[data-device="mobile"] .mk-quote .txt { max-width: none; }
+.mk-count { font: 400 12px/16px var(--raapid-font); color: #6b6b6b; white-space: nowrap; }
+.mk-count b { font-weight: 400; color: #21154a; }
+.mk-form { background: #21154a; padding: 32px; display: grid; gap: 32px; }
+body[data-device="desktop"] .mk-form { grid-template-columns: 6fr 1fr 5fr; }
+body[data-device="desktop"] .mk-form .f { grid-column: 3; }
+body[data-device="tablet"] .mk-form, body[data-device="mobile"] .mk-form { padding: 24px 16px; }
+.mk-form .h { height: 18px; width: 70%; background: #fff; }
+.mk-form .l { height: 8px; width: 90%; background: #d6d1f1; margin-top: 12px; }
+.mk-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+body[data-device="mobile"] .mk-fields { grid-template-columns: 1fr; }
+.mk-ff { padding-top: 20px; border-bottom: 1px solid #4d446e; font: 500 14px/20px var(--raapid-font); color: #d6d1f1; padding-bottom: 8px; }
+.mk-ff.on { border-bottom: 2px solid #ab9cff; color: #ab9cff; }
+.mk-ff.full { grid-column: 1 / -1; }
+.mk-form .btn-mk { margin-top: 24px; display: inline-block; padding: 12px 20px; background: #5e58e0; color: #fff; font: 500 14px/20px var(--raapid-font); }
+.mk-form .links { grid-column: 1 / -1; border-top: 1px solid #4d446e; padding-top: 24px; font: 500 13px/18px var(--raapid-font); color: #d6d1f1; }
+/* T3 elements (8 Dec 2026) */
+.mk-t3head { padding: 24px 16px 0; }
+.mk-t3head .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; margin-top: 8px; }
+body[data-device="mobile"] .mk-t3head .split, body[data-device="tablet"] .mk-t3head .split { grid-template-columns: 1fr; }
+.mk-t3head .mk-line { width: 90%; }
+body[data-device="mobile"] .mk-t3head .mk-line { margin-inline: 0; }
+.mk-t3head .mk-demo { display: inline-block; margin-top: 16px; }
+.mk-banner { margin: 24px 16px 16px; aspect-ratio: 32 / 10; background: radial-gradient(circle at 50% 60%, #5e58e0 0, rgba(94,88,224,.3) 30%, #f4f4f6 65%); }
+body[data-device="tablet"] .mk-banner { aspect-ratio: 2 / 1; }
+body[data-device="mobile"] .mk-banner { aspect-ratio: 16 / 10; }
+.mk-goals { display: grid; gap: 24px; padding: 24px 16px; }
+body[data-device="desktop"] .mk-goals { grid-template-columns: repeat(12, 1fr); }
+body[data-device="desktop"] .mk-goals .h { grid-column: 1 / span 8; }
+body[data-device="desktop"] .mk-goals .boxes { grid-column: 5 / -1; }
+.mk-goals .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+body[data-device="mobile"] .mk-goals .boxes { grid-template-columns: 1fr; }
+.mk-goals .box { background: #f4f4f6; padding: 24px; }
+.mk-goals .h > div { height: 16px; background: #21154a; width: 80%; }
+.mk-stack { display: grid; gap: 24px; padding: 24px 16px; align-items: center; }
+body[data-device="desktop"] .mk-stack { grid-template-columns: 1fr 1.4fr 1fr; }
+body[data-device="tablet"] .mk-stack { grid-template-columns: 1fr 1fr; }
+.mk-stack .iso { height: 160px; background: linear-gradient(#cede00 0 18%, transparent 18% 26%, #e7e4f7 26% 40%, transparent 40% 46%, #8e8ae9 46% 66%, transparent 66% 72%, #d9d9d9 72%); clip-path: polygon(50% 0, 100% 30%, 100% 70%, 50% 100%, 0 70%, 0 30%); }
+body[data-device="tablet"] .mk-stack .iso, body[data-device="mobile"] .mk-stack .iso { grid-column: 1 / -1; order: -1; max-width: 280px; width: 100%; justify-self: center; }
+.mk-stack .col b { display: block; padding-bottom: 8px; border-bottom: 2px solid #111; font: 700 14px/20px var(--raapid-font); color: #21154a; }
+.mk-stack .col .mk-line { margin-top: 12px; }
+.mk-acc { padding: 16px; }
+.mk-acc .it { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid #d9d9d9; font: 700 14px/20px var(--raapid-font); color: #21154a; }
+.mk-acc .it:first-child { border-top: 0; }
+.mk-acc .n { color: #5e58e0; width: 24px; }
+.mk-acc .t { flex: 1; }
+.mk-acc .ic { color: #5e58e0; font-size: 20px; line-height: 1; }
+.mk-acc .body { padding: 0 0 16px 40px; }
+.mk-rows .r { display: grid; gap: 16px; padding: 24px 16px; border-top: 1px solid #d9d9d9; }
+.mk-rows .r:first-child { border-top: 0; }
+body[data-device="desktop"] .mk-rows .r { grid-template-columns: 2fr 5fr 5fr; }
+body[data-device="tablet"] .mk-rows .r { grid-template-columns: 3fr 9fr; }
+body[data-device="tablet"] .mk-rows .r .txt { grid-column: 2; }
+.mk-rows .ic { width: 56px; height: 48px; background: radial-gradient(circle, #8e8ae9 0, #e7e4f7 70%); }
+.mk-ig { display: grid; gap: 24px; padding: 24px 16px; align-items: start; }
+body[data-device="tablet"] .mk-ig { grid-template-columns: 5fr 1fr 6fr; padding: 32px; }
+.mk-ig .stack { aspect-ratio: 523 / 520; background: linear-gradient(180deg, #e3e48a 0 22%, transparent 22% 30%, #b8b5f0 30% 55%, transparent 55% 62%, #cfcfcf 62% 100%); position: sticky; top: 90px; }
+.mk-ig .copy > div { padding-bottom: 32px; }
+.mk-ig .copy .h { font: 700 16px/20px var(--raapid-font); text-transform: uppercase; color: #21154a; padding-bottom: 10px; border-bottom: 2px solid #111; }
+.mk-ig .img { width: 70%; max-width: 280px; margin: 16px auto; aspect-ratio: 16 / 9; }
 
 /* ---------- Kit page: colours tab ---------- */
 :root {
@@ -356,14 +584,20 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
 }
 </style>
 </head>
-<body>
+<body data-device="desktop">
 
 <header class="topbar">
-  <div class="brand"><b>RAAPID UI Kit</b><span>v0.3</span></div>
+  <div class="brand"><b>RAAPID UI Kit</b><span>v0.4</span></div>
   <div class="tabs" role="tablist" aria-label="Kit sections">
     <button type="button" role="tab" id="tab-type" aria-controls="panel-type" aria-selected="true">Typography</button>
     <button type="button" role="tab" id="tab-colours" aria-controls="panel-colours" aria-selected="false">Colours</button>
     <button type="button" role="tab" id="tab-buttons" aria-controls="panel-buttons" aria-selected="false">Buttons</button>
+    <button type="button" role="tab" id="tab-components" aria-controls="panel-components" aria-selected="false">Components</button>
+  </div>
+  <div class="devices" role="group" aria-label="Device">
+    <button type="button" data-device="desktop" aria-pressed="true">Desktop<span>1440</span></button>
+    <button type="button" data-device="tablet" aria-pressed="false">Tablet<span>768</span></button>
+    <button type="button" data-device="mobile" aria-pressed="false">Mobile<span>390</span></button>
   </div>
   <div class="controls">
     <input id="sampleInput" type="text" placeholder="Type to preview across all styles…" aria-label="Preview text">
@@ -379,12 +613,12 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
     <section class="intro">
       <p class="t-eyebrow">Foundations / Typography</p>
       <h1 class="t-h1-light">Typography scale</h1>
-      <p class="t-body-s-regular">Every text style in RAAPID, set in Geist. Click a class name to copy it, click any sample to edit it, or type in the box above to preview your own copy in every style at once.</p>
+      <p class="t-body-s-regular">Every text style in RAAPID, set in Geist. Each style has a size at phone (390), tablet (768) and desktop (1440) and scales smoothly between them; above 1440 it keeps growing in proportion up to 1920. Resize the window to see it. Click a class name to copy it, click any sample to edit it, or type in the box above to preview your own copy in every style at once.</p>
       <div class="facts">
         <div>Typeface<strong>Geist</strong></div>
         <div>Weights<strong>300 · 400 · 500 · 600 · 700</strong></div>
         <div>Styles<strong id="styleCount">—</strong></div>
-        <div>Source<strong>Figma · Typo-scale</strong></div>
+        <div>Sizes<strong>390 · 768 · 1440 (to 1920)</strong></div>
       </div>
     </section>
 
@@ -398,7 +632,325 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
       </div>
     </section>
 
-    <footer>RAAPID-V002 · Figma node 1:1231 · Desktop scale only (no mobile sizes defined yet)</footer>
+    <footer>RAAPID-V002 · Figma node 1:1231 · Sizes shown as phone 390 · tablet 768 · desktop 1440</footer>
+  </main>
+</div>
+
+<div id="panel-components" role="tabpanel" aria-labelledby="tab-components" hidden>
+  <main class="btn-page">
+    <section class="intro">
+      <p class="t-eyebrow">Components / Responsive patterns</p>
+      <h1 class="t-h1-light">Components</h1>
+      <p class="t-body-s-regular">How each RAAPID pattern behaves on Desktop (1440, grows to 1920), Tablet (768–1199) and Mobile (below 768). Use the Desktop · Tablet · Mobile switch at the top to see each version. These rules apply to every template (rulebook 4.1).</p>
+      <div class="facts">
+        <div>Viewing<strong><span data-dev="desktop">Desktop · 1440</span><span data-dev="tablet">Tablet · 768</span><span data-dev="mobile">Mobile · 390</span></strong></div>
+        <div>Grid<strong>12 columns</strong></div>
+        <div>Breakpoints<strong>576 · 768 · 992 · 1200 · 1400 · 1440</strong></div>
+      </div>
+    </section>
+
+    <section class="cmp" id="cmp-grid">
+      <div class="group-head"><h2>Grid &amp; spacing</h2><span data-dev="desktop">1200 and up</span><span data-dev="tablet">768–1199</span><span data-dev="mobile">below 768</span></div>
+      <div class="frame"><div class="frame-label">12-column grid at this size</div><div class="screen" style="padding:16px var(--vx,24px)"><div class="gridviz" style="column-gap:var(--vg,16px)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+      <table class="tok">
+        <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+        <tr><td><code>--page-x</code></td><td><span data-dev="desktop">80 (48 below 1400)</span><span data-dev="tablet">48 (32 below 992)</span><span data-dev="mobile">16</span></td><td>Page side margin</td></tr>
+        <tr><td><code>--grid-gap</code></td><td><span data-dev="desktop">32</span><span data-dev="tablet">32 (24 below 992)</span><span data-dev="mobile">24</span></td><td>Gutter between columns and cards</td></tr>
+        <tr><td><code>--section-y</code></td><td><span data-dev="desktop">64</span><span data-dev="tablet">64 (48 below 992)</span><span data-dev="mobile">40</span></td><td>Top and bottom padding of every section</td></tr>
+        <tr><td><code>--head-gap</code></td><td><span data-dev="desktop">64</span><span data-dev="tablet">56 (48 below 992)</span><span data-dev="mobile">40</span></td><td>Section heading → content</td></tr>
+        <tr><td><code>--space-group</code></td><td><span data-dev="desktop">48</span><span data-dev="tablet">48 (40 below 992)</span><span data-dev="mobile">40</span></td><td>Between groups in a section</td></tr>
+        <tr><td><code>--space-item</code></td><td><span data-dev="desktop tablet">24</span><span data-dev="mobile">16</span></td><td>Eyebrow → heading, text → its link</td></tr>
+        <tr><td><code>--space-close</code></td><td><span data-dev="desktop tablet">16</span><span data-dev="mobile">12</span></td><td>Heading → its paragraph, list items</td></tr>
+        <tr><td><code>--space-pair</code></td><td>8</td><td>Label ↔ value, title ↔ sub-line</td></tr>
+      </table>
+      <ul class="cmp-rules">
+        <li data-dev="tablet"><b>Use the grid, don't just stack:</b> put items side by side wherever they fit (3 stats across, 2 cards per row, image 5 + copy 7).</li>
+        <li data-dev="mobile"><b>Most content spans all 12 columns.</b> Tap targets at least 44 × 44px.</li>
+        <li><b>No single word alone on a line</b> at any size: balanced headings, pretty body text, short last-word pairs kept together. Never fix a break by editing copy.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-header">
+      <div class="group-head"><h2>Header</h2><span>fixed, copied from the master</span></div>
+      <div class="frame"><div class="frame-label">Navigation row</div><div class="screen">
+        <div class="mk-hdr"><div class="mk-logo"></div>
+          <div class="mk-menu" data-dev="desktop"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div style="display:flex;align-items:center;gap:16px"><span class="mk-demo" data-dev="desktop tablet">Request a Demo</span><span class="mk-burger" data-dev="tablet mobile"></span></div>
+        </div></div></div>
+      <ul class="cmp-rules">
+        <li data-dev="desktop"><b>Full menu</b> with mega panels from 1440px; below 1440 it becomes the hamburger.</li>
+        <li data-dev="tablet"><b>Hamburger</b> (24px navy icon, 44px tap area) to the right of the compact <b>Request a Demo</b>, which keeps its label. The menu opens as a full-height white panel.</li>
+        <li data-dev="mobile"><b>Hamburger only.</b> Below 576px "Request a Demo" moves to the bottom of the menu panel as a full primary button. Never icon-only.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-hero">
+      <div class="group-head"><h2>Hero</h2></div>
+      <ul class="cmp-rules">
+        <li data-dev="desktop">Centre 8 of 12 columns, centred text, copy centred vertically in the first screen; scroll cue on the bottom edge.</li>
+        <li data-dev="tablet">Centre 10 of 12, centred text, <b>copy at the top</b> of the hero just under the header.</li>
+        <li data-dev="mobile">Full width, <b>left-aligned</b>, copy at the top of the hero.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-cards">
+      <div class="group-head"><h2>Card row (news, insights, resources)</h2></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">3 tiles in a row</span><span data-dev="tablet">2 columns · odd card starts the next row</span><span data-dev="mobile">Swipe carousel · try the arrows</span></div><div class="screen">
+        <div class="mk-cards" id="mkCards"><div class="mk-card"><div class="mk-ph"></div><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-link"></div></div><div class="mk-card"><div class="mk-ph"></div><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-link"></div></div><div class="mk-card"><div class="mk-ph"></div><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-link"></div></div></div>
+        <div class="mk-nav" data-dev="mobile"><div class="mk-prog"><span id="mkProg"></span></div><div class="mk-btns"><button class="mk-btn prev" type="button" aria-label="Previous" disabled><svg viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></button><button class="mk-btn next" type="button" aria-label="Next"><svg viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></button></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li><b>Image on top, text below</b> at every size. No borders, fills or lines on the cards. Text: a headline in <code>t-body-s-bold</code> (navy), a subline 8px under it in <code>t-body-s-regular</code> (Grey 700), then a text link 16px under that.</li>
+        <li data-dev="desktop">3 equal tiles (<code>col-xl-4</code>), 16:10 images.</li>
+        <li data-dev="tablet">2 columns (<code>col-md-6</code>), 16:10 images; the third card starts the second row on the left.</li>
+        <li data-dev="mobile">Cards 85% wide so the next one peeks in, snapping into place; 4:3 images; no text fade inside the carousel. <b>Carousel controls</b> 40px below: a progress line (1px Grey 150 track, 2px Grey 950 fill) and square 48px Previous (white, Grey 150 border) / Next (RAAPID violet) buttons; the button at either end turns off.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-panel">
+      <div class="group-head"><h2>Image panel (audience)</h2></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Art fills the panel · 1026:521</span><span data-dev="tablet">Full width · 3:1 band</span><span data-dev="mobile">Hugs its text · phone artwork top-right</span></div><div class="screen" style="padding:16px">
+        <div class="mk-panel"><div class="art"></div><div class="txt"><div class="mk-eyebrow">Health Plans</div><div class="mk-h3">Capture risk accurately. Protect appropriate reimbursement.</div></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li><b>No empty bands:</b> crop panels so there's no gap between the image and the text.</li>
+        <li data-dev="mobile">24px padding · eyebrow · 40px · heading at 84% width. Phone artwork is made at 2× the 358 × 220 panel (716 × 440), anchored right, fading in from the left.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-diagram">
+      <div class="group-head"><h2>Diagram (infographic)</h2></div>
+      <div class="frame" data-dev="tablet mobile"><div class="frame-label"><span data-dev="tablet">Sticky scroll · diagram pinned in 5 columns</span><span data-dev="mobile">Heading + line → image → list</span></div><div class="screen">
+        <div class="mk-ig"><div class="stack mk-ph" data-dev="tablet" style="background:none"><div class="stack" style="position:static"></div></div><div data-dev="tablet"></div>
+          <div class="copy"><div><div class="h">Workflows</div><div class="img mk-ph" data-dev="mobile"></div><div class="mk-line s"></div><div class="mk-line s"></div></div><div><div class="h">Intelligence</div><div class="img mk-ph" data-dev="mobile"></div><div class="mk-line s"></div><div class="mk-line s"></div></div></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li data-dev="desktop">The full diagram with connectors; descriptions open on hover (with pulse dots) for mouse users.</li>
+        <li data-dev="tablet"><b>Sticky scroll:</b> the diagram stays pinned in the left 5 columns while the copy scrolls in the right 6. Each layer slides up and locks onto the one above as its topic passes; the first layer is in as soon as the diagram is on screen.</li>
+        <li data-dev="mobile">Each part of the diagram is its own image (max 280px, centred) between its heading and its list. Each image plays the moment it's on screen.</li>
+        <li data-dev="tablet mobile">Descriptions are always visible; no hover dots.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-t2-banner">
+      <div class="group-head"><h2>Hero: T2 banner style</h2><span>inner pages, first used in T2</span></div>
+      <ul class="cmp-rules">
+        <li>Header + hero fill the first screen. A banner image runs edge to edge behind the hero, fading into the white page at the top and bottom (no hard edges).</li>
+        <li data-dev="desktop">Eyebrow, H1 (<code>t-h1-light</code> + <code>t-h1-bold</code>), lede (max 600px, Grey 700) and primary CTA in the <b>left 7 of 12 columns</b> (<code>col-lg-7</code>), on the image's empty left side. Scroll cue on the bottom edge. 992–1439: the image is scaled to 88% so it clears the heading.</li>
+        <li data-dev="tablet mobile">Copy on white at the top, full width; then the artwork floats whole on white (no fade or overlay), content width up to 600px, 48px clear above and below so it stays off the logo strip. No scroll cue.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-photo-tag">
+      <div class="group-head"><h2>Photo tag (01 / 04)</h2><span>first used in T2 Solutions</span></div>
+      <div class="frame"><div class="frame-label">Numbered photo in a series</div><div class="screen" style="padding:16px">
+        <div class="mk-photo"><span class="mk-tag"><b>01</b>&nbsp;/ 04</span></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li>A white box, <b>32px tall, 12px side padding</b>, square corners, in the photo's top-left corner, <code>--space-item</code> (24 / 16px) from both edges.</li>
+        <li><code>t-eyebrow</code>: the current number in RAAPID Violet, " / total" in Grey 550. Two digits always (01, 02 …). Decorative: <code>aria-hidden="true"</code>.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-check-list">
+      <div class="group-head"><h2>Check list (points under a heading)</h2><span>first used in T2 Solutions</span></div>
+      <div class="frame"><div class="frame-label">Dash · title over description · lines</div><div class="screen">
+        <ul class="mk-check"><li><div><div class="mk-line"></div><div class="mk-line s"></div></div></li><li><div><div class="mk-line"></div><div class="mk-line s"></div></div></li><li><div><div class="mk-line"></div><div class="mk-line s"></div></div></li><li style="border:0;padding:0"><div><div class="mk-link" style="margin-top:8px"></div><div class="after"></div></div></li></ul>
+      </div></div>
+      <ul class="cmp-rules">
+        <li>Each point: a <b>12 × 2px RAAPID Violet dash</b> in its own 12px column (16px gap), then the title in <code>t-body-s-bold</code> navy with the description 4px under it in <code>t-body-s-regular</code> Grey 700. 16px above and below each point.</li>
+        <li><b>Approved line exception (rulebook 7.5):</b> 1px Grey 150 lines between the points and under the last one; from 1200px a line also sits above the first point, and every point gets 20px above and below (so the first point's text sits 20px under its top line). The text link follows, then a <b>2px Grey 950 line</b> closes the item and separates it from the next one, centred in the gap (64 / 48 / 40px above and below).</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-testimonial">
+      <div class="group-head"><h2>Testimonial panel + carousel controls</h2><span>first used in T2, also T3</span></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Quote left 7/12 · art right</span><span data-dev="tablet mobile">Quote on top · art below</span></div><div class="screen" style="padding:16px">
+        <div class="mk-quote"><div class="art"></div><div class="txt"><div class="mk-line"></div><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-line s" style="width:30%;margin-top:24px;background:#21154a"></div></div></div>
+        <div class="mk-nav" style="padding:24px 0 8px"><span class="mk-count"><b>01</b> / 03</span><div class="mk-prog"><span style="width:33%"></span></div><div class="mk-btns"><button class="mk-btn prev" type="button" aria-label="Previous" disabled><svg viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></button><button class="mk-btn next" type="button" aria-label="Next"><svg viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></button></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li><b>One fixed Grey 50 panel</b> with the glass quote-mark artwork (<code>bg-quote-marks</code>); the arrows <b>cross-fade</b> the quote and name in place (0.45s), so the panel never moves or changes height.</li>
+        <li data-dev="desktop">Padding 48 / 64px, at least 320px tall. Quote in <code>t-body-l-light</code> in the left 7 of 12 parts; role in <code>t-body-s-bold</code> navy, organisation under it in <code>t-body-s-regular</code> Grey 550. Art on the right, full panel height.</li>
+        <li data-dev="tablet">Quote and name at the top, art across the bottom (220px tall); padding 40 / 40 / 200px.</li>
+        <li data-dev="mobile">Quote and name at the top, art across the bottom (172px tall); padding 16 / 16 / 152px.</li>
+        <li><b>Controls (all sizes, 24px under the panel):</b> the count (<code>t-eyebrow</code>, current number navy, " / total" Grey 550), the progress line (1px Grey 150 track, 2px Grey 950 fill), then the home page's square 48px buttons: Previous white with a Grey 150 border, Next RAAPID Violet; off at either end; navy when pressed or hovered. Left and right arrow keys work too.</li>
+        <li><b>Article carousel</b> (T2 Insights) uses the same controls under a row of whole cards (3 from 1200, 2 from 768, 1 on phones); the count shows the first card in view. The card link sits at the bottom of each card so the links line up across the row, at least 16px (12px on phones) under the description.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-form">
+      <div class="group-head"><h2>Form fields + Footer 2</h2><span>inner pages, first used in T2</span></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Copy 6/12 · form 5/12 from column 8 · footer links below</span><span data-dev="tablet mobile">Copy, then the form, then the footer links</span></div><div class="screen" style="padding:16px">
+        <div class="mk-form"><div><div class="h"></div><div class="l"></div><div class="l" style="width:70%"></div></div>
+          <div class="f"><div class="mk-fields"><div class="mk-ff">First name*</div><div class="mk-ff on">Last name*</div><div class="mk-ff">Business email*</div><div class="mk-ff">Organization name*</div><div class="mk-ff full">Phone (optional)</div></div><span class="btn-mk">Request a Demo</span></div>
+          <div class="links">Footer links (master)</div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li><b>Form fields:</b> no box, one 1px line under each field (Grey 150 on white, Indigo 700 on navy). Labels in <code>t-link-xs-medium</code> sit inside the field at rest (Grey 550 / Violet 150) and glide up above it on focus or once filled (Grey 950 / Violet 300; violet while typing). Typed text in <code>t-body-s-regular</code>. A 2px violet line draws across under the active field; a small violet tick appears once a field is valid. Required fields end in a violet "*". 32px between fields; 2 per row, 1 per row below 768 and between 992 and 1199. Consent line in <code>t-body-xs-regular</code>, then the primary submit.</li>
+        <li><b>Footer 2</b> (inner pages with a form; the user says per template whether it gets Footer 1 or 2): the master footer, but its headline + CTA are replaced by the copy (<code>t-h1-light</code> + bold, white; lede Violet 150) in 6 columns and the form in 5 columns from column 8. The glass tubes sit bottom-left of the form block instead of the top-right corner, under a Midnight Indigo overlay (35% → 70% left to right; 50% below 992px) so the copy and the form stay clear. Links, drop-downs and the bottom bar are the master's, unchanged.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-t3-hero">
+      <div class="group-head"><h2>Hero: split head + image banner</h2><span>inner pages, first used in T3 (layout changed 9 Dec 2026)</span></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Heading 6/12 left · lede + CTA 6/12 right · banner full width</span><span data-dev="tablet">Stacked, left-aligned · banner 2:1</span><span data-dev="mobile">Stacked, left-aligned · banner 16:10</span></div><div class="screen">
+        <div class="mk-t3head"><div class="mk-line s" style="width:30%"></div><div class="split"><div><div class="mk-line" style="height:16px"></div><div class="mk-line" style="height:16px;width:70%"></div></div><div><div class="mk-line s"></div><div class="mk-line s"></div><div class="mk-line s" style="width:60%"></div><span class="mk-demo">Request a Demo</span></div></div></div><div class="mk-banner"></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li>On white: eyebrow, H1 (<code>t-h1-light</code> + <code>t-h1-bold</code>), lede and primary CTA, then a <b>full-width image banner</b> with square corners, image only (no text on it), <code>--space-group</code> below the CTA.</li>
+        <li>Everything left-aligned. The eyebrow runs across the full width; under it, 24px down, the H1 sits on the left and the lede + CTA on the right.</li>
+        <li data-dev="desktop">H1 in 6 of 12 columns (<code>col-lg-6</code>); lede (Grey 700) and CTA in the other 6, the lede starting level with the top of the H1. Banner <code>clamp(400px, 32vw, 600px)</code> tall, image <code>object-fit: cover</code>, on Grey 50.</li>
+        <li data-dev="tablet">Below 992px everything stacks full width: eyebrow, H1, lede, CTA; banner at 2:1.</li>
+        <li data-dev="mobile">Stacked full width, as on tablet; banner at 16:10.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-goals">
+      <div class="group-head"><h2>Image frame + check rows</h2><span>first used on the Medical Coding page, then T3</span></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Heading 9/12 · image 5/12 · rows 7/12</span><span data-dev="tablet mobile">Image on top · rows below</span></div><div class="screen">
+        <div class="mk-goals"><div class="h"><div></div></div><div class="boxes" style="grid-template-columns:5fr 7fr"><div class="box" style="background:#e1e1e9;min-height:160px"></div><div><div class="mk-rows"><div class="r" style="grid-template-columns:5fr 7fr"><div class="mk-line" style="background:#21154a"></div><div class="mk-line s"></div></div><div class="r" style="grid-template-columns:5fr 7fr"><div class="mk-line" style="background:#21154a"></div><div class="mk-line s"></div></div><div class="r" style="grid-template-columns:5fr 7fr"><div class="mk-line" style="background:#21154a"></div><div class="mk-line s"></div></div></div></div></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li>Section heading (<code>t-h1-light</code> + <code>t-h1-bold</code>) across 9 of 12 columns; an optional primary CTA may sit at the right of the heading row when the content has one.</li>
+        <li data-dev="desktop">Image frame in 5 columns (Grey 100 behind, <code>object-fit: cover</code>, at least 420px tall) beside the rows in 7 columns; both stretch to the same height.</li>
+        <li><b>Rows:</b> each row is split 5 : 7, title on the left after the check-list dash (12 × 2px RAAPID Violet, 16px gap; <code>t-body-s-bold</code> navy), text on the right, <b>top-aligned with the title</b> (<code>t-body-s-regular</code> Grey 700). 24px / 16px padding; a 1px Grey 150 line above the first row and between rows; Grey 50 on hover or keyboard focus. Rows share the height equally.</li>
+        <li data-dev="tablet">Image full width on top (at least 360px tall), rows below, still 5 : 7.</li>
+        <li data-dev="mobile">Image at least 280px tall; in each row the text drops under its title.</li>
+        <li><b>Line-bullet list</b>, approved 9 Dec 2026 (first used on T3 · RADV Audit Readiness): when a row's text is a list, it replaces the paragraph on the right. Each bullet is an <b>8 × 1px Grey 950 line</b>, 12px from the top of the text, with the text indented 20px (12px gap after the line). <code>t-body-s-regular</code> Grey 700, <b>8px between items</b>; wrapped lines align with the text, not the bullet. Rows may hold different numbers of bullets. Inline links inside follow the inline-link rule (violet, underline on hover).</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-cap-band">
+      <div class="group-head"><h2>Capabilities band (stacking cards)</h2><span>approved 9 Dec 2026, first used on T3 · Retrospective Risk Adjustment</span></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Full-bleed navy band · cards pin and stack · title 5/12, bullets from column 7</span><span data-dev="tablet">Cards pin and stack · title, then bullets below</span><span data-dev="mobile">Cards simply stack · no pinning</span></div><div class="screen">
+        <div style="background:#21154A;padding:24px 16px"><div class="mk-line" style="background:#fff;width:55%;height:14px;margin-bottom:20px"></div><div style="border-top:1px solid #4D446E;padding:16px 0;display:grid;grid-template-columns:5fr 1fr 6fr;gap:12px;background:#21154A;margin-top:0px"><div><div style="width:20px;height:20px;background:#CEDE00;margin-bottom:10px"></div><div class="mk-line" style="background:#fff;width:80%;height:10px"></div></div><div></div><div><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:12px;height:2px;background:#CEDE00;flex:none"></span><div class="mk-line s" style="background:#adadad;margin:0;flex:1"></div></div><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:2px;background:#CEDE00;flex:none"></span><div class="mk-line s" style="background:#adadad;margin:0;width:70%"></div></div></div></div><div style="border-top:1px solid #4D446E;padding:16px 0;display:grid;grid-template-columns:5fr 1fr 6fr;gap:12px;background:#21154A;margin-top:-4px"><div><div style="width:20px;height:20px;background:#CEDE00;margin-bottom:10px"></div><div class="mk-line" style="background:#fff;width:80%;height:10px"></div></div><div></div><div><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:12px;height:2px;background:#CEDE00;flex:none"></span><div class="mk-line s" style="background:#adadad;margin:0;flex:1"></div></div><div style="display:flex;gap:8px;align-items:center"><span style="width:12px;height:2px;background:#CEDE00;flex:none"></span><div class="mk-line s" style="background:#adadad;margin:0;width:70%"></div></div></div></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li><b>Band:</b> full-bleed RAAPID Navy, padded <code>1.5 × --section-y</code> top and bottom, same side margins as the FAQ band. Heading in <code>t-h1-light</code> + <code>t-h1-bold</code>, White. As the band scrolls in it grows from 95% to full width (eased).</li>
+        <li><b>Cards:</b> one per capability, in the band's own navy, square corners, no numbers. Each card: a 3D icon on top (<b>64px</b> tall, max 84px wide; <b>52px</b> / max 72px on phones), the title in <code>t-h2-light</code> White, and a bullet list in <code>t-body-s-regular</code> <b>Grey 250</b> (approved for this band). Bullets: <b>12 × 2px Signal Green dash</b>, text indented 28px, 24px between items (16px below 992px), list starting 8px down so its first line sits level with the title.</li>
+        <li><b>Lines:</b> a 1px Indigo 700 line above each card (lines on dark, 7.5); it fades into the navy as the next card covers it, so a settled stack leaves no lines behind.</li>
+        <li data-dev="desktop">Title in columns 1–5, bullets from column 7 to the end, icon above the title. From 768px wide and 700px tall each card pins as you scroll, 20px lower than the one before; the covered card eases back to 96%. All cards are as tall as the tallest.</li>
+        <li data-dev="tablet">Below 992px the title and bullets run full width, bullets under the title; pinning still runs when the window is at least 700px tall.</li>
+        <li data-dev="mobile">No pinning and no scale effect on the cards: they stack in order.</li>
+        <li>Reduced motion: no scale, no easing; the cards stack normally.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-coverage">
+      <div class="group-head"><h2>Coverage cards (two columns)</h2><span>approved 9 Dec 2026, first used on T3 · Medical Coding</span></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Inset 1090px · two cards 6/6 · art panel, dash list, payment line</span><span data-dev="tablet">One card per row · panel 7:2</span><span data-dev="mobile">One card per row · panel hugs its text</span></div><div class="screen">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:24px 16px"><div><div style="background:#e1e1e9;aspect-ratio:1026/430;position:relative;padding:12px"><div class="mk-line" style="background:#21154a;width:45%;height:10px"></div><div class="mk-line s" style="width:55%;background:#111"></div><div style="position:absolute;right:10px;bottom:8px;width:34%;height:60%;background:linear-gradient(135deg,#ab9cff,#5b4bdb);opacity:.7"></div></div><div style="padding:12px 0"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:12px;height:2px;background:#5b4bdb;flex:none"></span><div class="mk-line s" style="margin:0;flex:1"></div></div><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:12px;height:2px;background:#5b4bdb;flex:none"></span><div class="mk-line s" style="margin:0;flex:1"></div></div><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:12px;height:2px;background:#5b4bdb;flex:none"></span><div class="mk-line s" style="margin:0;flex:1"></div></div><div class="mk-line s" style="background:#5b4bdb;width:40%"></div></div></div><div><div style="background:#e1e1e9;aspect-ratio:1026/430;position:relative;padding:12px"><div class="mk-line" style="background:#21154a;width:45%;height:10px"></div><div class="mk-line s" style="width:55%;background:#111"></div><div style="position:absolute;right:10px;bottom:8px;width:34%;height:60%;background:linear-gradient(135deg,#ab9cff,#5b4bdb);opacity:.7"></div></div><div style="padding:12px 0"><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:12px;height:2px;background:#5b4bdb;flex:none"></span><div class="mk-line s" style="margin:0;flex:1"></div></div><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:12px;height:2px;background:#5b4bdb;flex:none"></span><div class="mk-line s" style="margin:0;flex:1"></div></div><div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="width:12px;height:2px;background:#5b4bdb;flex:none"></span><div class="mk-line s" style="margin:0;flex:1"></div></div><div class="mk-line s" style="background:#5b4bdb;width:40%"></div></div></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li>The home page "Who RAAPID Serves" cards (master <code>.sv-*</code> rules), inset to 1090px with a centred <code>t-h1</code> heading. Two cards side by side from 992px, 64px apart.</li>
+        <li><b>Art panel:</b> Grey 100, the artwork at the right (made at 1026 × 517, 2×). Card heading <code>t-h3-semibold</code> navy and its subtext <code>t-body-s-regular</code> <b>Grey 950</b> (text on the art panel must stay readable: Grey 550 on Grey 100 is only 4.1:1), together at the top-left, 20px apart.</li>
+        <li><b>List:</b> no lines between points; each point has the <b>12 × 2px violet dash</b> (16px gap), <code>t-body-s-regular</code> Grey 950, 8px between points. A 1px Grey 150 line above and below the list.</li>
+        <li><b>Payment line</b> under the list: the label in bold violet ("Payment Classification:"), the rest <code>t-body-s-regular</code> Grey 950.</li>
+        <li><b>Text never runs over the artwork (all widths, 9 Dec 2026):</b> the artwork keeps its own shape at the right of the panel, on plain Grey 100 (it fades in over its first 20%); the card text takes the left 68% and the heading breaks one word per line ("Inpatient / Coding") so both cards match; the panel grows to fit its text.</li>
+        <li data-dev="desktop">768–1599px: panel at least 200px tall, 24px padding, artwork a fixed 200px tall at the bottom-right. From 1600px the artwork is 240px tall at the bottom-right.</li>
+        <li data-dev="tablet">Cards stack; panel at least 200px tall, 24px padding, artwork a fixed 200px tall at the bottom-right.</li>
+        <li data-dev="mobile">Cards stack; 16px padding all round; the artwork is a fixed 128px tall in the bottom-right corner, so it does not grow as the text wraps.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-workflow">
+      <div class="group-head"><h2>Workflow infographic (3D stack)</h2><span>first used in T3 How It Works</span></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Platform · 3D stack · Your Teams; outcome on top, data below</span><span data-dev="tablet">Stack on top · Platform and Teams side by side</span><span data-dev="mobile">Stack on top · one column</span></div><div class="screen">
+        <div class="mk-stack"><div class="col"><b>RAAPID Platform</b><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-line"></div><div class="mk-line s"></div></div><div class="iso"></div><div class="col"><b>Your Teams</b><div class="mk-line"></div><div class="mk-line s"></div><div class="mk-line"></div><div class="mk-line s"></div></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li>Same idea as the home page platform stack, built in isometric 3D: a grey foundation (the data), a violet platform layer, a light violet evidence band, and Signal Green tiles numbered 01, 02, 03 for the steps (<code>t-h4-bold</code>). The 3D layers are CSS stand-ins until final art is supplied.</li>
+        <li>Column heads in <code>t-h4-bold</code> navy over a <b>2px Grey 950 line</b> (diagram lines, rulebook 7.5). Items: number in violet, title <code>t-body-m-bold</code> navy, text <code>t-body-xs-regular</code> Grey 700, 1px Grey 150 lines between items, <b>20px between every line and its text</b>. Thin connectors run from the columns into the stack.</li>
+        <li data-dev="desktop">Grid <code>1fr 485px 1fr</code>: what RAAPID does on the left, the stack in the middle, what your teams do on the right; the outcome above the stack and the data under a 2px line below it. Hovering an item lifts its tile and turns its title violet.</li>
+        <li data-dev="tablet">Stack on top, then the data, then the two columns side by side, then the outcome. No connectors.</li>
+        <li data-dev="mobile">Stack on top (scaled to 70%), then everything in one column; the data list in two columns without "|" separators.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-accordion">
+      <div class="group-head"><h2>Accordion (steps and FAQ)</h2><span>first used in T3</span></div>
+      <div class="frame"><div class="frame-label">Numbered (steps) · plain (FAQ)</div><div class="screen">
+        <div class="mk-acc"><div class="it"><span class="n">01</span><span class="t">Step title</span><span class="ic">−</span></div><div class="body"><div class="mk-line s"></div><div class="mk-line s"></div></div><div class="it"><span class="n">02</span><span class="t">Step title</span><span class="ic">+</span></div><div class="it"><span class="t">Question without a number</span><span class="ic">+</span></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li>Native <code>&lt;details&gt;</code> items: title in <code>t-body-m-bold</code> navy (no underline on hover), a 24px violet <b>+</b> that turns into <b>−</b> when open, 24px padding above and below the title. 1px Grey 150 lines between items only. Body in <code>t-body-s-regular</code> Grey 950, max 760px; bulleted bodies use violet markers.</li>
+        <li><b>Steps:</b> a violet number (01, 02 …) in a 32px column before the title; the body lines up with the title; the first item starts open.</li>
+        <li><b>FAQ:</b> no numbers, all closed. Questions in <code>t-body-m-regular</code> navy; answers in <code>t-body-s-regular</code> <b>Grey 700</b>. The FAQ section sits in a <b>full-bleed Grey 50 band</b> (96 / 72 / 60px padding) so it separates from the section above; Grey 550 keeps 4.9:1 on it. Each question is a box with 24px side padding (16px on phones) and 8px between an open question and its answer, that <b>fills Grey 100 on hover</b> (and on keyboard focus); while filled, the answer turns Grey 950 to keep contrast. From 1200 the heading sits in 5 of 12 columns (6 from 1400) and stays pinned while the questions scroll beside it; below 1200 the heading is on top and the list full width. Add FAQ structured data (JSON-LD) to the page head.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-mc-v002">
+      <div class="group-head"><h2>T3 split hero · Goals band (dark) · FAQ help card</h2><span>first used in T3 Medical Coding, 14 Dec 2026 · on all T3s</span></div>
+      <ul class="cmp-rules">
+        <li><b>T3 split hero:</b> eyebrow, H1, lede (max 760px) and the CTA row in 6 columns, 1 empty column, the image in the last 5 (centred, light Midnight Indigo drop shadow). CTA row: primary "Request a Demo" plus a text link, 24px under the lede, 48px between them. From 992px the hero fills the first screen under the header. Below 992px: copy, then the image full width 24px further down.</li>
+        <li><b>Goals band (dark):</b> full-bleed Midnight Indigo, padding 1.5 × <code>--section-y</code>; heading in White; 96 / 84 / 72 / 60px from the heading to the goals. Four goals in 2 × 2 (from 1200 in the right 10 columns: columns 3–7 and 8–12), 48px apart across and down (32px across on phones). Each goal: a 1px Indigo 700 line above (2px Signal Green on hover), 24px to the title in <code>t-h3-light</code> White (key words on line 1; on tablet the title wraps naturally), 24px to the text in <code>t-body-s-regular</code> <b>Grey 250</b> (as the Capabilities band). No fills. Two goals with bullet lists (RADV): 2 columns; bullets Grey 250 with 12 × 2px Signal Green dashes, 16px apart; inline links Violet 300.</li>
+        <li><b>FAQ help card:</b> under the FAQ heading, 48px down: a White card (max 520px, 24px padding) on the Grey 50 band with a <code>t-body-l-bold</code> navy title, 16px to a <code>t-body-s-regular</code> Grey 700 line, 24px to a compact primary button (<code>rb-primary rb-compact</code>).</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-t4">
+      <div class="group-head"><h2>Four stats · Serves with open rows</h2><span>approved 16 Dec 2026, first used on T4 Clinical Intelligence Platform</span></div>
+      <ul class="cmp-rules">
+        <li><b>Four stats with a heading:</b> section heading in <code>t-h1-light</code> + <code>t-h1-bold</code>, centred (left-aligned on phones), then <code>--head-gap</code> to the stats. Each stat: number in <code>t-display-m</code> RAAPID Violet, label in <code>t-body-s-regular</code> Grey 700, 8px apart, left-aligned, no lines; labels wrap naturally. Grid <code>col-12 col-md-6 col-xl-3</code>.</li>
+        <li data-dev="desktop">Four across, page margin to page margin.</li>
+        <li data-dev="tablet">2 × 2.</li>
+        <li data-dev="mobile">One per row, label under its number.</li>
+        <li><b>Who RAAPID Serves, open rows (variation):</b> the home module's two cards (Grey 100 art panel, 1090px inset), but each list row opens in place: the accordion's violet + on the right instead of the arrow; row padding 24px (16px on the left), title <code>t-link-s-regular</code> Grey 950. Hover and open fill the row with the module's hover colour; the open title turns navy bold, and the opened part shows a <code>t-body-s-regular</code> Grey 700 line and an "Explore …" text link, 16px apart, 24px padding below. Lines between rows as the home module. Use it when each service needs a one-line description before its link.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-search">
+      <div class="group-head"><h2>Header search box · Search results</h2><span>approved 16 Dec 2026, first used on T12 Search Results</span></div>
+      <ul class="cmp-rules">
+        <li><b>Header search (wide panel, updated 16 Dec 2026):</b> the search icon in the indigo strip opens a White panel, full width, directly under the header (the header stays in view; the page cannot scroll behind it). The page below is blurred (16px) under a 55% Grey 50 veil. Content in the 1090px reading column: the search field in <code>t-h2-light</code> navy (Grey 550 placeholder "Search RAAPID", Violet caret) with a 32px Grey 550 search icon (24px on phones) and a 44px close button, on a 1px Grey 150 underline with 24px below the text; then <code>--space-group</code> to "Popular searches" (<code>t-eyebrow</code> Grey 550), 8px, and one row per search: violet text-link arrow, 16px, label in <code>t-link-s-medium</code> Grey 950, 44px rows; hover and focus turn the row violet and nudge the arrow 4px. While typing, a "Search for “…”" row sits above the label. Enter, that row or a popular search opens the Search results page (<code>?q=</code>). Closes with the close button, Esc, a click on the blurred page or the search icon; focus returns to the icon. Panel padding <code>--space-group</code> top, <code>--section-y</code> bottom (24 / 48 on phones); slides in 12px and fades over 0.35s (no motion with reduced motion).</li>
+        <li><b>Search results page:</b> first section padding 1.2 × <code>--section-y</code>. Search field: Grey 50 bar, min 72px tall, 2px violet bottom line, search icon, typed text in <code>t-body-l-regular</code> Grey 950, "× Clear" (back to the start page); 44px tap targets. Popular searches under it, <code>--space-item</code> down, as underlined Grey 950 links in a row (violet on hover).</li>
+        <li><b>Results layout (992+):</b> 1.5 × <code>--section-y</code> under the field. Columns 1–4, sticky: "Displaying N results for" in <code>t-body-m-regular</code> Grey 700, the term in <code>t-body-l-bold</code> navy 8px under it, then the filter box (Grey 50, no border, <code>--space-group</code> × 48px padding): "Filter by" label, Section and Topic drop-downs and Sort by, 56px rows with 1px Grey 150 lines between, then "Clear filters". Results from column 6 to 12 (pulled 15% of the gap closer to the filters).</li>
+        <li><b>Result row:</b> title in navy with the violet arrow 12px after it (violet title and arrow nudge on hover), description <code>t-body-s-regular</code> Grey 700 (max 760px) 8px below, path line in Grey 550 16px below that ("Section · Page"). <code>--space-item</code> above and below each row, 1px Grey 150 lines between rows only.</li>
+        <li><b>Drop-down panel:</b> White, 1px Grey 150 border with a Grey 950 top edge (as the mega panels), <code>--space-close</code> × <code>--space-item</code> padding, options 44px tall (violet when chosen). <b>Tick box:</b> 20px square, 1px Grey 550 border; ticked: violet fill with a white tick; counts in Grey 550.</li>
+        <li><b>Phone and tablet (below 992):</b> the filter box becomes a full-width bar that sticks under the header: White, 1px Grey 150 lines above and below and between its two halves, "Filter by" | "Sort by", 56px tall. Filter by opens a full-screen White panel (title + close, tick-box groups, then Clear filters and a primary "Show N results" button pinned at the bottom); Sort by opens a short list under the bar.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-legal">
+      <div class="group-head"><h2>Legal page layout (contents · sections · current-section bar)</h2><span>approved 16 Dec 2026, first used on T15 Terms of Service and Privacy Policy</span></div>
+      <ul class="cmp-rules">
+        <li><b>Layout (992+):</b> contents list in columns 1–3, top-aligned with the H1, sticky under the header and scrollable on its own. H1, "Last updated" and the text from column 5 (to 12 at 992–1199, to 11 from 1200). Left-aligned throughout; body section padding 1.5 × <code>--section-y</code> at the bottom.</li>
+        <li><b>Head:</b> H1 in the Light + Bold pairing; <code>--head-gap</code> to a 1px Grey 150 line, <code>--space-item</code> to "Last updated:" (Grey 550 label, Grey 700 date), then <code>--head-gap</code> to the intro (<code>t-body-s-regular</code> Grey 700, <code>--space-close</code> between paragraphs).</li>
+        <li><b>Contents list:</b> one row per section: violet number (32px column) + title in Grey 700, 12px above and below (44px rows), 1px Grey 150 lines between. The section being read: navy title in <code>t-link-xs-medium</code> with a 2px violet bar 16px to its left. Hidden below 992.</li>
+        <li><b>Sections:</b> <code>--head-gap</code> apart, space only (no lines). Heading: violet <code>t-h3-light</code> number + navy <code>t-h3-semibold</code> title, 16px apart, baseline-aligned; <code>--space-item</code> to the text; paragraphs and list items in <code>t-body-s-regular</code> Grey 700, <code>--space-close</code> apart; sub-heads navy, <code>--space-group</code> above. Bullets use the check-list dash.</li>
+        <li><b>Definitions:</b> one row per term: term in navy bold on the left (176–235px column, scaling with the type), definition in Grey 700 on the right, <code>--grid-gap</code> apart; <code>--space-close</code> above and below, 1px Grey 150 lines between rows. Phones: term above its definition. <b>Cookies:</b> one row per cookie, name in navy, then Type / Administered by / Purpose as Grey 550 label + Grey 700 value pairs (8px apart, values on the definition column); <code>--space-item</code> above and below, 1px Grey 150 lines between.</li>
+        <li><b>Callout:</b> Grey 50 box, 32px padding (24px on phones), <code>t-body-l-light</code> Grey 700. <b>Contact box:</b> the home page partners strip (Grey 50, <code>t-body-l-bold</code> navy lead, <code>t-body-l-light</code> Grey 700 sentence with the link inline).</li>
+        <li><b>Current-section bar (below 992):</b> appears once the text starts, fixed under the header (moves with it): White, 1px Grey 150 line below, 12px padding to a 48px bar on the page margins; violet number + navy section title (one line, cut with …) and the accordion's violet + on the right. Tapping opens the full contents list under it (max 64% of the screen, scrolls on its own, 8px rows, no lines).</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-rows">
+      <div class="group-head"><h2>Index rows (icon · heading · text)</h2><span>first used in T2 and T3</span></div>
+      <div class="frame"><div class="frame-label"><span data-dev="desktop">Icon 2 · heading 5 · text 5</span><span data-dev="tablet">Icon 3 · heading and text 9</span><span data-dev="mobile">Icon, heading, text stacked</span></div><div class="screen">
+        <div class="mk-rows"><div class="r"><div class="ic"></div><div class="mk-line" style="height:14px;background:#21154a"></div><div class="txt"><div class="mk-line s" style="width:100%"></div><div class="mk-line s"></div></div></div><div class="r"><div class="ic"></div><div class="mk-line" style="height:14px;background:#21154a"></div><div class="txt"><div class="mk-line s" style="width:100%"></div><div class="mk-line s"></div></div></div></div>
+      </div></div>
+      <ul class="cmp-rules">
+        <li>Inside the 1090px inset. Each row: a 3D glass icon (with the home page float), the heading in <code>t-h3-semibold</code> navy, the text in <code>t-body-s-regular</code> Grey 700 (max 460px). 1px Grey 150 lines between rows only; <code>--space-group</code> above and below each line.</li>
+        <li data-dev="desktop">On the grid: icon <code>col-lg-2</code>, heading <code>col-lg-5</code>, text <code>col-lg-5</code>, all starting on the same line.</li>
+        <li data-dev="tablet">Icon <code>col-md-3</code> spanning two rows; heading and text <code>col-md-9</code>, stacked beside it.</li>
+        <li data-dev="mobile">Icon, heading and text stacked.</li>
+      </ul>
+    </section>
+
+    <section class="cmp" id="cmp-footer">
+      <div class="group-head"><h2>Footer 1</h2><span>fixed, copied from the master · home and pages without a form</span></div>
+      <div class="frame"><div class="frame-label">Link area</div><div class="screen">
+        <div class="mk-foot">
+          <div data-dev="desktop tablet" class="cols"><div><b>Health Plans</b>Links…</div><div><b>Providers</b>Links…</div><div><b>Platform</b>Links…</div><div><b>Pages</b>Insights…</div><div><b>About</b>Links…</div><div><b>Contact Us</b>Phone…</div></div>
+          <div data-dev="mobile"><div class="acc">Health Plans</div><div class="acc">Providers &amp; Health Systems</div><div class="acc">Platform</div><div class="acc">About</div><div class="pages"><span>Insights</span><span>Customer Login</span><span>RAAPID Labs</span><span>Contact</span></div></div>
+        </div></div></div>
+      <ul class="cmp-rules">
+        <li data-dev="desktop">6 link columns (2 grid columns each); headline across 8 columns.</li>
+        <li data-dev="tablet">3 columns per row; the headline spans 9 of 12 columns into the glass art; bottom bar on two rows.</li>
+        <li data-dev="mobile">Link groups fold into drop-downs (Indigo 700 lines, Violet 300 chevrons); the page links sit in <b>two columns</b>; Contact Us and the social icons stay open.</li>
+      </ul>
+    </section>
   </main>
 </div>
 
@@ -427,7 +979,8 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
         <button type="button" class="sup-chip" data-copy="#E1E1E9"><span class="sup-swatch"><span style="background:#E1E1E9;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 100</strong><span>#E1E1E9</span><span>Buyer panels, partners strip</span></span></button>
         <button type="button" class="sup-chip" data-copy="#D9D9D9"><span class="sup-swatch"><span style="background:#D9D9D9;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 150</strong><span>#D9D9D9</span><span>All dividers and borders</span></span></button>
         <button type="button" class="sup-chip" data-copy="#B8B6C2"><span class="sup-swatch"><span style="background:#B8B6C2;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 250</strong><span>#B8B6C2</span><span>Utility bar hover, search placeholder (on Midnight Indigo)</span></span></button>
-        <button type="button" class="sup-chip" data-copy="#6B6B6B"><span class="sup-swatch"><span style="background:#6B6B6B;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 550</strong><span>#6B6B6B</span><span>Secondary text, descriptions, labels</span></span></button>
+        <button type="button" class="sup-chip" data-copy="#6B6B6B"><span class="sup-swatch"><span style="background:#6B6B6B;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 550</strong><span>#6B6B6B</span><span>Labels, counters, captions</span></span></button>
+        <button type="button" class="sup-chip" data-copy="#454545"><span class="sup-swatch"><span style="background:#454545;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 700</strong><span>#454545</span><span>Body copy on white (descriptions, ledes, sublines), approved 14 Dec 2026</span></span></button>
         <button type="button" class="sup-chip" data-copy="#111111"><span class="sup-swatch"><span style="background:#111111;box-shadow:inset 0 0 0 999px transparent"></span></span><span class="sup-meta"><strong>Grey 950</strong><span>#111111</span><span>Body text, strong rules</span></span></button>
       </div>
     </section>
@@ -462,7 +1015,7 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
       <h1 class="t-h1-light">Buttons</h1>
       <p class="t-body-s-regular">The RAAPID button set, shown on each brand surface. Labels use <b>Link S Medium</b>. Each button is shown in its Default and Hover states; you can also hover any button to try it live. Click a class name to copy it.</p>
       <div class="facts">
-        <div>Variants<strong>Primary · Secondary · Text link · Compact</strong></div>
+        <div>Variants<strong>Primary · Secondary · Text link · Compact · Menu · Carousel</strong></div>
         <div>Surfaces<strong>White · Violet · Navy</strong></div>
         <div>Label<strong>Link S Medium</strong></div>
         <div>Primary fill<strong>RAAPID violet #5E58E0</strong></div>
@@ -484,12 +1037,28 @@ body.on-other #sampleInput, body.on-other #baselineBtn { display: none; }
         <div><dl><dt>Icon hover</dt><dd>Strokes move 3px inwards · 0.3s</dd></dl></div>
       </div>
       <ul class="rules-list">
-        <li><b>One primary per view.</b> Use Primary for the main action (Request a demo); Text link for follow-on actions under content (Explore…, Read…); Secondary where an action needs more weight than a text link but must not compete with the primary.</li>
+        <li><b>One primary per view.</b> Use Primary for the main action (Request a Demo); Text link for follow-on actions under content (Explore…, Read…); Secondary where an action needs more weight than a text link but must not compete with the primary.</li>
         <li><b>Primary is RAAPID violet</b> with white text on white and navy surfaces (and dark photos). On a violet surface it flips to <b>white with navy text</b>, so it never blends into its background.</li>
         <li><b>Hover deepens</b>: violet → navy on white; white → navy on violet; violet → white on navy and dark photos.</li>
         <li><b>Secondary and Text link</b> take the surface's accent: violet on white, white on violet, navy and dark photos.</li>
-        <li><b>Compact</b> is for tight spaces such as the phone header, where the label can be hidden and the icon kept (with an accessible label).</li>
+        <li><b>Compact</b> is for tight spaces such as the header below 1440px. Always keep its label: where the label doesn't fit (below 576px), the button moves into the menu panel instead of shrinking to an icon.</li>
+        <li><b>Menu button (hamburger)</b>, approved 3 Dec 2026: below 1440px the header menu folds behind a 24px three-line icon in navy (44px tap area), placed right of the compact Request a Demo button. It turns into a close (×) icon while the menu is open. Square line ends, 2px strokes.</li>
       </ul>
+      <div style="display:flex;gap:32px;align-items:center;margin-top:24px;color:#21154A">
+        <span style="display:flex;align-items:center;gap:12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span class="t-link-xs-regular">Menu (closed)</span></span>
+        <span style="display:flex;align-items:center;gap:12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="t-link-xs-regular">Menu (open)</span></span>
+      </div>
+      <ul class="rules-list" style="margin-top:32px">
+        <li><b>Carousel controls</b>, approved 4 Dec 2026: for card rows that become a swipe carousel on phones (first used for the news stories). A progress line fills the width: a 1px Grey 150 track with a 2px Grey 950 fill that grows as you swipe. To its right, 24px away, two square 48 × 48 buttons, 8px apart, with the text-link arrow (16 × 14): <b>Previous</b> is white with a 1px Grey 150 border and a navy arrow; <b>Next</b> is filled RAAPID violet with a white arrow. At either end the button there turns off: white, Grey 150 border and Grey 150 arrow. Pressed: navy fill, white arrow. Sits 40px under the cards. Cards are 85% of the screen wide so the next one peeks in, and they snap into place. See it working in Components → Card row (Mobile).</li>
+      </ul>
+      <div style="display:flex;align-items:center;gap:24px;margin-top:24px;max-width:560px">
+        <div style="position:relative;flex:1;height:2px"><div style="position:absolute;left:0;right:0;top:50%;height:1px;background:#D9D9D9"></div><div style="position:absolute;left:0;top:0;height:2px;width:40%;background:#111111"></div></div>
+        <div style="display:flex;gap:8px">
+          <span style="display:grid;place-items:center;width:48px;height:48px;border:1px solid #D9D9D9;background:#fff;color:#D9D9D9;transform:scaleX(-1)"><svg width="16" height="14" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></span>
+          <span style="display:grid;place-items:center;width:48px;height:48px;border:1px solid #5E58E0;background:#5E58E0;color:#fff"><svg width="16" height="14" viewBox="0 0 14.6165 12.7273" aria-hidden="true"><path fill="currentColor" d="M8.25284 12.7273L7.15909 11.6477L11.6619 7.14489H0V5.58239H11.6619L7.15909 1.09375L8.25284 0L14.6165 6.36364L8.25284 12.7273Z"/></svg></span>
+        </div>
+      </div>
+      <p class="t-link-xs-regular" style="margin-top:8px;color:#6B6B6B">Start of the row: Previous off, Next on</p>
     </section>
 
     <section class="group" id="btn-css">
@@ -515,39 +1084,41 @@ const W = { 300: "Light", 400: "Regular", 500: "Medium", 600: "Semi Bold", 700: 
 
 const GROUPS = [
   { name: "Display", note: "Hero numbers & statements", styles: [
-    { name: "Display L Light", cls: "t-display-l", figma: "Display/Dis L (Light)", w: 300, size: 140, lh: 110, ls: -5, sample: "Display L" },
-    { name: "Display M Light", cls: "t-display-m", figma: "Display/Dis M (Light)", w: 300, size: 96, lh: 96, ls: -3, sample: "1M+" },
+    { name: "Display L Light", cls: "t-display-l", figma: "Display/Dis L (Light)", w: 300, ph: [64, 56], tab: [96, 80], size: 140, lh: 110, ls: -5, sample: "Display L" },
+    { name: "Display M Light", cls: "t-display-m", figma: "Display/Dis M (Light)", w: 300, ph: [56, 56], tab: [72, 72], size: 96, lh: 96, ls: -3, sample: "1M+" },
   ]},
   { name: "Headings", note: "Page & section titles", styles: [
-    { name: "H1 Light", cls: "t-h1-light", figma: "Heading/H1/H1 (Light)", w: 300, size: 64, lh: 64, ls: -5, sample: HEAD },
-    { name: "H1 Bold", cls: "t-h1-bold", figma: "Heading/H1/H1 (Bold)", w: 700, size: 64, lh: 64, ls: -5, sample: HEAD },
-    { name: "H2 Light", cls: "t-h2-light", figma: "Heading/H2/H2 (Light)", w: 300, size: 48, lh: 52, ls: -5, sample: HEAD },
-    { name: "H2 Regular", cls: "t-h2-regular", figma: "Heading/H2/H2 (Reg)", w: 400, size: 48, lh: 52, ls: -5, sample: HEAD },
-    { name: "H2 Bold", cls: "t-h2-bold", figma: "Heading/H2/H2 (Bold)", w: 700, size: 48, lh: 52, ls: -5, sample: HEAD },
-    { name: "H3 Semi Bold", cls: "t-h3-semibold", figma: "Heading/H3/H3 (Semi Bold)", w: 600, size: 36, lh: 36, ls: -3, sample: HEAD },
-    { name: "H3 Light", cls: "t-h3-light", figma: "Heading/H3/H3 (Light) — new, not yet in Figma", w: 300, size: 36, lh: 36, ls: -3, sample: HEAD },
-    { name: "H4 Bold Uppercase", cls: "t-h4-bold-upper", figma: "Heading/H4/H4 (Bold UPPER)", w: 700, size: 32, lh: 32, ls: 0, upper: true, sample: SHORT },
+    { name: "H1 Light", cls: "t-h1-light", figma: "Heading/H1/H1 (Light)", w: 300, ph: [40, 44], tab: [52, 52], size: 64, lh: 64, ls: -5, sample: HEAD },
+    { name: "H1 Bold", cls: "t-h1-bold", figma: "Heading/H1/H1 (Bold)", w: 700, ph: [40, 44], tab: [52, 52], size: 64, lh: 64, ls: -5, sample: HEAD },
+    { name: "H2 Light", cls: "t-h2-light", figma: "Heading/H2/H2 (Light)", w: 300, ph: [32, 36], tab: [40, 44], size: 48, lh: 52, ls: -5, sample: HEAD },
+    { name: "H2 Regular", cls: "t-h2-regular", figma: "Heading/H2/H2 (Reg)", w: 400, ph: [32, 36], tab: [40, 44], size: 48, lh: 52, ls: -5, sample: HEAD },
+    { name: "H2 Bold", cls: "t-h2-bold", figma: "Heading/H2/H2 (Bold)", w: 700, ph: [32, 36], tab: [40, 44], size: 48, lh: 52, ls: -5, sample: HEAD },
+    { name: "H3 Semi Bold", cls: "t-h3-semibold", figma: "Heading/H3/H3 (Semi Bold)", w: 600, ph: [28, 32], tab: [32, 36], size: 36, lh: 36, ls: -3, sample: HEAD },
+    { name: "H3 Light", cls: "t-h3-light", figma: "Heading/H3/H3 (Light) — new, not yet in Figma", w: 300, ph: [28, 32], tab: [32, 36], size: 36, lh: 36, ls: -3, sample: HEAD },
+    { name: "H4 Bold", cls: "t-h4-bold", figma: "Heading/H4/H4 (Bold) — new 4 Dec 2026, not yet in Figma", w: 700, ph: [24, 24], tab: [28, 28], size: 32, lh: 32, ls: 0, sample: SHORT },
+    { name: "H4 Bold Uppercase", cls: "t-h4-bold-upper", figma: "Heading/H4/H4 (Bold UPPER)", w: 700, ph: [24, 24], tab: [28, 28], size: 32, lh: 32, ls: 0, upper: true, sample: SHORT },
   ]},
   { name: "Body", note: "Paragraphs & supporting copy", styles: [
-    { name: "Body L Light", cls: "t-body-l-light", figma: "Body/Body L/Body L (Light)", w: 300, size: 24, lh: 34, ls: -3, sample: BODY },
-    { name: "Body L Regular", cls: "t-body-l-regular", figma: "Body/Body L/Body L (Reg)", w: 400, size: 24, lh: 34, ls: 0, sample: BODY },
-    { name: "Body L Bold", cls: "t-body-l-bold", figma: "Body/Body L/Body L (Bold)", w: 700, size: 24, lh: 34, ls: 0, sample: BODY },
-    { name: "Body L Bold Uppercase", cls: "t-body-l-bold-upper", figma: "Body/Body L/Body L (Bold UPPER)", w: 700, size: 24, lh: 34, ls: 0, upper: true, sample: SHORT },
-    { name: "Body M Bold", cls: "t-body-m-bold", figma: "Body/Body M/Body M (Bold)", w: 700, size: 20, lh: 28, ls: 0, sample: BODY },
-    { name: "Body S Regular", cls: "t-body-s-regular", figma: "Body/Body S/Body S (Reg)", w: 400, size: 18, lh: 28, ls: 0, sample: BODY },
-    { name: "Body S Bold", cls: "t-body-s-bold", figma: "Body/Body S/Body S (Bold)", w: 700, size: 18, lh: 28, ls: 0, sample: BODY },
-    { name: "Body XS Regular", cls: "t-body-xs-regular", figma: "Body/Body XS/Body XS (Reg)", w: 400, size: 16, lh: 20, ls: 0, sample: BODY },
+    { name: "Body L Light", cls: "t-body-l-light", figma: "Body/Body L/Body L (Light)", w: 300, ph: [20, 28], tab: [22, 32], size: 24, lh: 34, ls: -3, sample: BODY },
+    { name: "Body L Regular", cls: "t-body-l-regular", figma: "Body/Body L/Body L (Reg)", w: 400, ph: [20, 28], tab: [22, 32], size: 24, lh: 34, ls: 0, sample: BODY },
+    { name: "Body L Bold", cls: "t-body-l-bold", figma: "Body/Body L/Body L (Bold)", w: 700, ph: [20, 28], tab: [22, 32], size: 24, lh: 34, ls: 0, sample: BODY },
+    { name: "Body L Bold Uppercase", cls: "t-body-l-bold-upper", figma: "Body/Body L/Body L (Bold UPPER)", w: 700, ph: [20, 28], tab: [22, 32], size: 24, lh: 34, ls: 0, upper: true, sample: SHORT },
+    { name: "Body M Bold", cls: "t-body-m-bold", figma: "Body/Body M/Body M (Bold)", w: 700, ph: [18, 26], tab: [20, 28], size: 20, lh: 28, ls: 0, sample: BODY },
+    { name: "Body M Regular", cls: "t-body-m-regular", figma: "Body/Body M/Body M (Regular)", w: 400, ph: [18, 26], tab: [20, 28], size: 20, lh: 28, ls: 0, sample: BODY },
+    { name: "Body S Regular", cls: "t-body-s-regular", figma: "Body/Body S/Body S (Reg)", w: 400, ph: [16, 24], tab: [18, 28], size: 18, lh: 28, ls: 0, sample: BODY },
+    { name: "Body S Bold", cls: "t-body-s-bold", figma: "Body/Body S/Body S (Bold)", w: 700, ph: [16, 24], tab: [18, 28], size: 18, lh: 28, ls: 0, sample: BODY },
+    { name: "Body XS Regular", cls: "t-body-xs-regular", figma: "Body/Body XS/Body XS (Reg)", w: 400, ph: [14, 20], tab: [16, 20], size: 16, lh: 20, ls: 0, sample: BODY },
   ]},
   { name: "Links", note: "Inline & standalone links", styles: [
-    { name: "Link S Regular", cls: "t-link-s-regular", figma: "Link/Link S/Link S (Reg)", w: 400, size: 18, lh: 23, ls: 0, sample: SHORT },
-    { name: "Link S Medium", cls: "t-link-s-medium", figma: "Link/Link S/Link S (Med)", w: 500, size: 18, lh: 23, ls: 0, sample: SHORT },
-    { name: "Link S Bold", cls: "t-link-s-bold", figma: "Link/Link S/Link S (Bold)", w: 700, size: 18, lh: 23, ls: 0, sample: SHORT },
-    { name: "Link XS Regular", cls: "t-link-xs-regular", figma: "Link/Link XS/Link XS (Reg) — new, not yet in Figma", w: 400, size: 16, lh: 21, ls: 0, sample: SHORT },
-    { name: "Link XS Medium", cls: "t-link-xs-medium", figma: "Link/Link XS/Link XS (Med)", w: 500, size: 16, lh: 21, ls: 0, sample: SHORT },
-    { name: "Link XS Bold Uppercase", cls: "t-link-xs-bold-upper", figma: "Link/Link XS/Link XS (Bold UPPER)", w: 700, size: 16, lh: 21, ls: 2, upper: true, sample: SHORT },
+    { name: "Link S Regular", cls: "t-link-s-regular", figma: "Link/Link S/Link S (Reg)", w: 400, ph: [16, 21], tab: [18, 23], size: 18, lh: 23, ls: 0, sample: SHORT },
+    { name: "Link S Medium", cls: "t-link-s-medium", figma: "Link/Link S/Link S (Med)", w: 500, ph: [16, 21], tab: [18, 23], size: 18, lh: 23, ls: 0, sample: SHORT },
+    { name: "Link S Bold", cls: "t-link-s-bold", figma: "Link/Link S/Link S (Bold)", w: 700, ph: [16, 21], tab: [18, 23], size: 18, lh: 23, ls: 0, sample: SHORT },
+    { name: "Link XS Regular", cls: "t-link-xs-regular", figma: "Link/Link XS/Link XS (Reg) — new, not yet in Figma", w: 400, ph: [16, 21], tab: [16, 21], size: 16, lh: 21, ls: 0, sample: SHORT },
+    { name: "Link XS Medium", cls: "t-link-xs-medium", figma: "Link/Link XS/Link XS (Med)", w: 500, ph: [16, 21], tab: [16, 21], size: 16, lh: 21, ls: 0, sample: SHORT },
+    { name: "Link XS Bold Uppercase", cls: "t-link-xs-bold-upper", figma: "Link/Link XS/Link XS (Bold UPPER)", w: 700, ph: [16, 21], tab: [16, 21], size: 16, lh: 21, ls: 2, upper: true, sample: SHORT },
   ]},
   { name: "Eyebrow", note: "Labels above headings", styles: [
-    { name: "Eyebrow Uppercase Regular", cls: "t-eyebrow", figma: "Eyebrow/Eyebrow", w: 400, size: 14, lh: 20, ls: 0, upper: true, sample: SHORT },
+    { name: "Eyebrow Uppercase Regular", cls: "t-eyebrow", figma: "Eyebrow/Eyebrow", w: 400, ph: [14, 20], tab: [14, 20], size: 14, lh: 20, ls: 0, upper: true, sample: SHORT },
   ]},
 ];
 
@@ -575,12 +1146,12 @@ GROUPS.forEach(g => {
       <dl class="spec">
         <dt>Font</dt><dd>Geist ${W[s.w]}</dd>
         <dt>Weight</dt><dd>${s.w}</dd>
-        <dt>Size</dt><dd>${s.size}px</dd>
-        <dt>Leading</dt><dd>${s.lh}px</dd>
+        <dt>Size</dt><dd><span data-v="mobile">${s.ph[0]}</span> · <span data-v="tablet">${s.tab[0]}</span> · <span data-v="desktop">${s.size}</span>px</dd>
+        <dt>Leading</dt><dd><span data-v="mobile">${s.ph[1]}</span> · <span data-v="tablet">${s.tab[1]}</span> · <span data-v="desktop">${s.lh}</span>px</dd>
         <dt>Tracking</dt><dd>${s.ls}% · ${em(s.ls)}</dd>
         <dt>Case</dt><dd>${s.upper ? "Uppercase" : "As typed"}</dd>
       </dl>
-      <div class="sample"><${tag} class="${s.cls}" contenteditable="true" spellcheck="false">${esc(s.sample)}</${tag}></div>
+      <div class="sample"><${tag} class="${s.cls}" data-sz="${s.ph.join(',')}|${s.tab.join(',')}|${s.size},${s.lh}" contenteditable="true" spellcheck="false">${esc(s.sample)}</${tag}></div>
     </article>`;
   }).join("");
   groupsEl.insertAdjacentHTML("beforeend", `
@@ -592,8 +1163,9 @@ GROUPS.forEach(g => {
 tocEl.insertAdjacentHTML("beforeend", `<h6>Code</h6><a href="#css">CSS</a>`);
 document.getElementById("styleCount").textContent = count;
 
-// CSS output
-const css = [
+// CSS output: the exact type block from this page's stylesheet (kit and pages are identical)
+const cssFromSheet = (() => { const s = document.querySelector("style").textContent; const a = s.indexOf("/* Fluid type scale"); const b = s.indexOf("/* =====", a); return a < 0 ? "" : ':root {\n  --raapid-font: "Geist", ui-sans-serif, system-ui, sans-serif;\n  --fw-light: 300; --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;\n}\n\n' + s.slice(a, b).trim(); })();
+const cssLegacy = [
   ":root {",
   '  --raapid-font: "Geist", ui-sans-serif, system-ui, sans-serif;',
   "}",
@@ -605,6 +1177,7 @@ const css = [
     ""
   ])
 ].join("\n");
+const css = cssFromSheet || cssLegacy;
 document.getElementById("cssOut").textContent = css;
 
 // Toast + copy
@@ -661,10 +1234,10 @@ const SURFACES = [
   { key: "navy",   name: "On navy",           hex: "#21154A", note: "Footer, dark sections" },
 ];
 const VARIANTS = [
-  { name: "Primary",   cls: "rb rb-primary",            html: '<svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg><span class="t-link-s-medium">Request a demo</span>' },
+  { name: "Primary",   cls: "rb rb-primary",            html: '<svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg><span class="t-link-s-medium">Request a Demo</span>' },
   { name: "Secondary", cls: "rb rb-secondary",          html: '<span class="t-link-s-medium">Explore Health Plans</span><svg class="rb-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>' },
   { name: "Text link", cls: "rb rb-link",               html: '<span class="t-link-s-medium">Explore success story</span><svg class="rb-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>' },
-  { name: "Compact",   cls: "rb rb-primary rb-compact", html: '<svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg><span class="t-link-s-medium">Request a demo</span>' },
+  { name: "Compact",   cls: "rb rb-primary rb-compact", html: '<svg class="rb-cta" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="cta-tl" d="M2 2L6 6"/><path class="cta-tr" d="M22 2L18 6"/><path class="cta-bl" d="M2 22L6 18"/><path class="cta-br" d="M22 22L18 18"/></svg><span class="t-link-s-medium">Request a Demo</span>' },
 ];
 const STATES = [["Default", ""], ["Hover", "is-hover"]];
 
@@ -738,7 +1311,8 @@ const PAIRS = [
   ["#5E58E0", "#21154A", "RAAPID Violet on Midnight Indigo", "Decorative only"],
   ["#CEDE00", "#F6F4F4", "Signal Green on True White", "Avoid for text"],
   ["#111111", "#FFFFFF", "Grey 950 on White", "Body text"],
-  ["#6B6B6B", "#FFFFFF", "Grey 550 on White", "Secondary text, descriptions, labels"],
+  ["#454545", "#FFFFFF", "Grey 700 on White", "Body copy: descriptions, ledes, sublines"],
+  ["#6B6B6B", "#FFFFFF", "Grey 550 on White", "Labels, counters, captions"],
   ["#111111", "#F4F4F6", "Grey 950 on Grey 50", "List rows on hover"],
   ["#111111", "#E1E1E9", "Grey 950 on Grey 100", "Partners strip"],
   ["#B8B6C2", "#21154A", "Grey 250 on Midnight Indigo", "Utility bar hover, search placeholder"],
@@ -774,7 +1348,7 @@ function showTab(id, push) {
     document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
   });
   document.body.classList.toggle("on-other", id !== "tab-type");
-  if (push) history.replaceState(null, "", "#" + ({ "tab-type": "typography", "tab-colours": "colours", "tab-buttons": "buttons" })[id]);
+  if (push) history.replaceState(null, "", "#" + ({ "tab-type": "typography", "tab-colours": "colours", "tab-buttons": "buttons", "tab-components": "components" })[id]);
   window.scrollTo(0, 0);
 }
 tabBtns.forEach(t => t.addEventListener("click", () => showTab(t.id, true)));
@@ -785,6 +1359,40 @@ document.querySelector(".tabs").addEventListener("keydown", e => {
 });
 if (location.hash === "#buttons") showTab("tab-buttons", false);
 if (location.hash === "#colours") showTab("tab-colours", false);
+if (location.hash === "#components") showTab("tab-components", false);
+
+// ================= Device switch: Desktop 1440 · Tablet 768 · Mobile 390 =================
+const VIEW = { desktop: { x: 80, g: 32 }, tablet: { x: 48, g: 32 }, mobile: { x: 16, g: 24 } };
+function setDevice(d) {
+  document.body.dataset.device = d;
+  document.querySelectorAll(".devices button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.device === d)));
+  const i = { mobile: 0, tablet: 1, desktop: 2 }[d];
+  document.querySelectorAll("[data-sz]").forEach(el => {            // type samples at that device's size
+    const [sz, lh] = el.dataset.sz.split("|")[i].split(",");
+    el.style.fontSize = sz + "px"; el.style.lineHeight = lh + "px";
+  });
+  document.querySelectorAll(".spec [data-v]").forEach(v => v.className = v.dataset.v === d ? "on" : "off");
+  document.querySelectorAll(".screen").forEach(sc => { sc.style.setProperty("--vx", VIEW[d].x / 2 + "px"); sc.style.setProperty("--vg", VIEW[d].g / 2 + "px"); });
+  try { localStorage.setItem("raapid-kit-device", d); } catch (e) {}
+  mkUpdate();
+}
+document.querySelectorAll(".devices button").forEach(b => b.addEventListener("click", () => setDevice(b.dataset.device)));
+
+// Components: working carousel demo (mobile)
+const mkCards = document.getElementById("mkCards"), mkProg = document.getElementById("mkProg");
+const mkPrev = document.querySelector(".mk-btn.prev"), mkNext = document.querySelector(".mk-btn.next");
+function mkUpdate() {
+  if (!mkCards) return;
+  const max = mkCards.scrollWidth - mkCards.clientWidth;
+  mkProg.style.width = (max > 0 ? (mkCards.scrollLeft + mkCards.clientWidth) / mkCards.scrollWidth * 100 : 100) + "%";
+  mkPrev.disabled = mkCards.scrollLeft <= 2; mkNext.disabled = max <= 2 || mkCards.scrollLeft >= max - 2;
+}
+const mkStep = () => mkCards.firstElementChild.getBoundingClientRect().width + 24;
+mkPrev.addEventListener("click", () => mkCards.scrollBy({ left: -mkStep(), behavior: "smooth" }));
+mkNext.addEventListener("click", () => mkCards.scrollBy({ left: mkStep(), behavior: "smooth" }));
+mkCards.addEventListener("scroll", mkUpdate, { passive: true });
+let startDev = "desktop"; try { startDev = localStorage.getItem("raapid-kit-device") || "desktop"; } catch (e) {}
+setDevice(["desktop", "tablet", "mobile"].includes(startDev) ? startDev : "desktop");
 </script>
 </body>
 </html>
